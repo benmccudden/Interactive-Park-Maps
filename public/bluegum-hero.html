@@ -969,7 +969,7 @@ function flatMapCanvas() {
     text('Follow the blue line from the entrance', dx, 160, 34, SC.sub, null, 600, 'right');
   }
   // legend
-  const lx = OX + IW*K + 70, ly = OY, lw = W - lx - 70, rows = [['sq','#f3d9b1','WATERFRONT CABIN'],['sq','#9fd3f0','DT = DRIVE-THROUGH SITE'],['sq','#f6c454','P = POWERED SITE'],['sq','#b9e3a0','UP = UNPOWERED SITE'],['sq','#e3262b','FIRE HOSE REEL'],['sq','#3fb2e0','SWIMMING POOL'],['sq','#97c964','PARK & PLAYGROUND'],['sq','#bdbab2','ROAD']];
+  const lx = OX + IW*K + 70, ly = OY, lw = W - lx - 70, rows = [['sq','#f3d9b1','WATERFRONT CABIN'],['sq','#9fd3f0','DT = DRIVE-THROUGH SITE'],['sq','#f6c454','P = POWERED SITE'],['sq','#b9e3a0','UP = UNPOWERED SITE'],['sq','#e3262b','FIRE HOSE REEL'],['sq','#3fb2e0','SWIMMING POOL'],['sq','#97c964','PARK & PLAYGROUND']];
   const lh = 96 + rows.length*58;
   x.fillStyle = 'rgba(255,255,255,0.96)'; x.beginPath(); x.roundRect ? x.roundRect(lx, ly, lw, lh, 16) : x.rect(lx, ly, lw, lh); x.fill();
   x.lineWidth = 2; x.strokeStyle = '#c9d0c3'; x.stroke();
