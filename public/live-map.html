@@ -263,15 +263,25 @@ nv.addEventListener('click',function(e){if(e.target.closest('a')){nv.classList.r
 <script>
 {
 const frame=document.querySelector('.demo iframe');
-const dlReady=(window.claude&&claude.use)?claude.use('downloads'):Promise.resolve(null);
+const send=m=>{try{frame.contentWindow.postMessage(m,'*')}catch(_){}};
+const fsOn=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+const syncFs=()=>send({type:fsOn()?'campatlas-show-close':'campatlas-show-fullscreen'});
+function saveFile(name,data){
+  const url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
+  const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
 addEventListener('message',function(e){
   if(!frame||e.source!==frame.contentWindow||!e.data)return;
-  if(e.data.type==='campatlas-print-hello'){
-    dlReady.then(function(dl){if(dl)frame.contentWindow.postMessage({type:'campatlas-print-ready'},'*')});
-  }else if(e.data.type==='campatlas-save'&&e.data.data instanceof ArrayBuffer){
-    dlReady.then(function(dl){if(dl)return dl.save({filename:'bluegum-reach-tourist-park-map-A4.pdf',data:e.data.data})}).catch(function(){});
-  }
+  const t=e.data.type;
+  if(t==='campatlas-print-hello')send({type:'campatlas-print-ready'});
+  else if(t==='campatlas-save'&&e.data.data instanceof ArrayBuffer)saveFile('bluegum-reach-tourist-park-map-A4.pdf',e.data.data);
+  else if(t==='campatlas-close-hello')syncFs();
+  else if(t==='campatlas-fullscreen'){const r=frame.requestFullscreen||frame.webkitRequestFullscreen;if(r)r.call(frame);}
+  else if(t==='campatlas-close'){const x=document.exitFullscreen||document.webkitExitFullscreen;if(fsOn()&&x)x.call(document);}
 });
+document.addEventListener('fullscreenchange',syncFs);document.addEventListener('webkitfullscreenchange',syncFs);
+frame.addEventListener('load',function(){send({type:'campatlas-print-ready'});syncFs();});
 }
 </script>
 <script>
