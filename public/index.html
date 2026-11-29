@@ -178,6 +178,16 @@ footer .wrap{padding:26px 16px 40px}
 .a4steps li{counter-increment:a;background:#fff;border:1px solid var(--line);padding:16px 16px 16px 62px;position:relative;color:var(--muted)}
 .a4steps li::before{content:counter(a);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800}
 .a4steps b{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:2px}
+.ptop{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 18px}
+.pgrid2{display:grid;gap:18px}
+@media(min-width:760px){.pgrid2{grid-template-columns:1fr 1fr}}
+.pcard{background:#fff;border:1px solid var(--line);border-top:4px solid var(--green);padding:clamp(20px,4vw,28px);box-shadow:0 12px 30px rgba(13,42,63,.08)}
+.pcard-ic{width:84px;height:62px;display:grid;place-items:center;background:var(--sign);margin-bottom:14px}
+.pcard-ic svg{width:64px;height:48px}
+.pcard h3{font-size:1.35rem;margin:0 0 4px}
+.pcard .pc-sum{margin:0 0 6px}
+.pfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:22px}
+.pfoot p{margin:0;color:var(--muted)}
 /* sticky top menu */
 .topbar{position:fixed!important;transition:background .2s,box-shadow .2s,padding .2s}
 .topbar.scrolled{background:rgba(255,255,255,.96);box-shadow:0 4px 18px rgba(13,42,63,.12);padding-top:8px;padding-bottom:8px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -253,34 +263,30 @@ html{scroll-padding-top:84px}
 
 <section id="pricing" class="band">
 <div class="plate sign"><h2>Pricing</h2></div>
-<div class="pgrid">
-<div class="pk">
-<span class="badge">The package</span>
-<div class="pc-top"><span class="pc-price">$399</span><span class="pc-per">AUD incl. GST, one-off, per park</span></div>
-<p class="pc-sum">One interactive 3D map of your caravan park, with a printable A4 site map.</p>
-<div class="gets">
-<span class="get"><svg viewBox="44 80 112 82" aria-hidden="true"><use href="#ca-mark"/></svg>3D interactive map</span>
-<span class="get"><svg viewBox="0 0 46 34" aria-hidden="true"><use href="#a4-icon"/></svg>A4 printable map</span>
-</div>
+<div class="ptop"><span class="pc-price">$399</span><span class="pc-per">AUD incl. GST · one-off, per park · both included</span></div>
+<div class="pgrid2">
+<div class="pcard">
+<div class="pcard-ic"><svg viewBox="44 80 112 82" aria-hidden="true"><use href="#ca-mark"/></svg></div>
+<h3>Interactive 3D map</h3>
+<p class="pc-sum">For your website and booking page.</p>
 <ul class="tick">
-<li>3D map guests can spin and zoom to find their site</li>
-<li>Print-ready A4 site map with legend, scale bar and your office details</li>
-<li>Site numbers, cabins, amenities and signs taken from your current map</li>
-<li><strong>48-hour turnaround</strong> from when we have your address and map</li>
+<li>Guests spin, zoom and tap their site for directions from the entrance</li>
+<li>Your real roads, sites, cabins and amenities, drawn to scale</li>
+<li>Same site numbers your guests already know</li>
 </ul>
-<a class="btn pc-btn" href="#order">Order your 3D map – $399 incl. GST</a>
 </div>
-<div class="ex">
-<span class="badge coral">Extras</span>
-<div class="pc-top"><span class="pc-price sm">Quoted</span></div>
-<p class="pc-sum">Need more than the basics? List them in the notes when you order and we’ll email you a quote before we start:</p>
+<div class="pcard">
+<div class="pcard-ic"><svg viewBox="0 0 46 34" aria-hidden="true"><use href="#a4-icon"/></svg></div>
+<h3>Printable A4 site map</h3>
+<p class="pc-sum">For check-in, the noticeboard and booking emails.</p>
 <ul class="tick">
-<li>Adding new sites or cabins</li>
-<li>Extra amenity icons (pool, camp kitchen, laundry, playground)</li>
-<li>Edits after delivery</li>
+<li>Every site number and type, amenities, dump point and fire hose reels</li>
+<li>Legend, scale bar and your office details</li>
+<li>Print-ready PDF, always matching your 3D map</li>
 </ul>
 </div>
 </div>
+<div class="pfoot"><p><strong>48-hour turnaround</strong> from when we have your address and map.</p><a class="btn" href="#order">Order your 3D map – $399 incl. GST</a></div>
 </section>
 
 <section id="order" class="band alt">
