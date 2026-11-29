@@ -1275,6 +1275,8 @@ function tickSiteUI(now) {
 }
 
 // ---------- saved layout + who may edit ----------
+// hero: show the same default directions as the printed A4 map (entrance to the park's printDefault site)
+try { const d0 = items.find(i => i.kind === 'site' && i.printDefault), p0 = d0 && routeTo(d0); if (p0) { drawRoute(p0); highlightSite(d0); routeSite = d0; } } catch (_) {}
 (async () => {
   // view-only copy embedded in the Interactive Park Maps website: no editing or saved layout.
   // It sends the website an image of the A4 page, and Print hands the finished PDF to the website to save.
