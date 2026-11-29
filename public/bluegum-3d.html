@@ -187,7 +187,7 @@ const SCHEMES = {
   slate:    {band: '#3b4a5c', sub: '#d3dce6', sky: '#e3e8ed', table: '#e6e8ea', paper: '#f5f6f8'}
 };
 const SKEY = 'ipm-map-scheme';
-let schemeName = 'navy';
+let schemeName = 'harbour';
 try { const v = localStorage.getItem(SKEY); if (v && SCHEMES[v]) schemeName = v; } catch (_) {}
 let SC = SCHEMES[schemeName];
 // ---------- fixed ground: randomly generated park (fictional), north up, 0.30 m per px ----------
