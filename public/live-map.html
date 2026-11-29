@@ -154,6 +154,11 @@ footer .wrap{padding:26px 16px 40px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--green);color:#fff;border-radius:18px;padding:26px}
 .cta h2{margin:0;color:#fff}
 .cta .btn{background:#fff;color:var(--sign-ink)}
+/* sticky top menu */
+.topbar{position:fixed!important;transition:background .2s,box-shadow .2s,padding .2s}
+.topbar.scrolled{background:rgba(255,255,255,.96);box-shadow:0 4px 18px rgba(13,42,63,.12);padding-top:8px;padding-bottom:8px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html{scroll-padding-top:84px}
+@media(max-width:760px){.topbar .tb-r .btn{display:none}}
 /* square corners on boxes, buttons, text boxes and tags (round markers such as step numbers stay round) */
 .sign,.btn,.menu,.navlinks,.navlinks a,.pc,.pc .pic,.demo,.sheet,.steps li,.steps svg,.ticket,.pk,.ex,.badge,.chip,.opt,.pc .stamp,input[type=text],input[type=email],input[type=file],textarea,select,#done,.hero-map figcaption,.flow>li,.ill svg,.box,.cta{border-radius:0!important}
 .live{padding:28px 0 52px}
@@ -203,7 +208,7 @@ footer .wrap{padding:26px 16px 40px}
 </svg>
 <header class="hero">
 <div class="topbar"><a class="brand sign" href="index.html"><svg viewBox="44 80 112 82" aria-hidden="true"><use href="#ca-mark"/></svg>Interactive Park Maps</a>
-<nav class="navlinks" id="nav" aria-label="Main"><a href="live-map.html" aria-current="page">Try the live map</a><a href="how-it-works.html">How it works</a><a href="index.html#pricing">Pricing</a><a href="#contact">Contact us</a></nav>
+<nav class="navlinks" id="nav" aria-label="Main"><a href="live-map.html" aria-current="page">Try the live map</a><a href="how-it-works.html">How it works</a><a href="about.html">About us</a><a href="index.html#pricing">Pricing</a><a href="#contact">Contact us</a></nav>
 <div class="tb-r"><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><a class="btn" href="index.html#order">Order a map</a></div></div>
 <div class="hiw-hero"><div class="wrap"><h1>Try the live map</h1><p class="lede">This is the interactive 3D map your guests would see. Bluegum Reach Tourist Park is an example park we made up to show the map (not a real place), with powered, unpowered and drive-through sites, waterfront cabins, amenities, a pool and dump points.</p></div></div>
 </header>
@@ -220,7 +225,7 @@ footer .wrap{padding:26px 16px 40px}
 <div class="cta"><h2>Want this for your park?</h2><a class="btn" href="index.html#order">Order your 3D map – $399 incl. GST</a></div>
 </section>
 </div>
-<section class="contact" id="contact"><div class="wrap"><h2>Contact us</h2><p>Contact details coming soon.</p></div></section>
+<section class="contact" id="contact"><div class="wrap"><h2>Contact us</h2><p>Questions, quotes or extra changes? Email us at <a href="mailto:hello@interactiveparkmaps.com.au"><strong>hello@interactiveparkmaps.com.au</strong></a>.</p></div></section>
 <footer><div class="wrap">© 2026 Interactive Park Maps</div></footer>
 <script>
 {
@@ -242,6 +247,9 @@ addEventListener('message',function(e){
   }
 });
 }
+</script>
+<script>
+{const tb=document.querySelector('.topbar');const on=()=>tb.classList.toggle('scrolled',scrollY>30);addEventListener('scroll',on,{passive:true});on();}
 </script>
 </body>
 </html>
