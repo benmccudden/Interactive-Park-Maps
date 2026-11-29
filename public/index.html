@@ -304,10 +304,8 @@ html{scroll-padding-top:84px}
 <div><label for="pc" class="sr">Postcode</label><input type="text" id="pc" placeholder="Postcode" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="postal-code"></div>
 </div>
 </fieldset>
-<div><label for="map">Your current site map <span class="hint">Photo, scan or PDF of the map you give guests.</span></label>
-<input type="file" id="map" accept="image/*,application/pdf"></div>
-<div><label for="drone">Drone photos <span class="opt">Optional</span> <span class="hint">Up to 5, any angle. They help us place and size buildings and trees.</span></label>
-<input type="file" id="drone" accept="image/*" multiple></div>
+<div class="full"><label for="map">Your site map and photos <span class="hint">Add the map you give guests now (photo, scan or PDF). Drone or aerial photos are optional but help us place buildings and trees. Up to 6 files.</span></label>
+<input type="file" id="map" accept="image/*,application/pdf" multiple></div>
 <div class="full"><label for="notes">Anything we should know, or extra changes you’d like? <span class="opt">Optional</span> <span class="hint">List any extras, such as new sites or cabins, extra amenity icons or other edits, and we’ll email you a quote for them before we start.</span></label>
 <textarea id="notes" rows="4"></textarea></div>
 <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
@@ -345,10 +343,10 @@ const pcOk=(st,n)=>(PC[st]||[]).some(r=>n>=r[0]&&n<=r[1]);
 document.getElementById('state').addEventListener('change',function(){this.classList.toggle('empty',!this.value)});
 document.getElementById('pc').addEventListener('input',function(){this.value=this.value.replace(/[^0-9]/g,'').slice(0,4)});
 const go=document.getElementById('go'),err=document.getElementById('err'),done=document.getElementById('done');
-const drone=document.getElementById('drone');
-drone.addEventListener('change',function(){
-  if(drone.files.length>5){err.textContent='Please choose up to 5 drone photos.';drone.value='';}
-  else if(err.textContent==='Please choose up to 5 drone photos.')err.textContent='';
+const upl=document.getElementById('map');
+upl.addEventListener('change',function(){
+  if(upl.files.length>6){err.textContent='Please choose up to 6 files.';upl.value='';}
+  else if(err.textContent==='Please choose up to 6 files.')err.textContent='';
 });
 // ---- ORDER SETTINGS: paste your two links here ----
 const ORDER_SCRIPT_URL='https://script.google.com/macros/s/AKfycbwU6fhODPqIALLbQZbdWZqLmmbwpnhOX7fXm0ksZYA_jf78YANtdpGpkVZymGTn57eu/exec';   // Google Apps Script web app URL (ends in /exec)
@@ -374,8 +372,8 @@ function shrink(file){
 go.addEventListener('click',async function(){
   const v=id=>document.getElementById(id).value.trim();
   const p=v('park'),a=v('addr'),tw=v('town'),stt=document.getElementById('state').value,pc=v('pc'),em=v('email'),notes=v('notes');
-  const mapF=document.getElementById('map').files[0],droneF=[...drone.files];
-  if(!p||!a||!tw||!stt||!pc||!em||!mapF){err.textContent='Please add your caravan park name, full address, email and current site map.';return}
+  const upFiles=[...upl.files];
+  if(!p||!a||!tw||!stt||!pc||!em||!upFiles.length){err.textContent='Please add your caravan park name, full address, email and your current site map.';return}
   if(!/^[0-9]{4}$/.test(pc)){err.textContent='Enter a 4-digit Australian postcode.';return}
   if(!pcOk(stt,+pc)){err.textContent='That postcode isn’t in '+stt+'. Check the state and postcode.';return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='Enter a valid email address.';return}
@@ -383,7 +381,7 @@ go.addEventListener('click',async function(){
   const label=go.textContent;go.disabled=true;go.textContent='Uploading your files…';
   try{
     const d=new Date(),orderId='IPM-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
-    const list=[{f:mapF,role:'map'},...droneF.map(f=>({f,role:'drone'}))];
+    const list=upFiles.map(f=>({f,role:'map'}));
     const files=[];let total=0;
     for(const it of list){const f=await shrink(it.f);total+=f.size;if(total>MAX_TOTAL)throw new Error('size');files.push({role:it.role,name:f.name,type:f.type,data:await toB64(f)})}
     const res=await fetch(ORDER_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
@@ -395,7 +393,7 @@ go.addEventListener('click',async function(){
   }catch(x){
     go.disabled=false;go.textContent=label;
     err.textContent=x.message==='size'
-      ?'Your files are too large to send together. Try fewer or smaller drone photos.'
+      ?'Your files are too large to send together. Try fewer or smaller photos.'
       :'Sorry, your order didn’t send. Check your connection and try again, or email us your details.';
   }
 });
