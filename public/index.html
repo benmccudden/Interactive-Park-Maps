@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Interactive Park Maps | 3D Caravan Park Maps & Printable A4 Site Maps</title>
-<meta name="description" content="Interactive 3D maps and print-ready A4 site maps for Australian caravan, holiday and tourist parks. Send your address and current map – ready in 48 hours. $399 incl. GST.">
 <link rel="canonical" href="https://interactiveparkmaps.com.au/">
+<meta name="description" content="Interactive 3D maps and print-ready A4 site maps for Australian caravan, holiday and tourist parks. Send your address and current map – ready in 48 hours. $399 incl. GST.">
+
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -194,6 +195,16 @@ footer .wrap{padding:26px 16px 40px}
 html{scroll-padding-top:84px}
 /* square corners on boxes, buttons, text boxes and tags (round markers such as step numbers stay round) */
 .sign,.btn,.menu,.navlinks,.navlinks a,.pc,.pc .pic,.demo,.sheet,.steps li,.steps svg,.ticket,.pk,.ex,.badge,.chip,.opt,.pc .stamp,input[type=text],input[type=email],input[type=file],textarea,select,#done,.hero-map figcaption,.flow>li,.ill svg,.box,.cta{border-radius:0!important}
+/* headline over the hero map, no frame */
+.hsub2{margin:0 0 10px;font-size:clamp(1.15rem,2.6vw,1.45rem);font-weight:700;color:var(--ink);line-height:1.4;max-width:760px}
+.headsign{position:absolute;left:0;right:0;bottom:clamp(12px,2vw,24px);margin:0 auto;z-index:2;pointer-events:none}
+.headsign .sign{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;max-width:760px}
+.headsign h1{font-size:clamp(2.1rem,6vw,4rem);text-shadow:0 1px 2px rgba(255,255,255,.9),0 2px 18px rgba(255,255,255,.85),0 0 40px rgba(255,255,255,.6)}
+.headsign .hsub{color:var(--ink);max-width:620px;text-shadow:0 1px 2px #fff,0 0 14px rgba(255,255,255,.95),0 0 28px rgba(255,255,255,.8)}
+.hero-map::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.55));pointer-events:none}
+.hero-map figcaption{bottom:auto;top:86px}
+.intro{padding-top:28px}
+@media(max-width:600px){.headsign{bottom:10px}.hero-map iframe{height:clamp(460px,120vw,640px)}}
 </style>
 </head>
 <body>
@@ -238,13 +249,14 @@ html{scroll-padding-top:84px}
 <nav class="navlinks" id="nav" aria-label="Main"><a href="live-map.html">Try the live map</a><a href="how-it-works.html">How it works</a><a href="about.html">About us</a><a href="#pricing">Pricing</a><a href="#contact">Contact us</a></nav>
 <div class="tb-r"><button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button></div></div>
 <figure class="hero-map"><iframe src="bluegum-hero.html" title="Rotating 3D map of Bluegum Reach Tourist Park, an example park" tabindex="-1"></iframe><figcaption>Bluegum Reach Tourist Park, an example park (not a real place)</figcaption></figure>
-<div class="headsign"><div class="sign"><h1>Guests find their site first go. <span class="two">Every time.</span></h1><p class="hsub">An interactive 3D map of your park plus a print-ready A4 site map, ready in 48 hours for $399.</p></div></div>
+<div class="headsign"><div class="sign"><h1>Guests find their site first go. <span class="two">Every time.</span></h1></div></div>
 </header>
 
 <div class="wrap">
 <div class="intro">
+<p class="hsub2">A 3D map guests can spin, zoom and follow to their site, plus a printable A4 map for check-in. $399, delivered in 48 hours.</p>
 <span class="chip">For Australian caravan, holiday and tourist parks</span> <span class="chip">Ready within 48 hours</span>
-<p class="lede">Made for caravan, holiday and tourist parks across Australia. Send us your park’s address and the site map you hand guests now. We turn it into an interactive 3D map where guests tap their site or cabin and follow directions from the entrance, plus a clean A4 site map you can print for check-in. Your map is ready within 48 hours.</p>
+<p class="lede">Built by a family who’s spent years staying in caravan parks around Australia, and knows what guests need when they pull in after a long drive. Send us your park’s address and the map you hand guests now. We’ll turn it into a 3D map guests can tap to find their site or cabin, with directions from the entrance, plus a clean A4 version for your check-in counter, all within 48 hours. <a href="about.html"><strong>Read our story →</strong></a></p>
 <p><a class="btn" href="#order">Order your 3D map – $399 incl. GST</a></p>
 </div>
 
