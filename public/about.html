@@ -180,6 +180,13 @@ footer .wrap{padding:26px 16px 40px}
 .about .ab-row p{color:var(--muted);font-size:1.05rem;max-width:62ch}
 .about .ab-photo{margin:0}.about .ab-photo img{display:block;width:100%;height:auto;border:1px solid var(--line);box-shadow:0 12px 30px rgba(13,42,63,.12)}
 .about .box ul.tick li{font-size:1.02rem}
+/* hamburger menu icon */
+.menu{width:46px;height:46px;padding:0!important;position:relative}
+.menu span{position:absolute;left:12px;width:22px;height:2.5px;background:var(--green);transition:transform .2s,opacity .2s,top .2s}
+.menu span:nth-child(1){top:15px}.menu span:nth-child(2){top:22px}.menu span:nth-child(3){top:29px}
+.menu[aria-expanded="true"] span:nth-child(1){top:22px;transform:rotate(45deg)}
+.menu[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu[aria-expanded="true"] span:nth-child(3){top:22px;transform:rotate(-45deg)}
 /* sticky top menu */
 .topbar{position:fixed!important;transition:background .2s,box-shadow .2s,padding .2s}
 .topbar.scrolled{background:rgba(255,255,255,.96);box-shadow:0 4px 18px rgba(13,42,63,.12);padding-top:8px;padding-bottom:8px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -227,7 +234,7 @@ html{scroll-padding-top:84px}
 <header class="hero">
 <div class="topbar"><a class="brand sign" href="index.html"><svg viewBox="44 80 112 82" aria-hidden="true"><use href="#ca-mark"/></svg>Interactive Park Maps</a>
 <nav class="navlinks" id="nav" aria-label="Main"><a href="live-map.html">Try the live map</a><a href="how-it-works.html">How it works</a><a href="about.html" aria-current="page">About us</a><a href="index.html#pricing">Pricing</a><a href="#contact">Contact us</a></nav>
-<div class="tb-r"><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div></div>
+<div class="tb-r"><button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button></div></div>
 <div class="hiw-hero"><div class="wrap"><span class="chip">About us</span><h1>Made by a family who’s checked in at more parks than we can count</h1><p class="lede">We’ve lived on the road since 2024 and stayed in more parks than we can count, so we know exactly what guests need from a map when they pull in after a long drive.</p></div></div>
 </header>
 <div class="wrap about">
