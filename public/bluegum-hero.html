@@ -460,7 +460,7 @@ function bbox(pts) {
 }
 const sitePts = it => it.poly.map(([x,z]) => [x*(it.sx||1), z*(it.sz||1)]);
 const textTex = (t, col = RED, size=150, sub=null) => {
-  const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d');
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x = c.getContext('2d'); x.scale(2, 2);
   x.textBaseline = 'middle';
   if (sub) {                                    // number, then P / UP smaller in ink
     x.font = `900 ${size}px Montserrat, sans-serif`; const a = x.measureText(t).width;
@@ -468,7 +468,7 @@ const textTex = (t, col = RED, size=150, sub=null) => {
     x.font = `900 ${size}px Montserrat, sans-serif`; x.fillStyle = col; x.fillText(t, l, 136);
     x.font = `900 ${size*0.6}px Montserrat, sans-serif`; x.fillStyle = '#1d2a33'; x.fillText(sub, l+a+gap, 142);
   } else { x.font = `900 ${size}px Montserrat, sans-serif`; x.textAlign = 'center'; x.fillStyle = col; x.fillText(t, 256, 136); }
-  const tx = new THREE.CanvasTexture(c); tx.encoding = THREE.sRGBEncoding; return tx;
+  const tx = new THREE.CanvasTexture(c); tx.encoding = THREE.sRGBEncoding; tx.anisotropy = renderer.capabilities.getMaxAnisotropy(); return tx;
 };
 
 // white vector icons inside the round label badges; anything else falls back to short text
@@ -512,7 +512,7 @@ function drawBadge(x, badge, col, cx, cy, r) {
   x.restore();
 }
 function sprite(text, opts = {}) {
-  const {bg = '#ffffff', fg = '#1d2a33', size = 44, badge = null, badgeCol = null, square = false} = opts;
+  const {bg = '#ffffff', fg = '#1d2a33', size: size1 = 44, badge = null, badgeCol = null, square = false} = opts; const size = size1 * 2;   // drawn at 2x for crisp text
   const c = document.createElement('canvas'), x = c.getContext('2d');
   x.font = `900 ${size}px Montserrat, sans-serif`;
   const tw = Math.ceil(x.measureText(text).width), bw = badge ? size*1.4 : 0;
@@ -532,7 +532,7 @@ function sprite(text, opts = {}) {
   x.fillStyle = fg; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(text, tx, c.height/2+2);
   const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
   const s = new THREE.Sprite(new THREE.SpriteMaterial({map: t, depthTest: false}));
-  s.scale.set(c.width*0.06, c.height*0.06, 1); s.renderOrder = 10; s.center.set(0.5, 0);
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy(); s.scale.set(c.width*0.03, c.height*0.03, 1); s.renderOrder = 10; s.center.set(0.5, 0);
   return s;
 }
 
@@ -662,7 +662,7 @@ $('vtop').onclick = () => { goTo(...views.top); press($('vtop'), true); press($(
 $('vspin').onclick = () => { controls.autoRotate = !controls.autoRotate; press($('vspin'), controls.autoRotate); };
 controls.autoRotateSpeed = 0.8;
 controls.autoRotate = true;   // hero: always slowly spinning
-controls.enabled = false; controls.autoRotateSpeed = 0.6;
+controls.enabled = false; controls.autoRotateSpeed = 0.3;
 const needle = $('needle'), vA = new THREE.Vector3(), vB = new THREE.Vector3(), NORTH = new THREE.Vector3(0, 0, -30);
 function compass() {
   vA.copy(controls.target).project(camera); vB.copy(controls.target).add(NORTH).project(camera);
