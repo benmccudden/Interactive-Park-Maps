@@ -173,6 +173,11 @@ footer .wrap{padding:26px 16px 40px}
 .menu[aria-expanded="true"] span:nth-child(2){opacity:0}
 .menu[aria-expanded="true"] span:nth-child(3){top:22px;transform:rotate(-45deg)}
 .headsign .hsub{margin:.6em 0 0;color:var(--muted);font-size:clamp(1rem,2.2vw,1.2rem);font-weight:600}
+.a4steps{list-style:none;padding:0;margin:20px 0;display:grid;gap:14px;counter-reset:a}
+@media(min-width:760px){.a4steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.a4steps li{counter-increment:a;background:#fff;border:1px solid var(--line);padding:16px 16px 16px 62px;position:relative;color:var(--muted)}
+.a4steps li::before{content:counter(a);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800}
+.a4steps b{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:2px}
 /* sticky top menu */
 .topbar{position:fixed!important;transition:background .2s,box-shadow .2s,padding .2s}
 .topbar.scrolled{background:rgba(255,255,255,.96);box-shadow:0 4px 18px rgba(13,42,63,.12);padding-top:8px;padding-bottom:8px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -235,9 +240,14 @@ html{scroll-padding-top:84px}
 
 
 <section id="a4" class="band alt">
-<div class="plate sign"><h2>Every 3D map prints a proper A4 site map</h2></div>
-<p class="lede">The same map, flattened into a print-ready A4 page with every site number and type, amenities block, dump point and fire hose reel, plus a legend, a scale bar and your office details. Hand it over at check-in, pin it on the office noticeboard or send it with booking confirmations.</p>
-<p class="lede">To try it, open the <a href="live-map.html">live map</a> and click <strong>Print</strong> in its top-right corner. It saves this A4 page as a PDF.</p>
+<div class="plate sign"><h2>Your 3D map comes with a printable A4 site map</h2></div>
+<p class="lede">No extra design work and no extra cost. Your A4 site map is made from the same 3D map, so the two always match.</p>
+<ol class="a4steps">
+<li><b>Open your 3D map</b>On your website, booking page or office computer.</li>
+<li><b>Click Print</b>The button in the map’s top-right corner saves a print-ready A4 PDF.</li>
+<li><b>Hand it out</b>Give it to guests at check-in, pin it on the noticeboard or attach it to booking confirmations.</li>
+</ol>
+<p class="lede">Every site number and type, amenities block, dump point and fire hose reel is on it, plus a legend, a scale bar and your office details. <a href="live-map.html"><strong>Try it on the live map →</strong></a></p>
 <div class="sheet" id="sheet"><p>Loading the A4 sample…</p></div>
 </section>
 
