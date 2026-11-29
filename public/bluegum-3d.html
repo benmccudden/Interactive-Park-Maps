@@ -113,6 +113,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #sitepop[hidden]{display:none}
 #sitepop button{min-height:40px}
 @media(max-width:600px){#print,#closeMap,#fsMap{gap:0}#print svg,#closeMap svg,#fsMap svg{margin:0!important;vertical-align:middle!important;display:block}}
+#legend .spd{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;border:2.5px solid #d6262c;color:#1d2a33;font:900 9px/1 Montserrat,sans-serif;box-sizing:border-box}
+#legend .lg-speed{margin-top:6px;padding-top:8px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -130,7 +132,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <li><span class="sw"><span class="sq" style="background:#e3262b"></span></span>Fire Hose Reel</li>
       <li><span class="sw"><span class="sq" style="background:#3fb2e0"></span></span>Swimming Pool</li>
       <li><span class="sw"><span class="sq" style="background:#97c964"></span></span>Park &amp; Playground</li>
-      <li><span class="sw"><span class="sq" style="background:#bdbab2"></span></span>Road</li>
+      <li class="lg-speed"><span class="sw"><span class="spd">10</span></span>10 km/h speed limit throughout the park</li>
     </ul>
   </details>
   <div id="compass" class="panel" title="North">
@@ -292,7 +294,7 @@ drawNotes();
 // the printed map shows the 10 km/h limit once, below its legend, so it uses a copy of the ground without road signs;
 // the 3D map keeps the speed signs on its roads
 const gcPrint = document.createElement('canvas'); gcPrint.width = gc.width; gcPrint.height = gc.height; gcPrint.getContext('2d').drawImage(gc, 0, 0);
-GEN.speed.forEach(([x,y]) => speed(x, y));
+// speed limit is shown once in the legend instead of on the roads
 g.setTransform(1,0,0,1,0,0);
 // ---------- scene ----------
 const renderer = new THREE.WebGLRenderer({antialias: true});
