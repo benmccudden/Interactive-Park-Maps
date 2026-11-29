@@ -1,0 +1,571 @@
+<!DOCTYPE html>\n' + root.outerHTML;
+}
+
+// print: a flat, shadow-free A4 map (2480 x 3508 px = A4 portrait at 300 dpi) saved as a PDF to print
+function flatMapCanvas() {
+  const W = 3508, H = 2480, K = 2.66, OX = 90, OY = 236, INK = '#1d2a33';
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  const PX = v => v / MPP + CX, PY = v => v / MPP + CY;          // metres -> aerial px
+  const P = (ax, ay) => [OX + ax*K, OY + ay*K];                  // aerial px -> page px
+  // directions on the print: the guest's chosen site, or else the park's default site (marked printDefault in the layout)
+  let rSite = routeSite, rPts = routePts;
+  if (!rSite || !rPts) {
+    rSite = rPts = null;
+    try { const dflt = items.find(i => i.kind === 'site' && i.printDefault), px = dflt && routeTo(dflt);
+      if (px) { const w = routeWorld(px); if (w.length > 1) { rSite = dflt; rPts = w; } } } catch (_) {}
+  }
+  x.fillStyle = SC.paper; x.fillRect(0, 0, W, H);
+  // map frame
+  x.save(); x.beginPath(); x.rect(OX, OY, IW*K, IH*K); x.clip();
+  x.setTransform(K, 0, 0, K, OX, OY);
+  x.filter = 'brightness(1.09) saturate(1.03)'; x.drawImage(gcPrint, 0, 0, IW, IH); x.filter = 'none';
+  const at = (it, fn) => { x.save(); x.translate(PX(it.x), PY(it.z)); x.rotate((it.rot || 0)*Math.PI/180); fn(); x.restore(); };
+  const pathPts = pts => { x.beginPath(); pts.forEach(([a,b],i) => i ? x.lineTo(a,b) : x.moveTo(a,b)); x.closePath(); };
+  const byKind = k => items.filter(i => i.kind === k);
+  const drawSite = it => at(it, () => {
+    pathPts(sitePts(it).map(([a,b]) => [a/MPP, b/MPP]));
+    const fc = SITE_COL[it.ptype] || '#fffaf0';
+    x.fillStyle = (rSite && rSite.id === it.id) ? '#' + new THREE.Color(fc).multiplyScalar(0.62).getHexString() : fc;
+    x.fill(); x.lineWidth = 3; x.strokeStyle = RED; x.lineJoin = 'round'; x.stroke();
+  });
+  byKind('site').forEach(drawSite);
+  byKind('garden').forEach(it => at(it, () => {     // garden bed: edging, mulch, shrubs and flowers
+    let seed = hash(it.id); const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+    const rx = it.w/MPP/2, ry = it.d/MPP/2;
+    x.beginPath(); x.ellipse(0, 0, rx, ry, 0, 0, Math.PI*2); x.fillStyle = '#7a5634'; x.fill(); x.lineWidth = 3; x.strokeStyle = '#cfc8b6'; x.stroke();
+    const spot = k => { const a = rnd()*Math.PI*2, r = Math.sqrt(rnd())*k; return [Math.cos(a)*rx*r, Math.sin(a)*ry*r]; };
+    const area = Math.PI*(it.w/2)*(it.d/2), FLOWERS = ['#e94f7a','#f5c518','#9b59d0','#ffffff','#ff8a3d'];
+    for (let i = 0; i < Math.max(5, Math.round(area/7)); i++) { const [px, py] = spot(0.72), r = (0.75 + rnd()*0.55)/MPP;
+      x.beginPath(); x.arc(px, py, r, 0, Math.PI*2); x.fillStyle = leafCols[Math.floor(rnd()*leafCols.length)]; x.fill(); x.lineWidth = 0.8; x.strokeStyle = '#2f5e22'; x.stroke(); }
+    for (let i = 0; i < Math.max(8, Math.round(area/3)); i++) { const [px, py] = spot(0.82), r = (0.26 + rnd()*0.14)/MPP;
+      x.beginPath(); x.arc(px, py, r, 0, Math.PI*2); x.fillStyle = FLOWERS[Math.floor(rnd()*FLOWERS.length)]; x.fill(); }
+  }));
+  byKind('hedge').forEach(it => at(it, () => { x.fillStyle = '#4f8a34'; x.fillRect(-it.w/MPP/2, -it.d/MPP/2, it.w/MPP, it.d/MPP); }));
+  byKind('bay').forEach(it => at(it, () => {        // parking space: sealed, white lines on three sides, open at the road end
+    const w = it.w/MPP, d = it.d/MPP; x.fillStyle = ASPH; x.fillRect(-w/2, -d/2, w, d);
+    x.beginPath(); x.moveTo(-w/2, d/2); x.lineTo(-w/2, -d/2); x.lineTo(w/2, -d/2); x.lineTo(w/2, d/2);
+    x.lineWidth = 0.9; x.strokeStyle = '#ffffff'; x.lineJoin = 'miter'; x.stroke();
+  }));
+  byKind('bld').forEach(it => at(it, () => {
+    const w = it.w/MPP, d = it.d/MPP, col = new THREE.Color(it.roof || '#8d969f').multiplyScalar(it.num ? 1 : BLD_SHADE);   // a cabin's roof matches the legend
+    x.fillStyle = '#' + col.getHexString(); x.fillRect(-w/2, -d/2, w, d);
+    x.fillStyle = 'rgba(0,0,0,0.14)';                               // two-tone roof, flat (no drop shadow)
+    if (w >= d) x.fillRect(-w/2, 0, w, d/2); else x.fillRect(0, -d/2, w/2, d);
+    x.lineWidth = 1.4; x.strokeStyle = '#56606a'; x.strokeRect(-w/2, -d/2, w, d);
+  }));
+  byKind('power').forEach(it => { x.fillStyle = '#4a5560'; x.beginPath(); x.arc(PX(it.x), PY(it.z), 5, 0, Math.PI*2); x.fill(); x.fillStyle = '#ffd200'; x.beginPath(); x.arc(PX(it.x), PY(it.z), 2, 0, Math.PI*2); x.fill(); });
+  byKind('reel').forEach(it => { x.fillStyle = '#e3262b'; x.fillRect(PX(it.x)-8, PY(it.z)-8, 16, 16); x.lineWidth = 1; x.strokeStyle = '#7a1013'; x.strokeRect(PX(it.x)-8, PY(it.z)-8, 16, 16); });
+  byKind('tank').forEach(it => { x.beginPath(); x.arc(PX(it.x), PY(it.z), it.r/MPP, 0, Math.PI*2); x.fillStyle = '#c9d0d6'; x.fill(); x.lineWidth = 1.4; x.strokeStyle = '#56606a'; x.stroke(); });
+  byKind('tree').forEach(it => {
+    let seed = hash(it.id); const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+    const r = it.r/MPP, cx = PX(it.x), cy = PY(it.z), n = Math.max(3, Math.round(r/12));
+    const cols = leafCols, base = cols[Math.floor(rnd()*cols.length)];
+    x.fillStyle = '#356f2a';
+    for (let i = 0; i < n; i++) { const a = Math.PI*2*i/n + rnd(); x.beginPath(); x.arc(cx+Math.cos(a)*r*.42, cy+Math.sin(a)*r*.42, r*.6, 0, Math.PI*2); x.fill(); }
+    x.fillStyle = base;
+    for (let i = 0; i < n; i++) { const a = Math.PI*2*i/n + .5; x.beginPath(); x.arc(cx-r*.1+Math.cos(a)*r*.3, cy-r*.1+Math.sin(a)*r*.3, r*.42, 0, Math.PI*2); x.fill(); }
+    x.fillStyle = 'rgba(255,255,255,0.18)'; x.beginPath(); x.arc(cx-r*.25, cy-r*.28, r*.22, 0, Math.PI*2); x.fill();
+  });
+  // directions shown on screen are printed too: the route from the entrance to the chosen site
+  if (rPts && rPts.length > 1) {
+    x.lineCap = x.lineJoin = 'round';
+    const trace = () => { x.beginPath(); rPts.forEach(([wx, wz], i) => i ? x.lineTo(PX(wx), PY(wz)) : x.moveTo(PX(wx), PY(wz))); };
+    trace(); x.lineWidth = 12; x.strokeStyle = '#ffffff'; x.stroke();
+    trace(); x.lineWidth = 8; x.strokeStyle = '#1f6fb5'; x.stroke();
+    const [wx0, wz0] = rPts[0]; x.beginPath(); x.arc(PX(wx0), PY(wz0), 7, 0, Math.PI * 2); x.fillStyle = '#ffffff'; x.fill(); x.lineWidth = 3; x.strokeStyle = '#1f6fb5'; x.stroke();
+    if (rSite) drawSite(rSite);   // the chosen site sits on top, so the line stops at its edge
+  }
+  x.restore();
+  // labels, in page pixels, larger than on screen for A4 reading
+  const text = (t, px, py, size, col, halo = '#fff', weight = 900, align = 'center') => {
+    x.font = `${weight} ${size}px Montserrat, sans-serif`; x.textAlign = align; x.textBaseline = 'middle';
+    if (halo) { x.lineWidth = size*0.24; x.strokeStyle = halo; x.lineJoin = 'round'; x.strokeText(t, px, py); }
+    x.fillStyle = col; x.fillText(t, px, py);
+  };
+  const badgeLabel = (t, px, py, size, badge, bcol, square) => {
+    x.font = `900 ${size}px Montserrat, sans-serif`;
+    const tw = x.measureText(t).width, bw = badge ? (square ? size*1.9 : size*1.3) : 0, gap = badge ? size*0.35 : 0;
+    const total = bw + gap + tw, left = px - total/2;
+    x.fillStyle = 'rgba(255,255,255,0.94)'; x.beginPath();
+    x.roundRect ? x.roundRect(left - size*0.4, py - size*0.85, total + size*0.8, size*1.7, size*0.4) : x.rect(left - size*0.4, py - size*0.85, total + size*0.8, size*1.7); x.fill();
+    if (badge && square) {
+      x.fillStyle = '#fffaf0'; x.fillRect(left, py - size*0.6, bw, size*1.2);
+      x.lineWidth = size*0.12; x.strokeStyle = RED; x.strokeRect(left, py - size*0.6, bw, size*1.2);
+      text(badge, left + bw/2, py + 1, size*0.7, RED, null);
+    } else if (badge) {
+      drawBadge(x, badge, bcol, left + bw/2, py, bw/2);
+    }
+    text(t, left + bw + gap, py + 1, size, '#1d2a33', null, 900, 'left');
+  };
+  const pg = it => P(PX(it.x), PY(it.z));
+  // label placement: boxes already used on the page, so no two labels (or a label and a site number) overlap
+  const placed = [], fx0 = OX + 8, fx1 = OX + IW*K - 8, fy0 = OY + 8, fy1 = OY + IH*K - 8;
+  const clash = b => placed.some(p => b.x0 < p.x1 && b.x1 > p.x0 && b.y0 < p.y1 && b.y1 > p.y0);
+  const labelSize = (t, size, badge, square) => { x.font = `900 ${size}px Montserrat, sans-serif`;
+    const bw = badge ? (square ? size*1.9 : size*1.3) : 0, gap = badge ? size*0.35 : 0;
+    return {w: bw + gap + x.measureText(t).width + size*0.8, h: size*1.7}; };
+  function placeLabel(t, px, py, size, badge, bcol, square) {
+    const {w, h} = labelSize(t, size, badge, square), pad = 6, step = size*0.8, tries = [[0, 0]];
+    for (let r = 1; r <= 14; r++) for (const [dx, dy] of [[0,-1],[0,1],[1,0],[-1,0],[1,-1],[-1,-1],[1,1],[-1,1]]) tries.push([dx*r*step*1.6, dy*r*step]);
+    for (const [dx, dy] of tries) {
+      const cx = px + dx, cy = py + dy, b = {x0: cx - w/2 - pad, x1: cx + w/2 + pad, y0: cy - h/2 - pad, y1: cy + h/2 + pad};
+      if (b.x0 < fx0 || b.x1 > fx1 || b.y0 < fy0 || b.y1 > fy1 || clash(b)) continue;
+      badgeLabel(t, cx, cy, size, badge, bcol, square); placed.push(b); return;
+    }
+    badgeLabel(t, px, py, size, badge, bcol, square);   // nowhere free nearby: keep its usual spot
+    placed.push({x0: px - w/2, x1: px + w/2, y0: py - h/2, y1: py + h/2});
+  }
+  byKind('site').filter(i => i.ptype !== 'CAB').forEach(it => {   // cabin sites show their number on the cabin roof
+    const b = bbox(sitePts(it)), r = (it.rot || 0)*Math.PI/180;
+    const ox = b.cx*Math.cos(r) - b.cz*Math.sin(r), oz = b.cx*Math.sin(r) + b.cz*Math.cos(r);
+    const [px, py] = P(PX(it.x + ox), PY(it.z + oz));
+    x.font = '900 100px Montserrat, sans-serif'; const tw100 = Math.max(x.measureText(String(it.num)).width, x.measureText('88').width);
+    const fs = Math.min(40, b.w/MPP*K*0.7*100/tw100);
+    text(String(it.num ?? ''), px, py + 3, fs, '#14171a', null);
+    const nw = x.measureText(String(it.num ?? '')).width; placed.push({x0: px - nw/2 - 4, x1: px + nw/2 + 4, y0: py - fs*0.55, y1: py + fs*0.6});
+  });
+  byKind('bld').filter(i => i.num).forEach(it => {   // numbered buildings (cabins): black number on the roof, like the site numbers
+    const [px, py] = pg(it), fs = Math.min(34, Math.min(it.w, it.d)/MPP*K*0.6);
+    text(String(it.num), px, py + 3, fs, '#14171a', null);
+    const nw = x.measureText(String(it.num)).width; placed.push({x0: px - nw/2 - 4, x1: px + nw/2 + 4, y0: py - fs*0.55, y1: py + fs*0.6});
+  });
+  byKind('bld').filter(i => i.label).forEach(it => { const [px, py] = pg(it), [dx, dy] = it.lp || [0, 0]; placeLabel(it.label, px + dx, py + dy, (it.label.length > 20 ? 22 : 28)*(it.ls || 1), it.badge, it.bcol); });
+  byKind('poi').forEach(it => { const [px, py] = pg(it), [dx, dy] = it.lp || [0, 0]; placeLabel(it.label, px + dx, py + dy, 26*(it.ls || 1), it.badge, it.bcol); });
+  byKind('dump').forEach(it => { const [px, py] = pg(it), [dx, dy] = it.lp || [0, -34]; placeLabel(it.label || 'DUMP POINT', px + dx, py + dy, 22, it.badge || 'dump', it.bcol || '#6b4a2b'); });
+  byKind('sign').forEach(it => { const [px, py] = pg(it); placeLabel(it.label || '', px, py - 20, 38, it.badge || null, null, true); });
+  byKind('here').forEach(it => {
+    const [px, py] = pg(it);
+    x.fillStyle = RED; x.beginPath(); x.roundRect ? x.roundRect(px - 200, py - 130, 400, 110, 14) : x.rect(px - 200, py - 130, 400, 110); x.fill();
+    x.lineWidth = 6; x.strokeStyle = '#fff'; x.stroke();
+    text(it.label || 'YOU ARE HERE', px, py - 75, 46, '#fff', null);
+    x.beginPath(); x.arc(px, py, 16, 0, Math.PI*2); x.fillStyle = RED; x.fill(); x.lineWidth = 5; x.stroke();
+  });
+  // frame, title band
+  x.lineWidth = 8; x.strokeStyle = SC.band; x.strokeRect(OX - 4, OY - 4, IW*K + 8, IH*K + 8);
+  x.fillStyle = SC.band; x.fillRect(0, 0, W, 214);
+  text("BLUEGUM REACH TOURIST PARK", 90, 86, 76, '#fff', null, 900, 'left');
+  text("Settlers Way  \u00b7  sample park, randomly generated", 92, 160, 36, SC.sub, null, 600, 'left');
+  if (rSite && rPts) {   // directions on the print: say where they lead
+    const dx = W - 300 - 25/MPP*K - 90;     // just left of the scale bar and north arrow
+    text('DIRECTIONS TO ' + (rSite.ptype === 'CAB' ? 'CABIN ' : 'SITE ') + rSite.num, dx, 86, 58, '#fff', null, 900, 'right');
+    text('Follow the blue line from the entrance', dx, 160, 34, SC.sub, null, 600, 'right');
+  }
+  // legend
+  const lx = OX + IW*K + 70, ly = OY, lw = W - lx - 70, rows = [['sq','#f3d9b1','WATERFRONT CABIN'],['sq','#9fd3f0','DT = DRIVE-THROUGH SITE'],['sq','#f6c454','P = POWERED SITE'],['sq','#b9e3a0','UP = UNPOWERED SITE'],['sq','#e3262b','FIRE HOSE REEL'],['sq','#3fb2e0','SWIMMING POOL'],['sq','#97c964','PARK & PLAYGROUND'],['sq','#bdbab2','ROAD']];
+  const lh = 96 + rows.length*58;
+  x.fillStyle = 'rgba(255,255,255,0.96)'; x.beginPath(); x.roundRect ? x.roundRect(lx, ly, lw, lh, 16) : x.rect(lx, ly, lw, lh); x.fill();
+  x.lineWidth = 2; x.strokeStyle = '#c9d0c3'; x.stroke();
+  text('LEGEND', lx + 30, ly + 50, 36, INK, null, 900, 'left');
+  rows.forEach(([k, v, t], i) => {
+    const yy = ly + 112 + i*58, xx = lx + 62;
+    if (k === 'dot') { x.fillStyle = v; x.beginPath(); x.arc(xx, yy, 14, 0, Math.PI*2); x.fill(); x.fillStyle = '#ffd200'; x.beginPath(); x.arc(xx, yy, 5, 0, Math.PI*2); x.fill(); text(t, xx + 44, yy + 2, 26, INK, null, 800, 'left'); }
+    else if (k === 'sq') { x.fillStyle = v; x.fillRect(xx - 20, yy - 20, 40, 40); x.lineWidth = 2; x.strokeStyle = 'rgba(0,0,0,.4)'; x.strokeRect(xx - 20, yy - 20, 40, 40); text(t, xx + 44, yy + 2, 30, INK, null, 800, 'left'); }
+    else { text(v, xx - 20, yy + 2, 32, INK, null, 900, 'left'); text(t, xx + 44, yy + 2, 30, INK, null, 700, 'left'); }
+  });
+  { // speed limit, once, below the legend (replaces the signs that were on the roads)
+    const sy = ly + lh + 80, sx = lx + 70;
+    x.beginPath(); x.arc(sx, sy, 46, 0, Math.PI*2); x.fillStyle = '#fff'; x.fill(); x.lineWidth = 11; x.strokeStyle = RED; x.stroke();
+    text('10', sx, sy + 3, 40, '#1d2a33', null, 900);
+    text('SPEED LIMIT 10 KM/H', sx + 70, sy - 16, 30, INK, null, 800, 'left');
+    text('throughout the park', sx + 70, sy + 22, 26, '#4d5650', null, 600, 'left');
+  }
+  // north arrow and 25 m scale bar in the title band
+  const nx = W - 130, ny = 107;
+  x.fillStyle = 'rgba(255,255,255,0.95)'; x.beginPath(); x.arc(nx, ny, 80, 0, Math.PI*2); x.fill();
+  x.save(); x.translate(nx, ny + 6);
+  x.fillStyle = RED; x.beginPath(); x.moveTo(0,-60); x.lineTo(22,14); x.lineTo(0,2); x.lineTo(-22,14); x.closePath(); x.fill();
+  x.fillStyle = '#9aa3ad'; x.beginPath(); x.moveTo(0,60); x.lineTo(22,14); x.lineTo(0,2); x.lineTo(-22,14); x.closePath(); x.fill();
+  x.restore(); text('N', nx + 48, ny - 44, 34, INK, null);
+  const m25 = 25/MPP*K, sx = W - 300 - m25, sy = 112;
+  x.fillStyle = 'rgba(255,255,255,0.95)'; x.fillRect(sx - 24, sy - 62, m25 + 48, 114);
+  for (let i = 0; i < 5; i++) { x.fillStyle = i % 2 ? '#fff' : INK; x.fillRect(sx + i*m25/5, sy, m25/5, 16); x.lineWidth = 2; x.strokeStyle = INK; x.strokeRect(sx + i*m25/5, sy, m25/5, 16); }
+  [0, 10, 25].forEach(v => text(String(v), sx + v/25*m25, sy - 18, 28, INK, null, 700));
+  text('metres (approximate)', sx + m25/2, sy + 42, 22, '#5a646c', null, 600);
+  // credit, bottom-right beside the map: the same words as the page footer, one part per line
+  const credit = document.querySelector('footer').textContent.split('\u00b7').map(s => s.trim()).filter(Boolean);
+  credit.forEach((t, i) => text(t, W - 70, OY + IH*K - 20 - (credit.length - 1 - i)*40, 26, '#4d5650', null, 600, 'right'));
+  return c;
+}
+$('print').onclick = async () => {
+  if (!downloads || !window.jspdf) return;
+  const btn = $('print'); btn.disabled = true;
+  try {
+    const pdf = new jspdf.jsPDF({orientation: 'landscape', unit: 'mm', format: 'a4'});
+    pdf.addImage(flatMapCanvas().toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 297, 210);
+    await downloads.save({filename: 'sample-park-map-A4.pdf', data: pdf.output('arraybuffer')});
+  } catch (e) { if (e && e.code === 'host_unavailable') btn.title = 'This app can’t save files – open the map in a browser to print'; }
+  btn.disabled = false;
+};
+
+$('preview').onclick = async () => {
+  if (!downloads) return;
+  const until = Date.now() + 30*24*3600*1000;
+  status('Preparing the preview\u2026');
+  try {
+    await downloads.save({filename: 'sample-park-map-preview.html', data: exportHtml(until)});
+    status('Preview saved \u2013 works until ' + new Date(until).toLocaleDateString('en-AU', {day: 'numeric', month: 'short', year: 'numeric'}));
+  } catch (e) { status(e && e.code === 'declined' ? 'Preview cancelled' : 'Couldn\u2019t save the preview \u2013 try again'); }
+};
+$('publish').onclick = async () => {
+  if (!downloads) return;
+  status('Preparing the web page…');
+  try { await downloads.save({filename: 'sample-park-map.html', data: exportHtml()}); status('Published – the .html file is saved'); }
+  catch (e) {
+    const c = e && e.code;
+    status(c === 'declined' ? 'Publish cancelled' : c === 'host_unavailable' ? 'This app can’t save files – open the map in a browser' : c === 'rate_limited' ? 'Busy – try again in a moment' : 'Couldn’t publish – try again');
+  }
+};
+$('done').onclick = () => setEditing(false);
+
+// picking and dragging (capture phase so the camera doesn't orbit while an item is dragged)
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), groundPlane = new THREE.Plane(new THREE.Vector3(0,1,0), 0), hitPt = new THREE.Vector3();
+let drag = null;
+function setRay(e) { const r = renderer.domElement.getBoundingClientRect(); ndc.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ndc, camera); }
+function pickId() {
+  const hits = ray.intersectObjects(itemsGroup.children, true);
+  for (const h of hits) { let o = h.object; while (o && !o.userData.id) o = o.parent; if (o) return o.userData.id; }
+  return null;
+}
+stage.addEventListener('pointerdown', e => {
+  if (!editing || e.target !== renderer.domElement || e.button > 0) return;
+  setRay(e); const id = pickId();
+  if (!id) { drag = {empty: true, x: e.clientX, y: e.clientY}; return; }
+  e.stopPropagation(); e.preventDefault();
+  const it = findItem(id); select(id);
+  ray.ray.intersectPlane(groundPlane, hitPt);
+  drag = {id, it, dx: it.x - hitPt.x, dz: it.z - hitPt.z, moved: false, before: JSON.stringify(items), pid: e.pointerId};
+  controls.enabled = false;
+  try { renderer.domElement.setPointerCapture(e.pointerId); } catch (_) {}
+}, true);
+renderer.domElement.addEventListener('pointermove', e => {
+  if (!drag || drag.empty) return;
+  setRay(e); if (!ray.ray.intersectPlane(groundPlane, hitPt)) return;
+  drag.it.x = r2(hitPt.x + drag.dx); drag.it.z = r2(hitPt.z + drag.dz); drag.moved = true;
+  objById.get(drag.id).position.set(drag.it.x, 0, drag.it.z); refreshSel();
+});
+const endDrag = e => {
+  if (!drag) return;
+  if (drag.empty) { if (Math.hypot(e.clientX-drag.x, e.clientY-drag.y) < 6) select(null); }
+  else if (drag.moved) { undoStack.push(drag.before); $('undo').disabled = false; markDirty(); }
+  drag = null; controls.enabled = true;
+};
+renderer.domElement.addEventListener('pointerup', endDrag);
+renderer.domElement.addEventListener('pointercancel', endDrag);
+addEventListener('keydown', e => {
+  if (!editing || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (e.key === 'q' || e.key === 'Q') rotateSel(-15);
+  else if (e.key === 'e' || e.key === 'E') rotateSel(15);
+  else if ((e.key === 'Delete' || e.key === 'Backspace') && selId) { e.preventDefault(); $('det').querySelector('[data-act=del]')?.click(); }
+  else if (e.key === 'z' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $('undo').click(); }
+  else if (e.key === 'Escape') select(null);
+});
+addEventListener('beforeunload', e => { if (editing && dirty && canSave) { e.preventDefault(); e.returnValue = ''; } });
+
+// ---------- tap a site: a small toolbar with its number and Directions, which draws the way from the entrance ----------
+const sitePop = $('sitepop'), sitePopN = $('sitepop-n');
+let routeSite = null;   // the site the current directions lead to (also marked on the A4 map)
+let a4Timer = 0;
+const sendA4 = () => { if (!window.ipmEmbed) return; clearTimeout(a4Timer); a4Timer = setTimeout(() => { try { parent.postMessage({type: 'campatlas-a4', src: flatMapCanvas().toDataURL('image/jpeg', 0.88)}, '*'); } catch (_) {} }, 250); };
+let popSite = null, routeMesh = null, routeDot = null, routePts = null, routeCum = null;
+const tapAt = {x: 0, y: 0, on: false};
+const W2P = (x, z) => [x / MPP + CX, z / MPP + CY], P2W = (px, py) => [(px - CX) * MPP, (py - CY) * MPP];
+function siteCentre(it) {
+  const b = bbox(sitePts(it)), r = (it.rot || 0) * Math.PI / 180;
+  return [it.x + b.cx * Math.cos(r) - b.cz * Math.sin(r), it.z + b.cx * Math.sin(r) + b.cz * Math.cos(r)];
+}
+function proj(p, a, b) {                       // nearest point to p on segment a-b (map pixels)
+  const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy || 1;
+  const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L));
+  const x = a[0] + t * dx, y = a[1] + t * dy;
+  return {t, x, y, d: Math.hypot(p[0] - x, p[1] - y)};
+}
+// road network: every drivable road line, joined wherever one road's end meets another road
+let graph = null;
+function roadGraph() {
+  if (graph) return graph;
+  const lines = GEN.roads.filter(r => !r.path && !r.exit).map(r => r.p.map(q => [q[0], q[1]]));
+  const mainL = GEN.roads.filter(r => !r.path && !r.exit).map(r => !!r.main);   // main roads cost half, so directions keep to them
+  const nodes = [], adj = [], keys = new Map();
+  const node = (x, y) => { const k = Math.round(x * 2) + ',' + Math.round(y * 2); if (keys.has(k)) return keys.get(k);
+    nodes.push([x, y]); adj.push([]); keys.set(k, nodes.length - 1); return nodes.length - 1; };
+  const link = (a, b, f = 1) => { if (a === b) return; const d = Math.hypot(nodes[a][0] - nodes[b][0], nodes[a][1] - nodes[b][1]) * f; adj[a].push([b, d]); adj[b].push([a, d]); };
+  const ends = []; lines.forEach((l, li) => { ends.push([l[0], li]); ends.push([l[l.length - 1], li]); });
+  const joins = [];
+  lines.forEach((l, li) => {
+    const pts = [l[0]];
+    for (let i = 1; i < l.length; i++) {
+      const a = l[i - 1], b = l[i], cuts = [];
+      ends.forEach(([p, pl]) => { if (pl === li) return; const c = proj(p, a, b); if (c.d < 14 && c.t > 0.001 && c.t < 0.999) { cuts.push(c); joins.push([p, [c.x, c.y]]); } });
+      cuts.sort((u, v) => u.t - v.t).forEach(c => pts.push([c.x, c.y]));
+      pts.push(b);
+    }
+    for (let i = 1; i < pts.length; i++) link(node(...pts[i - 1]), node(...pts[i]), mainL[li] ? 0.5 : 1);
+  });
+  joins.forEach(([p, c]) => link(node(...p), node(...c)));
+  // road ends that stop just short of a bend point of another road
+  ends.forEach(([p, pl]) => { let best = -1, bd = 14; const n = node(...p);
+    nodes.forEach((q, i) => { if (i === n) return; const d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < bd && !adj[n].some(e => e[0] === i)) { bd = d; best = i; } });
+    if (best >= 0 && adj[n].length < 2) link(n, best); });
+  return graph = {nodes, adj};
+}
+function shortest(g, from) {                     // distances and previous nodes from one node
+  const n = g.nodes.length, dist = new Array(n).fill(Infinity), prev = new Array(n).fill(-1), done = new Array(n).fill(false);
+  dist[from] = 0;
+  for (;;) {
+    let u = -1, best = Infinity;
+    for (let i = 0; i < n; i++) if (!done[i] && dist[i] < best) { best = dist[i]; u = i; }
+    if (u < 0) break; done[u] = true;
+    for (const [v, d] of g.adj[u]) if (dist[u] + d < dist[v]) { dist[v] = dist[u] + d; prev[v] = u; }
+  }
+  return {dist, prev};
+}
+let fromEntrance = null;
+function routeTo(it) {                           // map-pixel points from the entrance to the site
+  const g = roadGraph();
+  if (!fromEntrance) { let s = 0, bd = Infinity; g.nodes.forEach((q, i) => { const d = Math.hypot(q[0] - GEN.ent, q[1] - 772); if (d < bd) { bd = d; s = i; } }); fromEntrance = shortest(g, s); }
+  const goal = W2P(...siteCentre(it));
+  // the site's long side points at the road it is entered from, so prefer roads straight off its end
+  const bb = bbox(sitePts(it)), r = (it.rot || 0) * Math.PI / 180, ax = bb.d > bb.w ? [-Math.sin(r), Math.cos(r)] : [Math.cos(r), Math.sin(r)];
+  let best = null;                               // the road edge closest to the site, then the cheaper way onto it
+  g.adj.forEach((es, a) => es.forEach(([b]) => { if (b < a) return; const c = proj(goal, g.nodes[a], g.nodes[b]);
+    const vx = goal[0] - c.x, vy = goal[1] - c.y, vl = Math.hypot(vx, vy) || 1; c.s = c.d * (Math.abs((vx * ax[0] + vy * ax[1]) / vl) > 0.7 ? 1 : 1.6);
+    if (!best || c.s < best.c.s) best = {a, b, c}; }));
+  if (!best) return null;
+  const via = [best.a, best.b].map(i => ({i, cost: fromEntrance.dist[i] + Math.hypot(g.nodes[i][0] - best.c.x, g.nodes[i][1] - best.c.y)})).sort((u, v) => u.cost - v.cost)[0];
+  if (!isFinite(via.cost)) return null;
+  const pts = []; for (let i = via.i; i >= 0; i = fromEntrance.prev[i]) pts.push(g.nodes[i]);
+  pts.reverse(); pts.push([best.c.x, best.c.y], goal);
+  return pts;
+}
+// route shape: drop tiny zig-zags at junctions, then round each turn with the park's kerb radius (28 px = 8.4 m)
+function simplify(pts, tol) {                    // Douglas-Peucker, map pixels
+  if (pts.length < 3) return pts.slice();
+  const keep = new Array(pts.length).fill(false); keep[0] = keep[pts.length - 1] = true;
+  const stack = [[0, pts.length - 1]];
+  while (stack.length) {
+    const [i, j] = stack.pop(); const a = pts[i], b = pts[j], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+    let far = -1, fd = tol;
+    for (let k = i + 1; k < j; k++) { const d = Math.abs((pts[k][0] - a[0]) * dy - (pts[k][1] - a[1]) * dx) / L; if (d > fd) { fd = d; far = k; } }
+    if (far >= 0) { keep[far] = true; stack.push([i, far], [far, j]); }
+  }
+  return pts.filter((p, k) => keep[k]);
+}
+function roundCorners(p, R) {
+  if (p.length < 3) return p;
+  const cum = [0]; for (let i = 1; i < p.length; i++) cum.push(cum[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
+  const total = cum[cum.length - 1];
+  const at = s => { s = Math.max(0, Math.min(total, s)); let i = 1; while (i < cum.length - 1 && cum[i] < s) i++;
+    const f = (s - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1); return [p[i - 1][0] + (p[i][0] - p[i - 1][0]) * f, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * f]; };
+  const out = [p[0]]; let done = 0;
+  for (let i = 1; i < p.length - 1; i++) {
+    const a = p[i - 1], b = p[i], c = p[i + 1], ux = b[0] - a[0], uy = b[1] - a[1], vx = c[0] - b[0], vy = c[1] - b[1];
+    const cos = (ux * vx + uy * vy) / ((Math.hypot(ux, uy) * Math.hypot(vx, vy)) || 1), turn = Math.acos(Math.max(-1, Math.min(1, cos)));
+    if (turn < 0.2) continue;                    // near-straight: the point stays as it is
+    const segIn = cum[i] - cum[i - 1], segOut = cum[i + 1] - cum[i];   // two turns close together share the stretch between them
+    const t = Math.min(R * Math.tan(Math.min(turn, 2.6) / 2), cum[i] - done, segIn * (i > 1 ? 0.5 : 1), segOut * 0.5);
+    if (t < 1) continue;
+    for (let k = 1; k < i; k++) if (cum[k] > done && cum[k] < cum[i] - t) out.push(p[k]);
+    const s0 = at(cum[i] - t), s1 = at(cum[i] + t);
+    for (let j = 0; j <= 10; j++) { const u = j / 10, m = 1 - u;  // quadratic curve through the corner, tangent to both roads
+      out.push([m * m * s0[0] + 2 * m * u * b[0] + u * u * s1[0], m * m * s0[1] + 2 * m * u * b[1] + u * u * s1[1]]); }
+    done = cum[i] + t;
+  }
+  for (let k = 1; k < p.length; k++) if (cum[k] > done) out.push(p[k]);
+  return out;
+}
+function thin(p, minD) {                         // drop route points bunched closer than minD px, keeping the turn off the road into the site
+  if (p.length < 4) return p.slice();
+  const end = p.length - 2, out = [p[0]];
+  for (let i = 1; i < end; i++) { const q = out[out.length - 1]; if (Math.hypot(p[i][0] - q[0], p[i][1] - q[1]) >= minD) out.push(p[i]); }
+  while (out.length > 1 && Math.hypot(out[out.length - 1][0] - p[end][0], out[out.length - 1][1] - p[end][1]) < minD) out.pop();
+  out.push(p[end], p[end + 1]); return out;
+}
+function clearRoute() {
+  [routeMesh, routeDot].forEach(m => { if (m) { scene.remove(m); m.geometry.dispose(); } });
+  routeMesh = routeDot = routePts = routeCum = null;
+}
+function routeWorld(px) {                         // map-pixel route -> smoothed points in metres
+  px = roundCorners(thin(simplify(px, 2), 8), 28);
+  return px.map(p => P2W(p[0], p[1])).filter((p, i, a) => !i || Math.hypot(p[0] - a[i - 1][0], p[1] - a[i - 1][1]) > 0.05);
+}
+function drawRoute(px) {
+  clearRoute();
+  const w = routeWorld(px);
+  if (w.length < 2) return;
+  const half = 1.3, pos = [], idx = [];
+  w.forEach((p, i) => {
+    const a = w[Math.max(0, i - 1)], b = w[Math.min(w.length - 1, i + 1)], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz) || 1;
+    const nx = -dz / L * half, nz = dx / L * half;
+    pos.push(p[0] + nx, 0.32, p[1] + nz, p[0] - nx, 0.32, p[1] - nz);
+    if (i) { const k = i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); }
+  });
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx);
+  routeMesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({color: '#1f6fb5', side: THREE.DoubleSide, depthWrite: false, transparent: true, opacity: 0.92}));
+  routeMesh.renderOrder = 5; scene.add(routeMesh);
+  routeDot = new THREE.Mesh(new THREE.SphereGeometry(1.5, 16, 12), new THREE.MeshBasicMaterial({color: '#ffffff'}));
+  routeDot.renderOrder = 6; scene.add(routeDot);
+  routePts = w; routeCum = [0]; for (let i = 1; i < w.length; i++) routeCum.push(routeCum[i - 1] + Math.hypot(w[i][0] - w[i - 1][0], w[i][1] - w[i - 1][1]));
+}
+// the selected site is shown in a darker shade of its own colour instead of getting a box drawn round it
+const hiCache = {};
+const hiFill = c => hiCache[c] || (hiCache[c] = exactMat('#' + new THREE.Color(c).multiplyScalar(0.62).getHexString(), SITE_OFFSET));   // same shade as the print
+let hiSite = null;   // {fill, fillMat}
+function highlightSite(it) {
+  unhighlightSite();
+  const o = it && objById.get(it.id); if (!o) return;
+  const fills = Object.values(fillCache), meshes = []; o.traverse(m => { if (m.isMesh) meshes.push(m); });
+  const fill = meshes.find(m => fills.includes(m.material)); if (!fill) return;
+  hiSite = {fill, fillMat: fill.material};
+  fill.material = hiFill(fill.material.userData.hex);
+}
+function unhighlightSite() {
+  if (!hiSite) return;
+  hiSite.fill.material = hiSite.fillMat;
+  hiSite = null;
+}
+function openSite(it) {
+  const hadRoute = !!routeSite; popSite = it; clearRoute(); routeSite = null; if (hadRoute) sendA4();
+  sitePopN.textContent = (it.ptype === 'CAB' ? 'Cabin ' : 'Site ') + it.num; sitePop.hidden = false;
+  highlightSite(it);
+  controls.autoRotate = false; press($('vspin'), false);
+}
+function closeSite() { if (!popSite && !routeMesh) return; const hadRoute = !!routeSite; popSite = null; sitePop.hidden = true; unhighlightSite(); clearRoute(); routeSite = null; if (hadRoute) sendA4(); }
+renderer.domElement.addEventListener('pointerdown', e => { tapAt.x = e.clientX; tapAt.y = e.clientY; tapAt.on = true; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!tapAt.on || editing) return; tapAt.on = false;
+  if (Math.hypot(e.clientX - tapAt.x, e.clientY - tapAt.y) > 6) return;
+  setRay(e); const id = pickId(); let it = id && findItem(id);
+  if (it && it.kind !== 'site') it = items.find(s => s.kind === 'site' && (s.cabin === it.id || s.bay === it.id)) || it;   // tapping a cabin or its parking space opens its cabin site
+  if (it && it.kind === 'site') openSite(it); else closeSite();
+});
+$('sitepop-go').onclick = () => {
+  if (!popSite) return; const site = popSite, px = routeTo(site); if (!px) return;
+  drawRoute(px); highlightSite(site); routeSite = site; sendA4(); popSite = null; sitePop.hidden = true; goTo(...views.top); press($('vtop'), true); press($('v3d'), false);
+};
+$('editbtn').addEventListener('click', closeSite);
+const popV = new THREE.Vector3();
+function tickSiteUI(now) {
+  if (popSite) {
+    const [cx, cz] = siteCentre(popSite); popV.set(cx, 1, cz).project(camera);
+    sitePop.style.visibility = popV.z > 1 ? 'hidden' : 'visible';
+    sitePop.style.left = ((popV.x + 1) / 2 * stage.clientWidth) + 'px'; sitePop.style.top = ((1 - popV.y) / 2 * stage.clientHeight) + 'px';
+  }
+  if (routeDot) {                                // a dot runs along the route, entrance to site
+    const total = routeCum[routeCum.length - 1], s = (now / 1000 * 30) % total;
+    let i = 1; while (i < routeCum.length - 1 && routeCum[i] < s) i++;
+    const a = routePts[i - 1], b = routePts[i], f = (s - routeCum[i - 1]) / ((routeCum[i] - routeCum[i - 1]) || 1);
+    routeDot.position.set(a[0] + (b[0] - a[0]) * f, 1.2, a[1] + (b[1] - a[1]) * f);
+  }
+}
+
+// ---------- saved layout + who may edit ----------
+(async () => {
+  // view-only copy embedded in the Interactive Park Maps website: no editing or saved layout.
+  // It sends the website an image of the A4 page, and Print hands the finished PDF to the website to save.
+  if (parent === window) return;
+  window.ipmEmbed = true;   // the A4 preview follows colour changes and directions
+  addEventListener('message', e => {
+    if (e.source !== parent || !e.data || e.data.type !== 'campatlas-print-ready' || !window.jspdf) return;
+    downloads = {save: o => { parent.postMessage({type: 'campatlas-save', data: o.data}, '*'); return Promise.resolve(); }};
+    $('print').hidden = false;
+  });
+  parent.postMessage({type: 'campatlas-print-hello'}, '*');
+  try { parent.postMessage({type: 'campatlas-a4', src: flatMapCanvas().toDataURL('image/jpeg', 0.88)}, '*'); } catch (_) {}
+  return;
+  const user = await claude.use('user');
+  let editor = false;
+  try { editor = user ? !!((await user.canEdit()) || (await user.isOwner())) : false; } catch (_) {}
+  db = await claude.use('db');
+  canSave = editor && !!db;
+  if (editor) $('editbtn').hidden = false;
+  downloads = await claude.use('downloads');
+  if (downloads && editor) { $('publish').hidden = false; $('preview').hidden = false; }
+  if (downloads && window.jspdf) $('print').hidden = false;
+  if (!db) return;
+  let unsub = null;
+  const timer = setTimeout(() => { if (editor) status('Saved layout can’t be reached yet'); }, 10000);
+  unsub = db.doc('layout/main').onSnapshot(snap => {
+    if (!snap.metadata.fromCache) clearTimeout(timer);
+    if (snap.exists && snap.data().savedAt) $('updated').textContent = 'Updated ' + new Date(snap.data().savedAt).toLocaleDateString('en-AU', {month: 'short', year: 'numeric'});
+    if (!snap.exists || (editing && dirty)) return;
+    try {
+      const saved = JSON.parse(snap.data().json);
+      if (Array.isArray(saved) && JSON.stringify(saved) !== JSON.stringify(items)) { items = saved; buildAll(); select(findItem(selId) ? selId : null); }
+    } catch (_) {}
+  }, () => clearTimeout(timer));
+})();
+
+// ---------- loop ----------
+const ease = t => t < .5 ? 2*t*t : 1 - (-2*t+2)**2/2;
+function loop(now) {
+  if (anim) {
+    const t = Math.min(1, (now - anim.t0) / 900), e = ease(t);
+    camera.position.lerpVectors(anim.p0, anim.p1, e); controls.target.lerpVectors(anim.q0, anim.q1, e);
+    if (t === 1) anim = null;
+  }
+  controls.update();
+  // keep the camera out of the ground and buildings: the look-at point stays on the map, and the camera stays above the trees
+  { const tg = controls.target, gx = (IW/2 - CX)*MPP, gz = (IH/2 - CY)*MPP;
+    const cx = Math.max(gx - GW/2, Math.min(gx + GW/2, tg.x)), cz = Math.max(gz - GD/2, Math.min(gz + GD/2, tg.z));
+    const cy = Math.max(-3, Math.min(3, tg.y));
+    if (cx !== tg.x || cz !== tg.z || cy !== tg.y) { const dx = cx - tg.x, dy = cy - tg.y, dz = cz - tg.z; tg.set(cx, cy, cz); camera.position.x += dx; camera.position.y += dy; camera.position.z += dz; }
+    const MIN_Y = 14;
+    if (camera.position.y < MIN_Y) {        // lift the camera, keeping the same distance from the look-at point
+      const off = camera.position.clone().sub(tg), d = off.length(), h = Math.hypot(off.x, off.z) || 1, ny = Math.min(MIN_Y, d*0.98), nh = Math.sqrt(Math.max(0, d*d - ny*ny));
+      camera.position.set(tg.x + off.x/h*nh, ny < MIN_Y ? MIN_Y : ny, tg.z + off.z/h*nh);
+    }
+    const dist = camera.position.distanceTo(tg), nr = Math.min(40, Math.max(0.5, Math.min(dist*0.12, camera.position.y*0.4)));
+    if (Math.abs(nr - camera.near) > 0.05) { camera.near = nr; camera.updateProjectionMatrix(); } }
+  compass(); tickSiteUI(now); renderer.render(scene, camera);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+}
+}
+</script>
+<script>
+// Header title and the line below it: when the text is wider than its space, it slowly glides to show the end,
+// pauses, and glides back, over and over. Re-measured whenever the header changes size.
+(function () {
+  const els = [...document.querySelectorAll('header .hd h1, header .hd > p')];
+  if (!els.length) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const inner = els.map(el => { const s = document.createElement('span'); s.className = 'mq'; while (el.firstChild) s.appendChild(el.firstChild); el.appendChild(s); return s; });
+  const anims = [];
+  function update() {
+    anims.splice(0).forEach(a => a.cancel());
+    els.forEach((el, i) => {
+      const d = Math.ceil(inner[i].scrollWidth - el.clientWidth);
+      if (d <= 2 || still.matches) return;
+      const leg = Math.max(1500, d / 40 * 1000), hold = 1500, total = 2*leg + 2*hold;   // about 40 px a second
+      const at = t => t / total, x = 'translateX(' + (-d) + 'px)';
+      const e = 'ease-in-out';                     // each glide eases in and out; the pauses stay still
+      anims.push(inner[i].animate([
+        {transform: 'translateX(0)', offset: 0}, {transform: 'translateX(0)', offset: at(hold), easing: e},
+        {transform: x, offset: at(hold + leg)}, {transform: x, offset: at(2*hold + leg), easing: e},
+        {transform: 'translateX(0)', offset: 1}], {duration: total, iterations: Infinity}));
+    });
+  }
+  let t = 0; const later = () => { clearTimeout(t); t = setTimeout(update, 150); };
+  new ResizeObserver(later).observe(document.querySelector('header'));
+  if (document.fonts) document.fonts.ready.then(later);
+  still.addEventListener && still.addEventListener('change', later);
+})();
+</script>
+<script>
+(function(){
+var c=document.getElementById('closeMap'),f=document.getElementById('fsMap');if(!c||!f||window.parent===window)return;
+addEventListener('message',function(e){
+  if(e.source!==window.parent||!e.data)return;
+  if(e.data.type==='campatlas-show-close'){c.hidden=false;f.hidden=true;c.closest('header').classList.add('has-close')}
+  else if(e.data.type==='campatlas-show-fullscreen'){f.hidden=false;c.hidden=true;f.closest('header').classList.add('has-close')}
+});
+c.addEventListener('click',function(){window.parent.postMessage({type:'campatlas-close'},'*')});
+f.addEventListener('click',function(){window.parent.postMessage({type:'campatlas-fullscreen'},'*')});
+window.parent.postMessage({type:'campatlas-close-hello'},'*');
+})();
+</script>
+</body>
+</html>
+
