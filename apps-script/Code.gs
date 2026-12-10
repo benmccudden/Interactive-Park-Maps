@@ -42,13 +42,13 @@ function doPost(e) {
     const details = [
       'Order ID: ' + data.orderId,
       'Received: ' + stamp + ' (Sydney time)',
-      'Status: awaiting payment check in Stripe',
+      'Status: quote to send (package, size and price are at the top of the notes)',
       '',
       'Park name: ' + data.park,
       'Address: ' + data.address + ', ' + data.town + ' ' + data.state + ' ' + data.postcode,
       'Email: ' + data.email,
       '',
-      'Notes / extras requested:',
+      'Notes, package and extras:',
       data.notes ? data.notes : '(none)',
       '',
       'Files: ' + saved.join(', ')
