@@ -30,7 +30,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Interactive Park Maps site, built from park-maps.html on the combined site by build-maps-only.cjs. Edit that page, not this one. */
-:root{--ink:#16202c;--blue:#0284c7;--blue-d:#0369a1;--hi:#0284c7;--body:#4a5868;--muted:#5b6878;--soft:#4a5868;--band:#f1f7fc;--line:#dbe5ee;--field:#cbd8e3;--green:#7cc33a;--wash:#eef6e6;--sage:#cfe3bf;color-scheme:light}
+:root{--content:1092px;--pad:clamp(16px,4vw,24px);--ink:#16202c;--blue:#0284c7;--blue-d:#0369a1;--hi:#0284c7;--body:#4a5868;--muted:#5b6878;--soft:#4a5868;--band:#f1f7fc;--line:#dbe5ee;--field:#cbd8e3;--green:#7cc33a;--wash:#eef6e6;--sage:#cfe3bf;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -38,7 +38,7 @@ body{margin:0;background:#fff;color:var(--ink);font-family:Geist,system-ui,-appl
 img{max-width:100%;height:auto}
 a{color:var(--ink)}a:hover{color:var(--blue)}
 input,select,textarea,button{font:inherit}
-.wrap{max-width:1140px;margin:0 auto;padding:0 max(5vw,16px)}
+.wrap{max-width:calc(var(--content) + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
 h2{margin:0;font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}
 h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.015em}
 .btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:14px 22px;border-radius:12px;border:0;cursor:pointer}
@@ -51,7 +51,7 @@ h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.015em}
 .center{text-align:center}.center .intro{margin-left:auto;margin-right:auto}
 /* header */
 .site{position:sticky;top:0;z-index:10;background:color-mix(in srgb,#fff 92%,transparent);backdrop-filter:blur(8px);border-bottom:3px solid var(--blue)}
-.site .nav{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);display:flex;align-items:center;gap:24px;min-height:68px;flex-wrap:wrap}
+.site .nav{max-width:calc(var(--content) + 2*var(--pad));margin:0 auto;padding:0 var(--pad);display:flex;align-items:center;gap:24px;min-height:68px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:26px;letter-spacing:-.02em}
 .logo img{width:44px;height:44px;border-radius:11px}
 .logo.ipm{font-size:21px;gap:12px}.logo.ipm img{width:48px;height:40px;border-radius:0}
@@ -73,15 +73,19 @@ h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.015em}
 .flow p{margin:0;font-size:15px;line-height:1.55;color:var(--body)}
 @media(max-width:820px){.flow{grid-auto-flow:row;gap:0}.flow li{padding:0 0 28px 70px;min-height:76px}.flow li::before{top:0}.flow li::after{top:50px;bottom:0;left:24px;right:auto;width:2px;height:auto}.flow h3{padding-top:12px}}
 /* hero */
-.hero{padding:48px 24px 8px;text-align:center}
+.hero{padding:48px var(--pad) 8px;text-align:center}
 .hero h1{margin:0 auto;font-size:clamp(40px,6vw,68px);line-height:1.02;font-weight:800;letter-spacing:-.035em;max-width:820px;text-wrap:balance}
 .hero h1 span{color:var(--hi)}
-.hero p{margin:20px auto 0;font-size:clamp(18px,2vw,21px);line-height:1.45;font-weight:600;max-width:680px;text-wrap:pretty}
-.hero .hprice{margin:22px auto 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 10px;font-size:17px;font-weight:600;color:var(--body)}
+.hero p{margin:20px auto 0;font-size:clamp(18px,2vw,21px);line-height:1.45;font-weight:600;max-width:1092px;text-wrap:pretty}
+.hero .hprice{margin:22px auto 0;display:grid;justify-items:center;gap:10px}
+.hero .hprice .pill{padding:6px 16px;border-radius:999px;background:#eef6fc;border:1px solid #cfe3f3;color:var(--blue-d);font-size:15px;font-weight:600}
+.hero .hprice .amt{display:flex;align-items:baseline;gap:8px}
+.hero .hprice .amt small{font-size:17px;font-weight:600;color:var(--body)}
 .hero .hprice b{font-size:clamp(26px,3vw,32px);font-weight:800;letter-spacing:-.02em;color:var(--blue)}
 .hero .hprice i{font-style:normal;color:#9fb2c2}
 .hero .cta{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.heromap{max-width:1140px;margin:0 auto;padding:36px 24px 0}
+.heromap{max-width:calc(var(--content) + 2*var(--pad));margin:0 auto;padding:36px var(--pad) 0}
+.heromap .views{padding:0}
 .sheet{background:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(20,48,74,.06),0 12px 32px rgba(20,48,74,.1);overflow:hidden}
 .sheet img{display:block;width:100%;height:auto}
 .heromap p{margin:10px 0 0;text-align:center;font-size:12px;color:var(--muted)}
@@ -100,10 +104,19 @@ h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.015em}
 .views{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 32px;font-size:15px;line-height:1.5;color:var(--body)}
 .views b{color:var(--ink)}
 /* benefits */
-.benefits{padding:40px 24px 56px}
-.benefits .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:36px}
-.benefit{display:grid;gap:10px;align-content:start;border-top:2px solid var(--blue);padding-top:20px}
+.benefits{padding:40px var(--pad) 56px}
+.benefits .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:700px){.benefits .grid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:701px) and (max-width:900px){.benefit{padding:22px 18px 24px}.benefit h3{font-size:18px}}
+.benefit{display:grid;gap:12px;align-content:start;background:#fff;border:1px solid var(--line);border-top:4px solid var(--c,var(--blue));border-radius:16px;padding:26px 24px 28px;box-shadow:0 10px 28px rgba(22,32,44,.07);transition:transform .2s,box-shadow .2s}
+.benefit:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(22,32,44,.11)}
+.benefit .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--t,#e0f2fe);color:var(--c,var(--blue))}
+.benefit .ico svg{width:28px;height:28px}
+.benefit h3{margin:4px 0 0;font-size:20px;letter-spacing:-.01em}
 .benefit p{margin:0;font-size:15px;line-height:1.6;color:var(--body);text-wrap:pretty}
+.benefit.b2{--c:#4d9a1f;--t:#e9f5dc}
+.benefit.b3{--c:#d97706;--t:#fdf1dc}
+@media(prefers-reduced-motion:reduce){.benefit,.benefit:hover{transition:none;transform:none}}
 /* print style */
 .band{background:var(--band)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
@@ -151,7 +164,6 @@ h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.015em}
 .three iframe{display:block;width:100%;height:clamp(280px,36vw,440px);border:0;background:#fff;pointer-events:none;border-radius:10px}
 .three p.cap{margin:8px 0 0;font-size:12px;color:var(--muted);text-align:center}
 /* pricing */
-#pricing{padding:96px 0}
 .plans{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
 .card{border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:16px;padding:clamp(22px,4vw,32px);box-shadow:0 12px 32px rgba(20,48,74,.07);display:flex;flex-direction:column}
 .card.alt{border-top-color:#7fb35a}
@@ -193,13 +205,10 @@ h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.015em}
 .ticks span{position:absolute;left:calc(13px + var(--p)*(100% - 26px));transform:translateX(-50%);white-space:nowrap}
 .est{margin:4px 0 0;padding:12px 14px;border-radius:8px;background:#f2f8fd;border:1px solid #cfe3f3;font-size:15px;line-height:1.5}
 .est b{white-space:nowrap}
-#pricing .note{margin:18px 0 0;text-align:center;font-size:14px;color:var(--muted)}
-#pricing .note b{color:var(--ink)}
 /* order form */
 #order{padding:64px 0}
-#order .wrap{max-width:1080px}
 #order .intro{max-width:none}
-.anchor{display:block;position:relative;top:-80px;visibility:hidden}
+.anchor{display:block;height:0;padding:0;position:relative;top:-80px;visibility:hidden}
 .buy{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px 48px;align-items:start}
 .buy form{margin-top:0;grid-column:1;grid-row:1}
 .sum{grid-column:2;grid-row:1;position:sticky;top:96px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:16px;padding:24px;box-shadow:0 12px 32px rgba(20,48,74,.07)}
@@ -261,8 +270,22 @@ form .btn{justify-self:start;font-size:16px;padding:16px 26px}
 #contact p{margin:12px 0 0;font-size:16px;color:var(--body)}
 #contact a{font-weight:700}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
-footer .wrap{padding:28px max(5vw,16px);display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+footer .wrap{padding:28px var(--pad);display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
 footer a{color:var(--blue)}
+/* full footer (maps site) */
+footer.full{border-top:0;background:#16202c;color:#aebccb;font-size:15px}
+footer.full .wrap{display:block;padding:56px var(--pad) 0}
+footer.full .fgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr) minmax(0,.8fr) minmax(0,1.4fr);gap:36px 40px}
+footer.full .logo{color:#fff;font-size:20px}
+footer.full .fbrand p{margin:16px 0 20px;line-height:1.6;max-width:340px}
+footer.full h4{margin:4px 0 14px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+footer.full nav,footer.full .freach{display:grid;align-content:start;gap:10px}
+footer.full nav a,footer.full .freach a{color:#aebccb;text-decoration:none}
+footer.full nav a:hover,footer.full .freach a:hover{color:#fff;text-decoration:underline}
+footer.full .freach .more{color:#7dd3fc;font-weight:600}
+footer.full .fbase{margin-top:48px;padding:20px 0 28px;border-top:1px solid #2c3a4a;display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;font-size:13px;color:#8797a8}
+@media(max-width:900px){footer.full .fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}footer.full .fbrand{grid-column:1/-1}}
+@media(max-width:560px){footer.full .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}footer.full .freach{grid-column:1/-1}}
 @media(max-width:760px){.links{display:none}.site .btn{display:none}}
 @media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:460px){.logos{grid-template-columns:minmax(0,1fr)}}
@@ -271,7 +294,7 @@ footer a{color:var(--blue)}
 <body>
 <header class="site"><div class="nav">
   <a class="logo ipm" href="#" aria-label="Interactive Park Maps home"><img src="assets/ipm-logo.png" alt="" width="48" height="40">Interactive Park Maps</a>
-  <nav class="links" aria-label="Main"><a href="#print">Print View</a><a href="#how">How It Works</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#order">Contact</a></nav>
+  <nav class="links" aria-label="Main"><a href="#print">Print View</a><a href="#how">How It Works</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="/contact">Contact</a></nav>
   <a class="btn" href="#order">Order a Park Map</a>
 </div></header>
 
@@ -279,8 +302,8 @@ footer a{color:var(--blue)}
 <section class="hero">
   
   <h1>To-Scale Park Maps for <span>Aussie Caravan Parks.</span></h1>
-  <p>We draw your park to scale from its real layout, in your own colours and logo. You get two views of it: a bright one for screens and a print-friendly one for paper. Use it on your website, your booking page and your check-in printouts.</p>
-  <p class="hprice"><b>From $199</b><span>incl. GST</span><i aria-hidden="true">·</i><span>Pay online</span><i aria-hidden="true">·</i><span>Ready in 48 hours</span></p>
+  <p>We draw your park to scale from its real layout, in your own colours and logo. You get two views of it: a bright one for screens and a print-friendly one for paper. Use it on your website, your booking page and your check&#8209;in printouts.</p>
+  <p class="hprice"><span class="pill">Ready in 48 hours</span><span class="amt"><b>From $199</b><small>incl. GST</small></span></p>
   <div class="cta"><a class="btn" href="#order">Order Your Park Map</a><a class="btn line" href="#pricing">See Pricing</a></div>
 </section>
 
@@ -298,9 +321,9 @@ footer a{color:var(--blue)}
 
 <section class="benefits wrap">
   <div class="grid">
-    <div class="benefit"><h3>Guests Find Their Site First Go</h3><p>They tap their site number and follow a blue line from the entrance. No circling the park after a long drive.</p></div>
-    <div class="benefit"><h3>Fewer Questions at Reception</h3><p>Every site, cabin, amenities block and dump point is on the map, so your team spends less time giving directions.</p></div>
-    <div class="benefit"><h3>One Map Everywhere</h3><p>The same map goes on your website, your booking page, the check-in printout and the noticeboard, so they always match.</p></div>
+    <div class="benefit b1"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><h3>Guests Find Their Site First Go</h3><p>They tap their site number and follow a blue line from the entrance. No circling the park after a long drive.</p></div>
+    <div class="benefit b2"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Fewer Questions at Reception</h3><p>Every site, cabin, amenities block and dump point is on the map, so your team spends less time giving directions.</p></div>
+    <div class="benefit b3"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><h3>One Map Everywhere</h3><p>The same map goes on your website, your booking page, the check-in printout and the noticeboard, so they always match.</p></div>
   </div>
 </section>
 
@@ -328,7 +351,7 @@ footer a{color:var(--blue)}
         <div class="pv-ink" aria-label="Rough ink coverage on an A4 page">
           <b>Ink on an A4 page</b>
           <div>Dark, solid maps<s><u style="width:85%"></u></s><em>High</em></div>
-          <div class="pv">Our print view<s><u style="width:45%"></u></s><em>Medium</em></div>
+          <div class="pv">Our print view<s><u style="width:18%"></u></s><em>Low</em></div>
           <small>A rough guide: light washes with dark outlines stay sharp and use far less ink.</small>
         </div>
       </div>
@@ -460,7 +483,21 @@ footer a{color:var(--blue)}
 
 </main>
 
-<footer><div class="wrap"><span>Interactive Park Maps, to-scale maps for caravan and tourist parks</span><span><a href="#order">Contact us</a> · hello@interactiveparkmaps.com.au</span></div></footer>
+<footer class="full">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a class="logo ipm" href="#"><img src="assets/ipm-logo.png" alt="" width="48" height="40">Interactive Park Maps</a>
+        <p>To-scale maps of Australian caravan and tourist parks, in your own colours and logo. From $199 incl. GST, ready in 48 hours.</p>
+        <a class="btn" href="#order">Order Your Park Map</a>
+      </div>
+      <nav aria-label="Your map"><h4>Your Map</h4><a href="#print">Print View</a><a href="#brand">Your Logo and Colours</a><a href="#upgrade">3D Map Upgrade</a><a href="#how">How It Works</a></nav>
+      <nav aria-label="Company"><h4>Company</h4><a href="#pricing">Pricing</a><a href="#about">About Us</a><a href="#order">Order Online</a><a href="/contact">Contact Us</a></nav>
+      <div class="freach"><h4>Get in Touch</h4><a href="mailto:hello@interactiveparkmaps.com.au">hello@<wbr>interactiveparkmaps.com.au</a><span>Mapping parks right across Australia</span><a class="more" href="/contact">Send us a message →</a></div>
+    </div>
+    <div class="fbase"><span>© 2026 Interactive Park Maps</span><span>Prices in AUD, incl. GST · Card payments by Stripe</span></div>
+  </div>
+</footer>
 
 <script>
 {

@@ -18,6 +18,9 @@ function doPost(e) {
     // Spam trap: real people never fill in this hidden field
     if (data.website) return reply({ ok: true });
 
+    // Messages from the website's Contact page
+    if (data.kind === 'contact') return contactMessage(data);
+
     const required = ['orderId', 'park', 'address', 'town', 'state', 'postcode', 'email'];
     for (const k of required) {
       if (!data[k] || String(data[k]).trim() === '') return reply({ ok: false, error: 'Missing ' + k });
@@ -71,6 +74,23 @@ function doPost(e) {
   } catch (err) {
     return reply({ ok: false, error: String(err) });
   }
+}
+
+// Emails you a message sent from the Contact page; reply straight from your inbox
+function contactMessage(d) {
+  const clean = function (v, n) { return String(v || '').trim().slice(0, n); };
+  const name = clean(d.name, 100), email = clean(d.email, 200), msg = clean(d.message, 5000);
+  if (!name || !msg || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return reply({ ok: false, error: 'Missing name, email or message' });
+  const body = [
+    'Name: ' + name,
+    'Email: ' + email,
+    'Phone: ' + (clean(d.phone, 40) || '(not given)'),
+    'Park: ' + (clean(d.park, 120) || '(not given)'),
+    '',
+    msg
+  ].join('\n');
+  MailApp.sendEmail({ to: NOTIFY_EMAIL, replyTo: email, subject: 'Website message from ' + name, body: body });
+  return reply({ ok: true });
 }
 
 // Lets you open the web app URL in a browser to check it's running
