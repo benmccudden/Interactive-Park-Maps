@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Interactive Park Maps | To-Scale Park Maps for Australian Caravan Parks</title>
 <link rel="canonical" href="https://interactiveparkmaps.com.au/">
-<meta name="description" content="To-scale 2D maps of Australian caravan, holiday and tourist parks, in your own logo and colours, with a bright screen view and a print-friendly A4 view. From $199 incl. GST, paid online when you order.">
+<meta name="description" content="To-scale 2D maps of Australian caravan, holiday and tourist parks, in your own logo and colours, with a bright digital map and a print-friendly A4 printed map. From $199 incl. GST, paid online when you order.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Interactive Park Maps">
 <meta property="og:title" content="Interactive Park Maps | To-Scale Park Maps for Australian Caravan Parks">
-<meta property="og:description" content="To-scale 2D maps of Australian caravan, holiday and tourist parks, in your own logo and colours, with a bright screen view and a print-friendly A4 view. From $199 incl. GST, paid online when you order.">
+<meta property="og:description" content="To-scale 2D maps of Australian caravan, holiday and tourist parks, in your own logo and colours, with a bright digital map and a print-friendly A4 printed map. From $199 incl. GST, paid online when you order.">
 <meta property="og:url" content="https://interactiveparkmaps.com.au/">
 <meta property="og:image" content="https://interactiveparkmaps.com.au/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,9 +22,9 @@
 <meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Interactive Park Maps | To-Scale Park Maps for Australian Caravan Parks">
-<meta name="twitter:description" content="To-scale 2D maps of Australian caravan, holiday and tourist parks, in your own logo and colours, with a bright screen view and a print-friendly A4 view. From $199 incl. GST, paid online when you order.">
+<meta name="twitter:description" content="To-scale 2D maps of Australian caravan, holiday and tourist parks, in your own logo and colours, with a bright digital map and a print-friendly A4 printed map. From $199 incl. GST, paid online when you order.">
 <meta name="twitter:image" content="https://interactiveparkmaps.com.au/og-image.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Interactive Park Maps", "url": "https://interactiveparkmaps.com.au/", "logo": "https://interactiveparkmaps.com.au/icon-512.png", "image": "https://interactiveparkmaps.com.au/og-image.jpg", "email": "hello@interactiveparkmaps.com.au", "description": "To-scale 2D maps of Australian caravan, holiday and tourist parks, in your own logo and colours, with a bright screen view and a print-friendly A4 view. From $199 incl. GST, paid online when you order.", "areaServed": {"@type": "Country", "name": "Australia"}, "offers": [{"@type": "Offer", "name": "Park map", "priceCurrency": "AUD", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 199, "priceCurrency": "AUD", "valueAddedTaxIncluded": true}}, {"@type": "Offer", "name": "3D map upgrade", "price": "100", "priceCurrency": "AUD"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Interactive Park Maps", "url": "https://interactiveparkmaps.com.au/", "logo": "https://interactiveparkmaps.com.au/icon-512.png", "image": "https://interactiveparkmaps.com.au/og-image.jpg", "email": "hello@interactiveparkmaps.com.au", "description": "To-scale 2D maps of Australian caravan, holiday and tourist parks, in your own logo and colours, with a bright digital map and a print-friendly A4 printed map. From $199 incl. GST, paid online when you order.", "areaServed": {"@type": "Country", "name": "Australia"}, "offers": [{"@type": "Offer", "name": "Park map", "priceCurrency": "AUD", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 199, "priceCurrency": "AUD", "valueAddedTaxIncluded": true}}, {"@type": "Offer", "name": "3D map upgrade", "price": "100", "priceCurrency": "AUD"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -54,7 +54,7 @@ h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.015em}
 .site .nav{max-width:calc(var(--content) + 2*var(--pad));margin:0 auto;padding:0 var(--pad);display:flex;align-items:center;gap:24px;min-height:68px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:26px;letter-spacing:-.02em}
 .logo img{width:44px;height:44px;border-radius:11px}
-.logo.ipm{font-size:21px;gap:12px}.logo.ipm img{width:48px;height:40px;border-radius:0}
+.logo.ipm{font-size:21px;gap:12px}.logo.ipm img{width:63px;height:38px;border-radius:0}
 .logo img.wm{width:auto;height:34px;border-radius:0;transform:translateY(11%)}
 .links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
 .links a{color:var(--soft);text-decoration:none;font-weight:500}
@@ -105,9 +105,10 @@ h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.015em}
 .views b{color:var(--ink)}
 /* benefits */
 .benefits{padding:40px var(--pad) 56px}
-.benefits .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-@media(max-width:700px){.benefits .grid{grid-template-columns:minmax(0,1fr)}}
-@media(min-width:701px) and (max-width:900px){.benefit{padding:22px 18px 24px}.benefit h3{font-size:18px}}
+.benefits .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:1060px){.benefits .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.benefits .grid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1061px){.benefit{padding:24px 20px 26px}.benefit h3{font-size:19px}}
 .benefit{display:grid;gap:12px;align-content:start;background:#fff;border:1px solid var(--line);border-top:4px solid var(--c,var(--blue));border-radius:16px;padding:26px 24px 28px;box-shadow:0 10px 28px rgba(22,32,44,.07);transition:transform .2s,box-shadow .2s}
 .benefit:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(22,32,44,.11)}
 .benefit .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--t,#e0f2fe);color:var(--c,var(--blue))}
@@ -116,6 +117,7 @@ h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.015em}
 .benefit p{margin:0;font-size:15px;line-height:1.6;color:var(--body);text-wrap:pretty}
 .benefit.b2{--c:#4d9a1f;--t:#e9f5dc}
 .benefit.b3{--c:#d97706;--t:#fdf1dc}
+.benefit.b4{--c:#d9583f;--t:#fde8e3}
 @media(prefers-reduced-motion:reduce){.benefit,.benefit:hover{transition:none;transform:none}}
 /* print style */
 .band{background:var(--band)}
@@ -301,15 +303,15 @@ footer.full .fbase{margin-top:48px;padding:20px 0 28px;border-top:1px solid #2c3
   .site.open .links .mob{display:block;margin-top:16px;padding:14px 22px;border:0;text-align:center;color:#fff}
 }
 @media(prefers-reduced-motion:reduce){.burger path{transition:none}}
-@media(max-width:400px){.logo.ipm{font-size:18px;gap:10px}.logo.ipm img{width:42px;height:35px}}
+@media(max-width:400px){.logo.ipm{font-size:18px;gap:10px}.logo.ipm img{width:53px;height:32px}}
 @media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:460px){.logos{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <header class="site"><div class="nav">
-  <a class="logo ipm" href="#" aria-label="Interactive Park Maps home"><img src="assets/ipm-logo.png" alt="" width="48" height="40">Interactive Park Maps</a>
-  <nav class="links" id="menu" aria-label="Main"><a href="#print">Print View</a><a href="#how">How It Works</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="/contact">Contact</a><a class="btn mob" href="#order">Order a Park Map</a></nav>
+  <a class="logo ipm" href="#" aria-label="Interactive Park Maps home"><img src="assets/ipm-logo.svg" alt="" width="63" height="38">Interactive Park Maps</a>
+  <nav class="links" id="menu" aria-label="Main"><a href="#print">Printed Map</a><a href="#how">How It Works</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="/contact">Contact</a><a class="btn mob" href="#order">Order a Park Map</a></nav>
   <a class="btn" href="#order">Order a Park Map</a>
   <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="b1" d="M4 7h16"/><path class="b2" d="M4 12h16"/><path class="b3" d="M4 17h16"/></svg></button>
 </div>
@@ -337,53 +339,39 @@ footer.full .fbase{margin-top:48px;padding:20px 0 28px;border-top:1px solid #2c3
 
 <section class="heromap">
   <div class="sheet compare" id="compare" style="--at:50%">
-    <img class="prt" id="img-print" src="assets/map-print.jpg" alt="Print view of the Bluegum Reach Tourist Park map: light colours and crisp outlines for the office printer" width="1600" height="1131">
-    <img class="scr" id="img-screen" src="assets/map-screen.jpg" alt="Screen view of the same map in bright colours, for websites and booking pages" width="1600" height="1131">
+    <img class="prt" id="img-print" src="assets/map-print.jpg" alt="Printed map of the Bluegum Reach Tourist Park: light colours and crisp outlines for the office printer" width="1600" height="1131">
+    <img class="scr" id="img-screen" src="assets/map-screen.jpg" alt="Digital map of the same park in bright colours, for websites and booking pages" width="1600" height="1131">
     <div class="div" aria-hidden="true"><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
-    <span class="tag l" id="tag-l">Screen view</span><span class="tag r" id="tag-r">Print view</span>
-    <input type="range" id="split" min="0" max="100" value="50" aria-label="Drag to compare the screen view (left) and print view (right)">
+    <span class="tag l" id="tag-l">Digital map</span><span class="tag r" id="tag-r">Printed map</span>
+    <input type="range" id="split" min="0" max="100" value="50" aria-label="Drag to compare the digital map (left) and printed map (right)">
   </div>
   <p>Bluegum Reach Tourist Park, an example park (not a real place). Drag the handle to compare.</p>
-  <div class="wrap views"><div><b>Screen view.</b> Bright colours for your website and booking page, where they look their best.</div><div><b>Print view.</b> Light, print-friendly colours for check-in printouts and the noticeboard, without emptying the toner.</div></div>
+  <div class="wrap views"><div><b>Digital map.</b> Bright colours for your website and booking page, where they look their best.</div><div><b>Printed map.</b> Light, print-friendly colours for check-in printouts and the noticeboard, without emptying the toner.</div></div>
 </section>
 
 <section class="benefits wrap">
   <div class="grid">
     <div class="benefit b1"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><h3>Guests Find Their Site First Go</h3><p>They tap their site number and follow a blue line from the entrance. No circling the park after a long drive.</p></div>
+    <div class="benefit b4"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><path d="M8 19h6a4 4 0 0 0 0-8H10a4 4 0 0 1 0-8h4"/><path d="M18 1.5l3 3-3 3"/></svg></span><h3>Printed Directions to Any Site</h3><p>Select a site and the map draws the route from the entrance. Print it or save it as a PDF to hand guests at check-in.</p></div>
     <div class="benefit b2"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Fewer Questions at Reception</h3><p>Every site, cabin, amenities block and dump point is on the map, so your team spends less time giving directions.</p></div>
-    <div class="benefit b3"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><h3>One Map Everywhere</h3><p>The same map goes on your website, your booking page, the check-in printout and the noticeboard, so they always match.</p></div>
+    <div class="benefit b3"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><h3>One Map Everywhere</h3><p>The same map goes on your website, your booking page and the noticeboard, so they always match. Print it or save it as a PDF from the digital map any time.</p></div>
   </div>
 </section>
 
-<section id="how" class="band">
-  <div class="wrap">
-    <h2>How It Works</h2>
-    <p class="intro">You send us a few details and your current map. We do the rest.</p>
-    <ol class="flow">
-      <li><h3>You Send Us the Basics</h3><p>Your park's name and address, your current site map, and any drone or aerial photos you have.</p></li>
-      <li><h3>We Find Your Park From Above</h3><p>Current aerial imagery fixes the true scale, so roads, sites and buildings sit where they really are.</p></li>
-      <li><h3>We Read Your Current Map</h3><p>Site numbers, cabin names, amenities and signs come straight from it, so guests see the numbers they already know.</p></li>
-      <li><h3>We Draw It in Your Colours</h3><p>A bright screen view and a print-friendly print view, with your logo, a legend, scale bar and north arrow.</p></li>
-      <li><h3>You Get Your Maps</h3><p>Within 48 hours of your order: the interactive map, the print view as an A4 PDF, and the 3D map if you added it.</p></li>
-      
-    </ol>
-  </div>
-</section>
-
-<section id="print">
+<section id="print" class="band">
   <div class="wrap">
     <div class="pv-top">
       <div>
-        <h2>A Print View Made for the Office Printer</h2>
-        <p class="intro">Your screen view stays bright. For paper, every map also comes as a print view in our print-friendly style, light enough to print on an ordinary office printer.</p>
+        <h2>A Printed Map Made for the Office Printer</h2>
+        <p class="intro">Your digital map stays bright. For paper, every map also comes as a printed map in our print-friendly style, light enough to print on an ordinary office printer.</p>
         <div class="pv-ink" aria-label="Rough ink coverage on an A4 page">
           <b>Ink on an A4 page</b>
           <div>Dark, solid maps<s><u style="width:85%"></u></s><em>High</em></div>
-          <div class="pv">Our print view<s><u style="width:18%"></u></s><em>Low</em></div>
+          <div class="pv">Our printed map<s><u style="width:18%"></u></s><em>Low</em></div>
           <small>A rough guide: light washes with dark outlines stay sharp and use far less ink.</small>
         </div>
       </div>
-      <figure class="pv-map"><img src="assets/map-print.jpg" alt="The print view of the Bluegum Reach Tourist Park map: pale grounds, light site colours, crisp outlines and a legend" width="1600" height="1131"><figcaption>Print view, A4 landscape, with legend, scale bar and north arrow</figcaption></figure>
+      <figure class="pv-map"><img src="assets/map-print.jpg" alt="The printed map of the Bluegum Reach Tourist Park map: pale grounds, light site colours, crisp outlines and a legend" width="1600" height="1131"><figcaption>Printed map, A4 landscape, with legend, scale bar and north arrow</figcaption></figure>
     </div>
     <div class="swatches">
       <div class="sw"><i style="background:#e4f0d8"></i><div><b>Light grass wash</b><span>Pale green grounds and white roads instead of heavy dark fills.</span></div></div>
@@ -394,7 +382,7 @@ footer.full .fbase{margin-top:48px;padding:20px 0 28px;border-top:1px solid #2c3
   </div>
 </section>
 
-<section id="brand" class="band">
+<section id="brand">
   <div class="wrap split">
     <div>
       <h2>Your Logo and Colours, Found for You</h2>
@@ -410,6 +398,21 @@ footer.full .fbase{margin-top:48px;padding:20px 0 28px;border-top:1px solid #2c3
       <div class="lg"><div class="mk"><svg class="plogo" viewBox="0 0 220 64" role="img" aria-label="Example group logo: Coastal Parks Group"><rect x="3" y="7" width="50" height="50" rx="12" fill="#16202c"/><circle cx="28" cy="27" r="9" fill="#7cc33a"/><path d="M11 42c6-4 11-4 17 0s11 4 17 0" stroke="#0284c7" stroke-width="4" fill="none" stroke-linecap="round"/><text x="66" y="30" font-family="Geist,sans-serif" font-weight="800" font-size="20" fill="#16202c">Coastal</text><text x="66" y="49" font-family="Geist,sans-serif" font-weight="600" font-size="13" fill="#4a5868" letter-spacing=".14em">PARKS GROUP</text></svg></div><small>Group logo, if your park is part of one</small><div class="dots"><i style="background:#16202c"></i><i style="background:#0284c7"></i><i style="background:#7cc33a"></i></div></div>
       <div class="bar" style="background:#0369a1">BLUEGUM REACH TOURIST PARK<span>Map header in your colours</span></div>
     </div>
+  </div>
+</section>
+
+<section id="how" class="band">
+  <div class="wrap">
+    <h2>How It Works</h2>
+    <p class="intro">You send us a few details and your current map. We do the rest.</p>
+    <ol class="flow">
+      <li><h3>You Send Us the Basics</h3><p>Your park's name and address, your current site map, and any drone or aerial photos you have.</p></li>
+      <li><h3>We Find Your Park From Above</h3><p>Current aerial imagery fixes the true scale, so roads, sites and buildings sit where they really are.</p></li>
+      <li><h3>We Read Your Current Map</h3><p>Site numbers, cabin names, amenities and signs come straight from it, so guests see the numbers they already know.</p></li>
+      <li><h3>We Draw It in Your Colours</h3><p>A bright digital map and a print-friendly printed map, with your logo, a legend, scale bar and north arrow.</p></li>
+      <li><h3>You Get Your Maps</h3><p>Within 48 hours of your order: the interactive map, the printed map as an A4 PDF, and the 3D map if you added it.</p></li>
+      
+    </ol>
   </div>
 </section>
 
@@ -439,7 +442,7 @@ footer.full .fbase{margin-top:48px;padding:20px 0 28px;border-top:1px solid #2c3
     <aside class="sum" aria-labelledby="sum-h">
       <h3 id="sum-h">Your Park Map</h3>
       <p class="from"><span>From</span><b>$199</b></p>
-      <p class="what">Your park drawn to scale in your logo and colours, with a legend, scale bar and north arrow, in a bright screen view for your website and a print-ready A4 view.</p>
+      <p class="what">Your park drawn to scale in your logo and colours, with a legend, scale bar and north arrow, as a bright digital map for your website and a print-ready A4 printed map.</p>
       <div class="lines" aria-live="polite">
         <div><span id="sum-size">Map, less than 50 sites</span><b id="sum-map">$199</b></div>
         <div id="sum-3d" hidden><span>3D map upgrade</span><b>$100</b></div>
@@ -515,11 +518,11 @@ footer.full .fbase{margin-top:48px;padding:20px 0 28px;border-top:1px solid #2c3
   <div class="wrap">
     <div class="fgrid">
       <div class="fbrand">
-        <a class="logo ipm" href="#"><img src="assets/ipm-logo.png" alt="" width="48" height="40">Interactive Park Maps</a>
+        <a class="logo ipm" href="#"><img src="assets/ipm-logo.svg" alt="" width="63" height="38">Interactive Park Maps</a>
         <p>To-scale maps of Australian caravan and tourist parks, in your own colours and logo. From $199 incl. GST, ready in 48 hours.</p>
         <a class="btn" href="#order">Order Your Park Map</a>
       </div>
-      <nav aria-label="Your map"><h4>Your Map</h4><a href="#print">Print View</a><a href="#brand">Your Logo and Colours</a><a href="#upgrade">3D Map Upgrade</a><a href="#how">How It Works</a></nav>
+      <nav aria-label="Your map"><h4>Your Map</h4><a href="#print">Printed Map</a><a href="#brand">Your Logo and Colours</a><a href="#upgrade">3D Map Upgrade</a><a href="#how">How It Works</a></nav>
       <nav aria-label="Company"><h4>Company</h4><a href="#pricing">Pricing</a><a href="#about">About Us</a><a href="#order">Order Online</a><a href="/contact">Contact Us</a></nav>
       <div class="freach"><h4>Get in Touch</h4><a href="mailto:hello@interactiveparkmaps.com.au">hello@<wbr>interactiveparkmaps.com.au</a><span>Mapping parks right across Australia</span><a class="more" href="/contact">Send us a message →</a></div>
     </div>
