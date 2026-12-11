@@ -184,7 +184,7 @@ const SCHEMES = {
   slate:    {band: '#3b4a5c', sub: '#d3dce6', sky: '#e3e8ed', table: '#e6e8ea', paper: '#f5f6f8'}
 };
 const SKEY = 'ipm-map-scheme';
-let schemeName = 'navy';
+let schemeName = 'harbour';   // Bluegum Reach's colours: harbour blue
 try { const v = localStorage.getItem(SKEY); if (v && SCHEMES[v]) schemeName = v; } catch (_) {}
 let SC = SCHEMES[schemeName];
 // ---------- fixed ground: randomly generated park (fictional), north up, 0.30 m per px ----------
@@ -937,7 +937,8 @@ function flatMapCanvas(view = 'print') {
     x.lineWidth = 0.8; x.strokeStyle = PR.bayLine; x.lineJoin = 'miter'; x.stroke(); x.lineJoin = 'round';
   }));
   byKind('bld').forEach(it => at(it, () => {        // buildings: light tint of their roof colour, crisp outline
-    const w = it.w/MPP, d = it.d/MPP; x.fillStyle = it.num ? PRINT_SITE.CAB : mix(it.roof || '#8d969f', '#ffffff', 0.42);   // numbered cabins match the legend x.fillRect(-w/2, -d/2, w, d);
+    const w = it.w/MPP, d = it.d/MPP; x.fillStyle = it.num ? PRINT_SITE.CAB : mix(it.roof || '#8d969f', '#ffffff', 0.42);   // numbered cabins match the legend
+    x.fillRect(-w/2, -d/2, w, d);
     x.fillStyle = 'rgba(43,58,68,0.08)'; if (w >= d) x.fillRect(-w/2, 0, w, d/2); else x.fillRect(0, -d/2, w/2, d);
     x.lineWidth = 1.5; x.strokeStyle = PR.line; x.strokeRect(-w/2, -d/2, w, d);
   }));
@@ -1060,14 +1061,28 @@ function flatMapCanvas(view = 'print') {
     x.beginPath(); x.arc(px, py, 16, 0, Math.PI*2); x.fillStyle = RED; x.fill(); x.lineWidth = 5; x.stroke();
   });
   // frame, title band
-  const BAND = SCREEN ? SC.band : mix(SC.band, '#ffffff', 0.18), BSUB = '#eef3f7';   // medium-toned header, never pitch dark
+  // screen view: a solid band in the park colour with white type. Print view: a pale tint of the park colour with a thin
+  // rule in the full colour along its foot and dark type (as on the Mount Barker map), so the header costs little ink.
+  const BAND = SCREEN ? SC.band : mix(SC.band, '#ffffff', 0.86);
+  const HEAD = SCREEN ? '#fff' : SC.band, BSUB = SCREEN ? '#eef3f7' : mix(SC.band, '#ffffff', 0.3);
   x.lineWidth = 4; x.strokeStyle = PR.line; x.strokeRect(OX - 2, OY - 2, IW*K + 4, IH*K + 4);
   x.fillStyle = BAND; x.fillRect(0, 0, W, 214);
-  text("BLUEGUM REACH TOURIST PARK", 90, 86, 76, '#fff', null, 900, 'left');
-  text("Settlers Way  \u00b7  sample park, randomly generated", 92, 160, 36, BSUB, null, 600, 'left');
+  if (!SCREEN) { x.fillStyle = SC.band; x.fillRect(0, 210, W, 4); }
+  { // the park's logo in a white rounded box at the left of the header (the same mark as on the website)
+    x.fillStyle = '#fff'; x.beginPath(); x.roundRect ? x.roundRect(40, 20, 174, 174, 18) : x.rect(40, 20, 174, 174); x.fill();
+    x.lineWidth = 2; x.strokeStyle = SCREEN ? 'rgba(255,255,255,.6)' : mix(SC.band, '#ffffff', 0.65); x.stroke();
+    const k = 72/29; x.save(); x.translate(127 - 32*k, 107 - 32*k); x.scale(k, k);
+    x.fillStyle = '#0284c7'; x.beginPath(); x.arc(32, 32, 29, 0, Math.PI*2); x.fill();
+    x.fillStyle = '#0369a1'; x.fill(new Path2D('M8 40c8-4 16-4 24 0s16 4 24 0v9a29 29 0 0 1-48 0z'));
+    x.fillStyle = '#7cc33a'; x.fill(new Path2D('M32 12c10 6 13 17 6 27-3 4-6 5-6 5s-3-1-6-5c-7-10-4-21 6-27z'));
+    x.strokeStyle = '#3d6b17'; x.lineWidth = 2; x.lineCap = 'round'; x.beginPath(); x.moveTo(32, 18); x.lineTo(32, 43); x.stroke();
+    x.restore();
+  }
+  text("BLUEGUM REACH TOURIST PARK", 250, 86, 76, HEAD, null, 900, 'left');
+  text("Settlers Way  \u00b7  sample park, randomly generated", 252, 160, 36, BSUB, null, 600, 'left');
   if (rSite && rPts) {   // directions on the print: say where they lead
     const dx = W - 300 - 25/MPP*K - 90;     // just left of the scale bar and north arrow
-    text('DIRECTIONS TO ' + (rSite.ptype === 'CAB' ? 'CABIN ' : 'SITE ') + rSite.num, dx, 86, 58, '#fff', null, 900, 'right');
+    text('DIRECTIONS TO ' + (rSite.ptype === 'CAB' ? 'CABIN ' : 'SITE ') + rSite.num, dx, 86, 58, HEAD, null, 900, 'right');
     text('Follow the blue line from the entrance', dx, 160, 34, BSUB, null, 600, 'right');
   }
   // legend
@@ -1113,6 +1128,17 @@ function flatMapCanvas(view = 'print') {
   // credit, bottom-right beside the map: the same words as the page footer, one part per line
   const credit = document.querySelector('footer').textContent.split('\u00b7').map(s => s.trim()).filter(Boolean);
   credit.forEach((t, i) => text(t, W - 70, OY + IH*K - 20 - (credit.length - 1 - i)*40, 26, '#4d5650', null, 600, 'right'));
+  { // the park's group logo (Coastal Parks Group), right-aligned just above the credit lines
+    const k = 1.7, gw = 186*k, gh = 64*k, gx = W - 70 - gw, gy = OY + IH*K - 20 - (credit.length - 1)*40 - 26 - 34 - gh;
+    x.save(); x.translate(gx, gy); x.scale(k, k);
+    x.fillStyle = '#16202c'; x.beginPath(); x.roundRect ? x.roundRect(3, 7, 50, 50, 12) : x.rect(3, 7, 50, 50); x.fill();
+    x.fillStyle = '#7cc33a'; x.beginPath(); x.arc(28, 27, 9, 0, Math.PI*2); x.fill();
+    x.strokeStyle = '#0284c7'; x.lineWidth = 4; x.lineCap = 'round'; x.stroke(new Path2D('M11 42c6-4 11-4 17 0s11 4 17 0'));
+    x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+    x.fillStyle = '#16202c'; x.font = '800 20px Montserrat, sans-serif'; x.fillText('Coastal', 66, 30);
+    x.fillStyle = '#4a5868'; x.font = '600 13px Montserrat, sans-serif'; x.fillText('PARKS GROUP', 66, 49);
+    x.restore();
+  }
   return c;
 }
 $('print').onclick = async () => {

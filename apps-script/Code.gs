@@ -42,7 +42,7 @@ function doPost(e) {
     const details = [
       'Order ID: ' + data.orderId,
       'Received: ' + stamp + ' (Sydney time)',
-      'Status: quote to send (package, size and price are at the top of the notes)',
+      'Status: paid by card at checkout (find this order ID in Stripe); package, size and price are at the top of the notes',
       '',
       'Park name: ' + data.park,
       'Address: ' + data.address + ', ' + data.town + ' ' + data.state + ' ' + data.postcode,
