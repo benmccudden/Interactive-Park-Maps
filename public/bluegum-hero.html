@@ -113,6 +113,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #paint,#schemes{display:none!important}
 header,footer,#legend,#compass,#controls,#note,#edbar,#det,#sitepop,#paint,#schemes{display:none!important}
 #stage canvas{cursor:default}
+html,body,#stage{background:transparent!important}
 </style>
 </head>
 <body>
@@ -304,7 +305,7 @@ const gcPrint = document.createElement('canvas'); gcPrint.width = gc.width; gcPr
 GEN.speed.forEach(([x,y]) => speed(x, y));
 g.setTransform(1,0,0,1,0,0);
 // ---------- scene ----------
-const renderer = new THREE.WebGLRenderer({antialias: true});
+const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputEncoding = THREE.sRGBEncoding;
@@ -340,8 +341,8 @@ const darkMat = new THREE.MeshStandardMaterial({color: '#4a3424', roughness: 1})
 const earth = new THREE.Mesh(new THREE.BoxGeometry(GW, T, GD), [sideMatX, sideMatX, darkMat, darkMat, sideMatZ, sideMatZ]);
 earth.position.set(ground.position.x, -T/2 - 0.03, ground.position.z); earth.castShadow = earth.receiveShadow = true; scene.add(earth);
 const table = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.MeshStandardMaterial({color: '#e7e3da', roughness: 1}));
-table.rotation.x = -Math.PI/2; table.position.y = -T - 0.05; table.receiveShadow = true; scene.add(table);
-scene.background = new THREE.Color(SC.sky);
+table.rotation.x = -Math.PI/2; table.position.y = -T - 0.05; table.receiveShadow = true; scene.add(table); table.visible = false;   // hero: no ground plane
+scene.background = null;   // hero: transparent
 const paintBtn = document.getElementById('paint'), schemeMenu = document.getElementById('schemes');
 const SNAMES = {navy: 'Ocean navy', bush: 'Bush green', sunset: 'Sunset', charcoal: 'Charcoal', harbour: 'Harbour blue', teal: 'Lagoon teal', olive: 'Olive grove', outback: 'Outback ochre', plum: 'Wild plum', slate: 'Slate'};
 Object.keys(SCHEMES).forEach(k => {
@@ -359,7 +360,7 @@ function applyScheme(name, save, notify = true) {
   if (!SCHEMES[name]) return;
   schemeName = name; SC = SCHEMES[name];
   const r = document.documentElement.style; r.setProperty('--green', SC.band); r.setProperty('--sub', SC.sub);
-  scene.background.set('#ffffff');   /* hero: same white as the home page behind it */ table.material.color.set(SC.table);
+  /* hero: no background, the map floats on the page */ table.material.color.set(SC.table);
   schemeMenu.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.s === name)));
   if (save) { try { localStorage.setItem(SKEY, name); } catch (_) {} }
   // the website's A4 preview follows the chosen colours
@@ -662,7 +663,7 @@ function buildAll() { [...objById.keys()].forEach(removeObj); items.forEach(buil
 buildAll();
 
 // ---------- views & compass ----------
-const views = { d3: [[-20, 150, 235],[0,-2,10]], top: [[0, 380, 0.01],[0,0,0]] };
+const views = { d3: [[-40, 300, 470],[0,-2,10]], top: [[0, 380, 0.01],[0,0,0]] };
 let anim = null;
 const goTo = (p, t) => { anim = {t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), p1: new THREE.Vector3(...p), q1: new THREE.Vector3(...t)}; };
 camera.position.set(...views.d3[0]); controls.target.set(...views.d3[1]);
