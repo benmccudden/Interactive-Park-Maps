@@ -110,6 +110,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #sitepop{z-index:3;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;font-weight:900;font-size:15px;white-space:nowrap;transform:translate(-50%,calc(-100% - 14px))}
 #sitepop[hidden]{display:none}
 #sitepop button{min-height:40px}
+#paint,#schemes{display:none!important}
 </style>
 </head>
 <body>
@@ -185,7 +186,7 @@ const SCHEMES = {
 };
 const SKEY = 'ipm-map-scheme';
 let schemeName = 'harbour';   // Bluegum Reach's colours: harbour blue
-try { const v = localStorage.getItem(SKEY); if (v && SCHEMES[v]) schemeName = v; } catch (_) {}
+// website copy: no colour picker, always the park's own colours
 let SC = SCHEMES[schemeName];
 // ---------- fixed ground: randomly generated park (fictional), north up, 0.30 m per px ----------
 const MPP = 0.30, CX = 470, CY = 400, IW = 940, IH = 800;
@@ -363,8 +364,6 @@ function applyScheme(name, save, notify = true) {
   if (notify && window.ipmEmbed) { try { parent.postMessage({type: 'campatlas-a4', src: flatMapCanvas().toDataURL('image/jpeg', 0.88)}, '*'); } catch (_) {} }
 }
 applyScheme(schemeName, false, false);
-addEventListener('storage', e => { if (e.key === SKEY && e.newValue && e.newValue !== schemeName) applyScheme(e.newValue, false); });
-addEventListener('pageshow', () => { try { const v = localStorage.getItem(SKEY); if (v && v !== schemeName) applyScheme(v, false); } catch (_) {} });
 
 // ---------- 3D swimming pool (raised deck, deep basin, water) and fences round the pool and park ----------
 {
@@ -1417,7 +1416,13 @@ function tickSiteUI(now) {
 (async () => {
   // view-only copy embedded in the Interactive Park Maps website: no editing or saved layout.
   // It sends the website an image of the A4 page, and Print hands the finished PDF to the website to save.
-  if (parent === window) return;
+  if (parent === window) {   // opened on its own page (Try the 3D Map): Print saves the A4 PDF to this device
+    if (window.jspdf) {
+      downloads = {save: o => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([o.data], {type: 'application/pdf'})); a.download = o.filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); return Promise.resolve(); }};
+      $('print').hidden = false;
+    }
+    return;
+  }
   window.ipmEmbed = true;   // the A4 preview follows colour changes and directions
   addEventListener('message', e => {
     if (e.source !== parent || !e.data || e.data.type !== 'campatlas-print-ready' || !window.jspdf) return;
