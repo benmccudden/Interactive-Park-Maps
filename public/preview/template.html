@@ -251,7 +251,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <button class="x" type="button" id="poclose" aria-label="Close">×</button>
     <form id="poform" novalidate>
       <h2 id="poTitle">Request a Tax Invoice</h2>
-      <p class="sub">Tell us where to send it. We'll email a tax invoice for your quote so you can raise a purchase order or pay by bank transfer.</p>
+      <p class="sub">Tell us where to send it and we'll email you a tax invoice for your quote straight away, so you can raise a purchase order or pay later.</p>
       <div class="fg">
         <label class="f">Your name<input id="poname" autocomplete="name" required></label>
         <label class="f">Email<input id="poemail" type="email" autocomplete="email" required></label>
@@ -266,8 +266,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <button class="btn" type="submit" id="posend">Request Tax Invoice</button>
     </form>
     <div class="sent" id="posent" hidden>
-      <h2>Thanks, request sent</h2>
-      <p class="sub">We'll email your tax invoice soon. If it's urgent, email <a href="mailto:hello@interactiveparkmaps.com.au">hello@interactiveparkmaps.com.au</a>.</p>
+      <h2 id="posentT">Thanks, request sent</h2>
+      <p class="sub" id="posentP">We'll email your tax invoice soon. If it's urgent, email <a href="mailto:hello@interactiveparkmaps.com.au">hello@interactiveparkmaps.com.au</a>.</p>
       <button class="btn" type="button" id="podone">Close</button>
     </div>
     <div class="sent" id="pofail" hidden>
@@ -472,8 +472,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     ].join('\n');
     const btn = $('posend'); btn.disabled = true; btn.textContent = 'Sending…';
     try {
-      await fetch(ORDER_SCRIPT_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'},
-        body: JSON.stringify({kind: 'contact', name, email, phone: $('pophone').value.trim(), park: C.client, message, website: $('powebsite').value})});
+      const r = await fetch(ORDER_SCRIPT_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'},
+        body: JSON.stringify({kind: 'invoice', slug: C.slug, d3: on, name, email, phone: $('pophone').value.trim(), org: $('poorg').value.trim(),
+          po: $('ponum').value.trim(), notes: $('ponotes').value.trim(), website: $('powebsite').value})});
+      const o = await r.json().catch(() => null);
+      if (o && o.ok === false) throw new Error(o.error || 'not sent');
+      if (o && o.sent) {
+        $('posentT').textContent = 'Your tax invoice is on its way';
+        $('posentP').textContent = `We've emailed tax invoice ${o.invoice} to ${email}. It should arrive in a minute or two; check your junk folder if it doesn't.`;
+      }
       $('poform').hidden = true; $('posent').hidden = false;
     } catch {
       $('pomail').href = 'mailto:hello@interactiveparkmaps.com.au?subject=' + encodeURIComponent('Tax invoice request: ' + C.client) +

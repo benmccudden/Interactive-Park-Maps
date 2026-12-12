@@ -208,6 +208,18 @@ async function previewCheckout(request, env) {
   return pjson({ url: out.url });
 }
 
+// The quote for a preview, for the Apps Script that emails tax invoices (so its prices always match this file).
+// Only what the preview page already shows; no map.
+function previewQuote(url) {
+  const slug = url.searchParams.get("slug") || "", pv = Object.hasOwn(PREVIEWS, slug) ? PREVIEWS[slug] : null;
+  if (!pv) return pjson({ error: "Unknown preview" }, 404);
+  return pjson({
+    slug, client: pv.client, owner: pv.owner || "", expires: pv.expires, expired: isExpired(pv),
+    base: { name: pv.base.name, detail: pv.base.detail, amount: pv.base.amount },
+    addon: pv.addon ? { name: pv.addon.name, detail: pv.addon.detail, amount: pv.addon.amount } : null,
+  });
+}
+
 async function preview(request, env, url) {
   const path = url.pathname;
   if (path === "/preview/thank-you" || path === "/preview/thank-you/")
@@ -237,6 +249,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/api/checkout") return checkout(request, env);
     if (url.pathname === "/api/preview-checkout") return previewCheckout(request, env);
+    if (url.pathname === "/api/preview-quote") return previewQuote(url);
     if (url.pathname.startsWith("/preview/") || url.pathname === "/preview") return preview(request, env, url);
     return env.ASSETS.fetch(request);
   },

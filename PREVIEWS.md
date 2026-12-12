@@ -55,14 +55,23 @@ Nothing new to set up: it uses the same `STRIPE_SECRET_KEY` as the main order fo
 - **Metadata:** every payment carries `preview`, `park`, `owner`, `map_3d` and `total_aud`.
 - **Receipts:** turn on Successful-payment receipts in Stripe (Settings > Customer emails) so the client gets one, as the thank-you page says.
 
-## Tax invoice / PO requests
+## Tax invoice / PO requests (sent automatically)
 
-The form sends to the same Google Apps Script as the contact page (`kind: "contact"`). The message starts with
-"TAX INVOICE REQUEST" and lists the organisation, PO number and chosen total. If the script can't be reached, the
-client gets a pre-filled email to hello@interactiveparkmaps.com.au instead. The updated `apps-script/Code.gs` (with the
-contact branch) must be pasted into Apps Script and redeployed for this to arrive by email.
+The form on the preview page sends `kind: "invoice"` to the Google Apps Script (`apps-script/Code.gs`). The script:
+1. Gets the price from the website (`/api/preview-quote?slug=...`), so it always matches `PREVIEWS` and can't be changed by the request.
+2. Makes a tax invoice PDF with its own number (INV-0001, INV-0002, ...).
+3. Emails it to the person who asked, then emails you a note, and saves the PDF in Drive under **Tax Invoices**.
 
-Your tax invoices need your ABN and the words "Tax invoice" to count for the council's GST credit.
+It doesn't send automatically, but emails the request to you instead, when:
+- `BUSINESS.abn` at the top of the script is still empty (a tax invoice must show your ABN)
+- the preview has expired
+- there have been more than 5 requests for that preview, or 3 from one email address, in 6 hours
+
+Fill in `BUSINESS` at the top of Code.gs (ABN; optionally legal name, address, phone and bank details for transfers),
+then paste it into Apps Script and redeploy: Deploy > Manage deployments > pencil > Version: New version > Deploy.
+Allow the new permissions it asks for (it now fetches the quote from the website).
+
+If the script can't be reached, the page offers a pre-filled email to hello@interactiveparkmaps.com.au instead.
 
 ## What the copy protection does and doesn't do
 
