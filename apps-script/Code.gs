@@ -28,7 +28,19 @@ const BUSINESS = {
   daysToPay: 14,                             // payment terms
 };
 const INVOICE_FOLDER_NAME = 'Tax Invoices';             // Drive folder the PDFs are saved into
-const SITE = 'https://interactiveparkmaps.com.au';      // where the preview pages and their quotes live
+const SITE = 'https://interactiveparkmaps.com.au';      // where the preview pages live
+
+// The quote for each client preview page. Keep these the same as PREVIEWS in the website's src/worker.js.
+// The invoice always uses these prices, never anything sent with the request.
+const QUOTES = {
+  'mount-barker-8x92k': {
+    client: 'Mount Barker Caravan & Tourist Park',
+    owner: 'Mount Barker District Council',
+    expires: '2027-01-11T23:59:59+10:30',
+    base: { name: 'Custom To-Scale 2D Park Check-In Map', detail: 'Print-ready A4 PDF + web assets', amount: 249 },
+    addon: { name: 'Upgrade to an Interactive 3D Park Map', detail: 'Guests can spin, zoom and tap any site for directions', amount: 100 },
+  },
+};
 // -------------------
 
 function doPost(e) {
@@ -117,7 +129,7 @@ function contactMessage(d) {
 }
 
 // ---- Tax invoices for client previews ----
-// The price always comes from the website's quote for that preview (SITE/api/preview-quote), never from the request.
+// The price always comes from QUOTES above, never from the request.
 // The invoice is sent automatically unless: your ABN isn't filled in, the preview has expired, or there have been
 // unusually many requests. Then it's emailed to you to send yourself.
 function taxInvoice(d) {
@@ -125,9 +137,9 @@ function taxInvoice(d) {
   const slug = clean(d.slug, 60), name = clean(d.name, 100), email = clean(d.email, 200);
   if (!/^[a-z0-9-]+$/.test(slug) || !name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return reply({ ok: false, error: 'Missing name or email' });
 
-  const res = UrlFetchApp.fetch(SITE + '/api/preview-quote?slug=' + encodeURIComponent(slug), { muteHttpExceptions: true });
-  if (res.getResponseCode() !== 200) return reply({ ok: false, error: 'Unknown preview' });
-  const q = JSON.parse(res.getContentText());
+  if (!Object.prototype.hasOwnProperty.call(QUOTES, slug)) return reply({ ok: false, error: 'Unknown preview' });
+  const q = QUOTES[slug];
+  q.expired = Date.now() > Date.parse(q.expires);
   const items = [q.base].concat(d.d3 && q.addon ? [q.addon] : []);
   const total = items.reduce(function (t, it) { return t + it.amount; }, 0);
   const gst = Math.round(total / 11 * 100) / 100;

@@ -58,7 +58,8 @@ Nothing new to set up: it uses the same `STRIPE_SECRET_KEY` as the main order fo
 ## Tax invoice / PO requests (sent automatically)
 
 The form on the preview page sends `kind: "invoice"` to the Google Apps Script (`apps-script/Code.gs`). The script:
-1. Gets the price from the website (`/api/preview-quote?slug=...`), so it always matches `PREVIEWS` and can't be changed by the request.
+1. Takes the price from `QUOTES` near the top of Code.gs, never from the request. **When you add a preview, add it to
+   `QUOTES` too, with the same prices and expiry as `PREVIEWS` in the worker**, then paste and redeploy the script.
 2. Makes a tax invoice PDF with its own number (INV-0001, INV-0002, ...).
 3. Emails it to the person who asked, then emails you a note, and saves the PDF in Drive under **Tax Invoices**.
 
@@ -69,7 +70,7 @@ It doesn't send automatically, but emails the request to you instead, when:
 
 Fill in `BUSINESS` at the top of Code.gs (ABN; optionally legal name, address, phone and bank details for transfers),
 then paste it into Apps Script and redeploy: Deploy > Manage deployments > pencil > Version: New version > Deploy.
-Allow the new permissions it asks for (it now fetches the quote from the website).
+Allow any permissions it asks for.
 
 If the script can't be reached, the page offers a pre-filled email to hello@interactiveparkmaps.com.au instead.
 
