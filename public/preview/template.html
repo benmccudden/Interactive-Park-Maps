@@ -50,14 +50,28 @@ h1,h2{letter-spacing:-.02em;line-height:1.15;margin:0}
 .tools button:focus-visible,.btn:focus-visible,.linkbtn:focus-visible,.switch input:focus-visible+span{outline:3px solid #7dd3fc;outline-offset:2px}
 .hint{position:absolute;left:12px;bottom:12px;z-index:3;font-size:13px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-weight:600}
+/* map sections */
+.mapsec{padding:8px 0 26px}
+.mhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-bottom:14px}
+.mhead h2{font-size:clamp(22px,2.6vw,28px)}
+.mhead p{margin:6px 0 0;color:var(--body);font-size:15.5px;max-width:640px}
+.seg{display:inline-flex;background:var(--band);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:none;border-radius:9px;padding:9px 16px;font:700 15px/1.2 Geist,system-ui,sans-serif;color:var(--muted);cursor:pointer;white-space:nowrap}
+.seg button small{font-weight:600;font-size:12.5px}
+.seg button[aria-checked=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(22,32,44,.15)}
+.seg button:focus-visible{outline:3px solid #7dd3fc;outline-offset:1px}
+.live{height:min(78vh,760px);min-height:420px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#e9eef3}
+.live iframe{display:block;width:100%;height:100%;border:0}
+.cap{margin:10px 2px 0;font-size:14px;color:var(--muted)}
 /* access code */
-.lock{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:var(--band);z-index:4}
-.lock form{width:min(380px,100%);background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center;box-shadow:0 8px 30px rgba(22,32,44,.08)}
-.lock h2{font-size:22px;margin-bottom:6px}
-.lock p{color:var(--body);margin:0 0 16px;font-size:15px}
-.lock input{width:100%;font:700 26px/1 Geist,system-ui,sans-serif;letter-spacing:.4em;text-align:center;padding:12px;border:1.5px solid var(--field);border-radius:12px;color:var(--ink)}
-.lock input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px #bae6fd}
-.lock .btn{width:100%;margin-top:12px}
+.lockarea{padding:10px 0 30px}
+.lockarea .wrap{display:grid;place-items:center;background:var(--band);border:1px solid var(--line);border-radius:16px;padding:60px 20px;max-width:calc(var(--content) + 2*var(--pad))}
+.lockarea form{width:min(380px,100%);background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center;box-shadow:0 8px 30px rgba(22,32,44,.08)}
+.lockarea h2{font-size:22px;margin-bottom:6px}
+.lockarea p{color:var(--body);margin:0 0 16px;font-size:15px}
+.lockarea input{width:100%;font:700 26px/1 Geist,system-ui,sans-serif;letter-spacing:.4em;text-align:center;padding:12px;border:1.5px solid var(--field);border-radius:12px;color:var(--ink)}
+.lockarea input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px #bae6fd}
+.lockarea .btn{width:100%;margin-top:12px}
 .err{color:#b42318;font-size:14px;font-weight:600;min-height:20px;margin-top:8px}
 /* quote */
 .quote{padding:48px 0 64px}
@@ -122,7 +136,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 /* the watermark across the whole window; it can't be clicked, selected or removed by selecting it */
 .wm{position:fixed;inset:0;z-index:50;pointer-events:none;user-select:none;-webkit-user-select:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='300'%3E%3Cg transform='rotate(-28 280 150)' fill='%2316202c' fill-opacity='.075' font-family='Geist,Arial,sans-serif' font-size='17' font-weight='700' letter-spacing='2'%3E%3Ctext x='-40' y='110'%3EPREVIEW ONLY %E2%80%A2 INTERACTIVE PARK MAPS %E2%80%A2 DO NOT PRINT%3C/text%3E%3Ctext x='240' y='260'%3EPREVIEW ONLY %E2%80%A2 INTERACTIVE PARK MAPS %E2%80%A2 DO NOT PRINT%3C/text%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat}
 @media(max-width:860px){.qgrid{grid-template-columns:minmax(0,1fr)}.pay{position:static}}
-@media(max-width:560px){.fg{grid-template-columns:1fr}.line{padding:16px}.top .tag{display:none}.hint{display:none}.line.opt{flex-wrap:wrap}}
+@media(max-width:560px){.live{height:72vh;min-height:380px}.seg{width:100%}.seg button{flex:1}.fg{grid-template-columns:1fr}.line{padding:16px}.top .tag{display:none}.hint{display:none}.line.opt{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.switch span.knob,.switch span.knob::after{transition:none}}
 /* printing this page gives a blank sheet */
 @media print{body{display:none!important}html{background:#fff}}
@@ -144,13 +158,37 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   <section class="intro"><div class="wrap">
     <p class="eyebrow" id="prepared"></p>
     <h1 id="client"></h1>
-    <p>Here's the draft of your to-scale park map. Drag to move around, and scroll, pinch or use the + and − buttons to zoom in. If you'd like anything changed, just reply to our email. When you're happy, approve it below and we'll send the final print-ready files.</p>
+    <p>Here's the draft of your to-scale park map: the working digital map, and the printed map it makes. Try it out. If you'd like anything changed, just reply to our email. When you're happy, approve it below and we'll send the final files.</p>
     <div class="meta"><span id="draft"></span><span>Low-resolution watermarked preview</span></div>
   </div></section>
 
-  <section aria-label="Map preview"><div class="wrap">
+  <section class="lockarea" id="lock" hidden><div class="wrap">
+    <form id="pinform" autocomplete="off">
+      <h2>Enter your access code</h2>
+      <p>We sent the code with your preview link.</p>
+      <input id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="8" aria-label="Access code" required>
+      <button class="btn" type="submit" id="pinbtn">View my map</button>
+      <div class="err" id="pinerr" role="alert"></div>
+    </form>
+  </div></section>
+
+  <div id="maps" hidden>
+  <section class="mapsec" aria-labelledby="dmTitle"><div class="wrap">
+    <div class="mhead">
+      <div><h2 id="dmTitle">Your Digital Map</h2><p>For your website and booking page. Tap any site for directions from the entrance, then use the printer button to see them on the printed map.</p></div>
+      <div class="seg" id="seg" role="radiogroup" aria-label="Map version">
+        <button type="button" role="radio" id="seg2" aria-checked="true">2D map</button>
+        <button type="button" role="radio" id="seg3" aria-checked="false">3D map <small id="seg3p"></small></button>
+      </div>
+    </div>
+    <div class="live"><iframe id="live" title="Your digital park map" allow="fullscreen" loading="lazy"></iframe></div>
+    <p class="cap" id="liveCap"></p>
+  </div></section>
+
+  <section class="mapsec" aria-labelledby="pmTitle"><div class="wrap">
+    <div class="mhead"><div><h2 id="pmTitle">Your Printed Map</h2><p>The A4 map for check-in and the noticeboard, in light colours that are easy on toner. Drag to move, scroll or pinch to zoom.</p></div></div>
     <div class="viewer" id="viewer">
-      <div class="stage" id="stage" aria-label="Park map preview. Drag to move, scroll to zoom." role="img">
+      <div class="stage" id="stage" aria-label="Printed park map preview. Drag to move, scroll to zoom." role="img">
         <div class="canvas" id="canvas"></div>
         <div class="shield"></div>
       </div>
@@ -161,17 +199,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       </div>
       <div class="hint" id="hint" hidden>Drag to move · scroll or pinch to zoom</div>
       <div class="loading" id="loading" hidden>Loading your map…</div>
-      <div class="lock" id="lock" hidden>
-        <form id="pinform" autocomplete="off">
-          <h2>Enter your access code</h2>
-          <p>We sent the code with your preview link.</p>
-          <input id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="8" aria-label="Access code" required>
-          <button class="btn" type="submit" id="pinbtn">View my map</button>
-          <div class="err" id="pinerr" role="alert"></div>
-        </form>
-      </div>
     </div>
   </div></section>
+  </div>
 
   <section class="quote" id="quote"><div class="wrap qgrid">
     <div>
@@ -191,7 +221,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
           <span class="amt" id="addAmt"></span>
         </div>
       </div>
-      <p style="margin:12px 2px 0;font-size:14.5px"><a href="/bluegum-3d.html" target="_blank" rel="noopener">See an example 3D map</a> (opens in a new tab)</p>
+      <p style="margin:12px 2px 0;font-size:14.5px" id="see3p"><a href="#dmTitle" id="see3">See your park in 3D</a></p>
       <ul class="steps">
         <li><b>1</b><span>Approve and pay by card, or ask for a tax invoice for your purchase order.</span></li>
         <li><b>2</b><span>We send the final print-ready A4 PDF and the web files, without the watermark.</span></li>
@@ -285,7 +315,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     if (C.addon) $('optRow').classList.toggle('on', on);
     return {on, total};
   }
-  d3.addEventListener('change', totals);
+  // the digital map follows the 3D choice: 2D only for the base map, 3D with the upgrade
+  let liveFor = null;
+  function showLive() {
+    if (!$('maps') || $('maps').hidden) return;
+    const on = !!(C.addon && d3.checked);
+    $('seg2').setAttribute('aria-checked', String(!on)); $('seg3').setAttribute('aria-checked', String(on));
+    $('liveCap').textContent = on ? '3D map: drag to turn it, scroll or pinch to zoom, and use the 3D switch to flip back to the flat map.'
+                                  : '2D map: this is what you get with the base map. Choose "3D map" to see the upgrade.';
+    if (liveFor === on) return;
+    liveFor = on; $('live').src = `/preview/${C.slug}/live${on ? '?3d=1' : ''}`;
+  }
+  d3.addEventListener('change', () => { totals(); showLive(); });
+  if (C.addon) {
+    $('seg3p').textContent = '+' + money(C.addon.amount).replace('.00', '');
+    $('seg2').onclick = () => { if (d3.checked) { d3.checked = false; d3.dispatchEvent(new Event('change')); } };
+    $('seg3').onclick = () => { if (!d3.checked) { d3.checked = true; d3.dispatchEvent(new Event('change')); } };
+    $('see3').onclick = (e) => { e.preventDefault(); $('seg3').click(); $('dmTitle').scrollIntoView({behavior: 'smooth', block: 'start'}); };
+  } else { $('seg').remove(); $('see3p').remove(); }
   totals();
 
   // ---- deterrents: no right-click, dragging or print/save shortcuts on this page ----
@@ -300,9 +347,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   const payBtn = $('paybtn');
   function setLocked(locked) {
     $('lock').hidden = !locked;
+    $('maps').hidden = locked;
     payBtn.disabled = locked;
     payBtn.textContent = locked ? 'Enter your access code to approve' : 'Approve & Pay via Stripe';
-    if (!locked) loadMap();
+    if (!locked) { loadMap(); showLive(); }
   }
   $('pinform').addEventListener('submit', async (e) => {
     e.preventDefault();

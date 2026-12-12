@@ -1,6 +1,7 @@
 # Client preview pages
 
-A private page per client: the draft map (watermarked, medium resolution), the quote, an **Approve & Pay via Stripe**
+A private page per client: the working digital map (2D only, or 3D when the client turns on the upgrade), the
+printed A4 map (watermarked, medium resolution), the quote, an **Approve & Pay via Stripe**
 button and a **Request Tax Invoice / PO** option right beside it.
 
 Mount Barker: `https://interactiveparkmaps.com.au/preview/mount-barker-8x92k` (expires end of 11 January 2027, Adelaide time)
@@ -14,7 +15,8 @@ Mount Barker: `https://interactiveparkmaps.com.au/preview/mount-barker-8x92k` (e
 | `src/worker.js`, `previewCheckout()` | `POST /api/preview-checkout`: makes the Stripe Checkout Session. Prices come from `PREVIEWS`, never from the browser |
 | `public/preview/template.html` | The page for every preview. The Worker fills in the client's details. Opening it directly gives 404 |
 | `public/preview/thank-you.html` | Where Stripe sends the client after paying (`/preview/thank-you`) |
-| `public/preview/<slug>/map.jpg` | The watermarked preview picture. Served only once the PIN has been entered |
+| `public/preview/<slug>/map.jpg` | The printed map: watermarked A4 picture. Served only once the PIN has been entered |
+| `public/preview/<slug>/live.html` | The working digital map, made by `tools/preview_map.py`. Served at `/preview/<slug>/live` (2D only) and `?3d=1` (3D) only once the PIN has been entered |
 | `wrangler.jsonc` | `/preview/*` goes through the Worker first, so the picture can't be fetched around the PIN |
 
 Every `/preview/*` response has `X-Robots-Tag: noindex, nofollow` and the pages have the robots meta tag. Previews
@@ -33,7 +35,11 @@ before answering. It's a light gate, not a bank vault: use 6 digits if you want 
 
 1. Make the watermarked picture from the park's `engine/work/map.jpg` (1800 px wide, watermark baked into the pixels).
    `py -I tools/watermark.py <map.jpg> <font.ttf> public/preview/<slug>/map.jpg` does this. Never upload the PDF or SVG.
-2. Save it as `public/preview/<park>-<random>/map.jpg`. Use a random suffix (e.g. `ballarat-4kq7z`) so the link can't be guessed.
+   Make the working map from the park's saved map (the file Save writes, "<Park> 3D map.html"):
+   `py -I tools/preview_map.py "<Park> 3D map.html" <font.ttf> public/preview/<slug>/live.html`.
+   It swaps the A4 print pictures inside it for watermarked 1800 px copies, hides Print and Save PDF, and adds the
+   watermark. Directions, the print view and 3D all still work.
+2. Save the picture as `public/preview/<park>-<random>/map.jpg`. Use a random suffix (e.g. `ballarat-4kq7z`) so the link can't be guessed.
 3. Copy the Mount Barker entry in `PREVIEWS`, change the slug, names, draft, `expires` and prices, and give it its own `pinSecret` name.
 4. Commit and push. Cloudflare deploys in a few minutes.
 

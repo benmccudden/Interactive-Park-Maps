@@ -212,7 +212,7 @@ async function preview(request, env, url) {
   const path = url.pathname;
   if (path === "/preview/thank-you" || path === "/preview/thank-you/")
     return withHeaders(await env.ASSETS.fetch(new URL("/preview/thank-you", url)));
-  const m = path.match(/^\/preview\/([a-z0-9-]+)(\/map\.jpg|\/unlock)?\/?$/);
+  const m = path.match(/^\/preview\/([a-z0-9-]+)(\/map\.jpg|\/live|\/unlock)?\/?$/);
   const slug = m && m[1], pv = slug && Object.hasOwn(PREVIEWS, slug) ? PREVIEWS[slug] : null;
   if (!pv) return pageMsg(404, "Preview not found", `Please check the link, or email <a href="mailto:hello@interactiveparkmaps.com.au">hello@interactiveparkmaps.com.au</a>.`);
   if (isExpired(pv)) return pageMsg(410, "This preview has expired", `Email <a href="mailto:hello@interactiveparkmaps.com.au">hello@interactiveparkmaps.com.au</a> and we'll send you a fresh link.`);
@@ -220,6 +220,14 @@ async function preview(request, env, url) {
   if (m[2] === "/map.jpg") {
     if (!(await unlocked(request, slug, pv, env))) return pjson({ error: "Enter the access code first" }, 401);
     return withHeaders(await env.ASSETS.fetch(new URL(`/preview/${slug}/map.jpg`, url)), { "cache-control": "private, no-store", "content-disposition": "inline" });
+  }
+  if (m[2] === "/live") {     // the working map (made by tools/preview_map.py): 2D only, or 3D with ?3d=1 when the preview offers 3D
+    if (!(await unlocked(request, slug, pv, env))) return pageMsg(401, "Enter your access code", "Please open the preview link again and enter your code.");
+    const res = await env.ASSETS.fetch(new URL(`/preview/${slug}/live`, url));
+    if (!res.ok) return pageMsg(404, "Map not found", "Please try again later.");
+    let html = await res.text();
+    if (url.searchParams.get("3d") === "1" && pv.addon) html = html.replace('<script src=', '<script>window.__START3D = true;</script>\n<script src=');
+    return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8", ...NOINDEX, "cache-control": "private, max-age=900", "x-frame-options": "SAMEORIGIN" } });
   }
   return previewPage(request, env, slug, pv);
 }
