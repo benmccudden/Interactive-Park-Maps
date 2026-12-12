@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Your Park Map Preview | Interactive Park Maps</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Filled in by the Worker for each preview (see PREVIEWS in src/worker.js). This file is never served on its own. -->
+<script id="cfg" type="application/json">{/*PREVIEW*/}</script>
+<style>
+:root{--content:1092px;--pad:clamp(16px,4vw,24px);--ink:#16202c;--blue:#0284c7;--blue-d:#0369a1;--body:#4a5868;--muted:#5b6878;--band:#f1f7fc;--line:#dbe5ee;--field:#cbd8e3;--green:#3f8a1f;--wash:#eef6e6;--amber:#fff6e0;--amber-l:#f0d58c;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:Geist,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;line-height:1.5}
+.wrap{max-width:calc(var(--content) + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
+a{color:var(--blue-d)}
+h1,h2{letter-spacing:-.02em;line-height:1.15;margin:0}
+/* header */
+.top{border-bottom:1px solid var(--line);background:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--ink);text-decoration:none}
+.brand img{width:53px;height:32px}
+.tag{font-size:13px;font-weight:700;color:var(--blue-d);background:var(--band);border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.expiry{background:var(--amber);border-bottom:1px solid var(--amber-l);font-size:14.5px;color:#5c4510}
+.expiry .wrap{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}
+.expiry svg{flex:none}
+/* intro */
+.intro{padding:40px 0 22px}
+.eyebrow{font-size:14px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px}
+.intro h1{font-size:clamp(28px,4.4vw,44px)}
+.intro p{color:var(--body);font-size:17px;max-width:760px;margin:14px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta span{font-size:13.5px;font-weight:600;color:var(--muted);background:var(--band);border-radius:8px;padding:5px 10px}
+/* viewer */
+.viewer{position:relative;height:min(74vh,720px);min-height:360px;border:1px solid var(--line);border-radius:16px;background:#e9eef3;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.stage{position:absolute;inset:0;touch-action:none;cursor:grab}
+.stage.drag{cursor:grabbing}
+.canvas{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.canvas img{display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.shield{position:absolute;inset:0}          /* sits over the picture so a right-click or long-press never lands on the image itself */
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.tools button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 20px/1 Geist,system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 3px rgba(22,32,44,.12)}
+.tools button:hover{background:var(--band)}
+.tools button:focus-visible,.btn:focus-visible,.linkbtn:focus-visible,.switch input:focus-visible+span{outline:3px solid #7dd3fc;outline-offset:2px}
+.hint{position:absolute;left:12px;bottom:12px;z-index:3;font-size:13px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-weight:600}
+/* access code */
+.lock{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:var(--band);z-index:4}
+.lock form{width:min(380px,100%);background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center;box-shadow:0 8px 30px rgba(22,32,44,.08)}
+.lock h2{font-size:22px;margin-bottom:6px}
+.lock p{color:var(--body);margin:0 0 16px;font-size:15px}
+.lock input{width:100%;font:700 26px/1 Geist,system-ui,sans-serif;letter-spacing:.4em;text-align:center;padding:12px;border:1.5px solid var(--field);border-radius:12px;color:var(--ink)}
+.lock input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px #bae6fd}
+.lock .btn{width:100%;margin-top:12px}
+.err{color:#b42318;font-size:14px;font-weight:600;min-height:20px;margin-top:8px}
+/* quote */
+.quote{padding:48px 0 64px}
+.qgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.quote h2{font-size:clamp(24px,3vw,32px)}
+.quote .lead{color:var(--body);margin:10px 0 22px;font-size:16px}
+.card{border:1px solid var(--line);border-radius:16px;background:#fff}
+.line{display:flex;justify-content:space-between;gap:18px;padding:20px 22px}
+.line+.line{border-top:1px solid var(--line)}
+.line b{display:block;font-size:16.5px}
+.line small{display:block;color:var(--muted);font-size:14px;margin-top:3px}
+.line .amt{font-weight:700;font-size:17px;white-space:nowrap}
+.line.opt{align-items:center;background:#fafcfe;border-radius:0 0 16px 16px}
+.line.opt.on{background:var(--wash)}
+.line.opt a{font-size:14px;font-weight:600}
+.switch{display:flex;align-items:center;gap:14px;cursor:pointer;flex:1}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch span.knob{flex:none;width:48px;height:28px;border-radius:999px;background:#c5d0da;position:relative;transition:background .15s}
+.switch span.knob::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.switch input:checked+span.knob{background:var(--green)}
+.switch input:checked+span.knob::after{transform:translateX(20px)}
+.pay{padding:24px;position:sticky;top:20px}
+.pay .who{font-size:14px;color:var(--muted);margin:0 0 14px}
+.pay .who b{color:var(--ink);display:block;font-size:15.5px}
+.rows{border-top:1px solid var(--line);padding-top:12px}
+.rows div{display:flex;justify-content:space-between;font-size:15px;color:var(--body);padding:4px 0}
+.rows .total{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;color:var(--ink);font-weight:800;font-size:22px;align-items:baseline}
+.rows .total small{font-size:13px;font-weight:600;color:var(--muted)}
+.gst{font-size:13.5px;color:var(--muted);margin:4px 0 0}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font:700 16px/1.2 Geist,system-ui,sans-serif;padding:16px 22px;border-radius:12px;border:0;cursor:pointer;text-align:center}
+.btn:hover{background:var(--blue-d)}
+.btn[disabled]{background:#9fb3c4;cursor:not-allowed}
+.pay .btn{width:100%;margin-top:18px}
+.secure{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--muted);margin:10px 0 0}
+.linkbtn{display:block;width:100%;margin-top:16px;padding:14px;border:1.5px solid var(--field);border-radius:12px;background:#fff;color:var(--ink);font:600 15px/1.3 Geist,system-ui,sans-serif;cursor:pointer}
+.linkbtn:hover{border-color:var(--blue);color:var(--blue-d)}
+.payerr{font-size:14px;color:#b42318;font-weight:600;margin:10px 0 0}
+.steps{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;color:var(--body);font-size:15px}
+.steps li b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--band);color:var(--blue-d);display:grid;place-items:center;font-size:13px}
+/* purchase order dialog */
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);color:var(--ink);box-shadow:0 20px 60px rgba(22,32,44,.3)}
+dialog::backdrop{background:rgba(22,32,44,.55)}
+.dlg{padding:26px}
+.dlg h2{font-size:22px;padding-right:36px}
+.dlg p.sub{color:var(--body);margin:8px 0 18px;font-size:15px}
+.x{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:10px;border:0;background:var(--band);font-size:20px;cursor:pointer;color:var(--ink)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg .full{grid-column:1/-1}
+label.f{display:block;font-size:14px;font-weight:600}
+label.f span{font-weight:500;color:var(--muted)}
+label.f input,label.f textarea{display:block;margin-top:5px;font:400 15.5px/1.4 Geist,system-ui,sans-serif;padding:11px 12px;border:1.5px solid var(--field);border-radius:10px;color:var(--ink);width:100%}
+label.f input:focus,label.f textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px #bae6fd}
+label.chk{display:flex;gap:10px;align-items:center;font-size:15px}
+label.chk input{width:18px;height:18px}
+.hp{position:absolute;left:-9999px}
+.dlg .btn{width:100%;margin-top:16px}
+.sent{text-align:center;padding:16px 0 4px}
+.sent h2{padding:0}
+footer{display:block;border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+/* the watermark across the whole window; it can't be clicked, selected or removed by selecting it */
+.wm{position:fixed;inset:0;z-index:50;pointer-events:none;user-select:none;-webkit-user-select:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='300'%3E%3Cg transform='rotate(-28 280 150)' fill='%2316202c' fill-opacity='.075' font-family='Geist,Arial,sans-serif' font-size='17' font-weight='700' letter-spacing='2'%3E%3Ctext x='-40' y='110'%3EPREVIEW ONLY %E2%80%A2 INTERACTIVE PARK MAPS %E2%80%A2 DO NOT PRINT%3C/text%3E%3Ctext x='240' y='260'%3EPREVIEW ONLY %E2%80%A2 INTERACTIVE PARK MAPS %E2%80%A2 DO NOT PRINT%3C/text%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat}
+@media(max-width:860px){.qgrid{grid-template-columns:minmax(0,1fr)}.pay{position:static}}
+@media(max-width:560px){.fg{grid-template-columns:1fr}.line{padding:16px}.top .tag{display:none}.hint{display:none}.line.opt{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.switch span.knob,.switch span.knob::after{transition:none}}
+/* printing this page gives a blank sheet */
+@media print{body{display:none!important}html{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wm" aria-hidden="true"></div>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="/" aria-label="Interactive Park Maps home"><img src="/assets/ipm-logo.svg" alt="" width="53" height="32">Interactive Park Maps</a>
+  <span class="tag">Private client preview</span>
+</div></header>
+<div class="expiry" role="note"><div class="wrap">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6410" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+  <span>This preview link expires on <b id="expires"></b>. It's just for you, so please don't share it.</span>
+</div></div>
+
+<main>
+  <section class="intro"><div class="wrap">
+    <p class="eyebrow" id="prepared"></p>
+    <h1 id="client"></h1>
+    <p>Here's the draft of your to-scale park map. Drag to move around, and scroll, pinch or use the + and − buttons to zoom in. If you'd like anything changed, just reply to our email. When you're happy, approve it below and we'll send the final print-ready files.</p>
+    <div class="meta"><span id="draft"></span><span>Low-resolution watermarked preview</span></div>
+  </div></section>
+
+  <section aria-label="Map preview"><div class="wrap">
+    <div class="viewer" id="viewer">
+      <div class="stage" id="stage" aria-label="Park map preview. Drag to move, scroll to zoom." role="img">
+        <div class="canvas" id="canvas"></div>
+        <div class="shield"></div>
+      </div>
+      <div class="tools" id="tools" hidden>
+        <button type="button" id="zin" aria-label="Zoom in">+</button>
+        <button type="button" id="zout" aria-label="Zoom out">−</button>
+        <button type="button" id="zfit" aria-label="Fit the whole map" title="Fit the whole map"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+      <div class="hint" id="hint" hidden>Drag to move · scroll or pinch to zoom</div>
+      <div class="loading" id="loading" hidden>Loading your map…</div>
+      <div class="lock" id="lock" hidden>
+        <form id="pinform" autocomplete="off">
+          <h2>Enter your access code</h2>
+          <p>We sent the code with your preview link.</p>
+          <input id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="8" aria-label="Access code" required>
+          <button class="btn" type="submit" id="pinbtn">View my map</button>
+          <div class="err" id="pinerr" role="alert"></div>
+        </form>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="quote" id="quote"><div class="wrap qgrid">
+    <div>
+      <h2>Your Quote</h2>
+      <p class="lead">One-off price, no subscription. Add the 3D map now or any time later.</p>
+      <div class="card">
+        <div class="line">
+          <div><b id="baseName"></b><small id="baseDetail"></small></div>
+          <span class="amt" id="baseAmt"></span>
+        </div>
+        <div class="line opt" id="optRow">
+          <label class="switch">
+            <input type="checkbox" id="d3">
+            <span class="knob" aria-hidden="true"></span>
+            <span><b id="addName"></b><small id="addDetail"></small></span>
+          </label>
+          <span class="amt" id="addAmt"></span>
+        </div>
+      </div>
+      <p style="margin:12px 2px 0;font-size:14.5px"><a href="/bluegum-3d.html" target="_blank" rel="noopener">See an example 3D map</a> (opens in a new tab)</p>
+      <ul class="steps">
+        <li><b>1</b><span>Approve and pay by card, or ask for a tax invoice for your purchase order.</span></li>
+        <li><b>2</b><span>We send the final print-ready A4 PDF and the web files, without the watermark.</span></li>
+        <li><b>3</b><span>Small changes later are free. Just email us.</span></li>
+      </ul>
+    </div>
+    <aside class="card pay" aria-label="Order summary">
+      <p class="who">Client<b id="whoClient"></b><span id="whoOwner"></span></p>
+      <div class="rows">
+        <div><span>2D park map</span><span id="r1"></span></div>
+        <div id="r2row" hidden><span>3D map upgrade</span><span id="r2"></span></div>
+        <div class="total"><span>Total <small>AUD</small></span><span id="total"></span></div>
+      </div>
+      <p class="gst">Prices include GST (<span id="gst"></span> GST included).</p>
+      <button class="btn" type="button" id="paybtn">Approve &amp; Pay via Stripe</button>
+      <p class="payerr" id="payerr" role="alert" hidden></p>
+      <p class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure card payment by Stripe</p>
+      <button class="linkbtn" type="button" id="pobtn">Need a Purchase Order / Tax Invoice Instead?</button>
+    </aside>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Interactive Park Maps</span><span>Questions? <a href="mailto:hello@interactiveparkmaps.com.au">hello@interactiveparkmaps.com.au</a></span></div></footer>
+
+<dialog id="po" aria-labelledby="poTitle">
+  <div class="dlg">
+    <button class="x" type="button" id="poclose" aria-label="Close">×</button>
+    <form id="poform" novalidate>
+      <h2 id="poTitle">Request a Tax Invoice</h2>
+      <p class="sub">Tell us where to send it. We'll email a tax invoice for your quote so you can raise a purchase order or pay by bank transfer.</p>
+      <div class="fg">
+        <label class="f">Your name<input id="poname" autocomplete="name" required></label>
+        <label class="f">Email<input id="poemail" type="email" autocomplete="email" required></label>
+        <label class="f">Organisation<input id="poorg" autocomplete="organization"></label>
+        <label class="f">Phone <span>(optional)</span><input id="pophone" type="tel" autocomplete="tel"></label>
+        <label class="f full">Purchase order number <span>(optional, if you have one)</span><input id="ponum"></label>
+        <label class="chk full"><input type="checkbox" id="pod3"> Include the 3D map upgrade</label>
+        <label class="f full">Anything else? <span>(optional)</span><textarea id="ponotes" rows="3"></textarea></label>
+        <input class="hp" id="powebsite" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </div>
+      <div class="err" id="poerr" role="alert"></div>
+      <button class="btn" type="submit" id="posend">Request Tax Invoice</button>
+    </form>
+    <div class="sent" id="posent" hidden>
+      <h2>Thanks, request sent</h2>
+      <p class="sub">We'll email your tax invoice soon. If it's urgent, email <a href="mailto:hello@interactiveparkmaps.com.au">hello@interactiveparkmaps.com.au</a>.</p>
+      <button class="btn" type="button" id="podone">Close</button>
+    </div>
+    <div class="sent" id="pofail" hidden>
+      <h2>That didn't send</h2>
+      <p class="sub">Please email your request instead. We've filled it in for you:</p>
+      <a class="btn" id="pomail" href="#">Email Your Request</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const ORDER_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwU6fhODPqIALLbQZbdWZqLmmbwpnhOX7fXm0ksZYA_jf78YANtdpGpkVZymGTn57eu/exec';
+  const $ = (id) => document.getElementById(id);
+  let C;
+  try { C = JSON.parse($('cfg').textContent); } catch { C = null; }
+  if (!C || !C.slug) { document.querySelector('main').innerHTML = '<div class="wrap" style="padding:60px 0"><h1>Preview not found</h1></div>'; return; }
+
+  const money = (n) => '$' + n.toLocaleString('en-AU', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  $('expires').textContent = C.expires;
+  $('prepared').textContent = C.owner ? 'Prepared for ' + C.owner : 'Prepared for you';
+  $('client').textContent = C.client;
+  $('draft').textContent = C.draft || 'Draft';
+  $('whoClient').textContent = C.client;
+  $('whoOwner').textContent = C.owner || '';
+  $('baseName').textContent = C.base.name;
+  $('baseDetail').textContent = C.base.detail;
+  $('baseAmt').textContent = money(C.base.amount);
+  $('poorg').value = C.owner || C.client;
+  if (C.addon) {
+    $('addName').textContent = C.addon.name;
+    $('addDetail').textContent = C.addon.detail;
+    $('addAmt').textContent = '+ ' + money(C.addon.amount);
+  } else $('optRow').remove();
+
+  // ---- quote total ----
+  const d3 = $('d3');
+  function totals() {
+    const on = !!(C.addon && d3.checked), total = C.base.amount + (on ? C.addon.amount : 0);
+    $('r1').textContent = money(C.base.amount);
+    $('r2row').hidden = !on;
+    if (on) $('r2').textContent = money(C.addon.amount);
+    $('total').textContent = money(total);
+    $('gst').textContent = money(Math.round(total / 11 * 100) / 100);
+    if (C.addon) $('optRow').classList.toggle('on', on);
+    return {on, total};
+  }
+  d3.addEventListener('change', totals);
+  totals();
+
+  // ---- deterrents: no right-click, dragging or print/save shortcuts on this page ----
+  document.addEventListener('contextmenu', (e) => e.preventDefault());
+  document.addEventListener('dragstart', (e) => e.preventDefault());
+  $('viewer').addEventListener('selectstart', (e) => e.preventDefault());
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && ['p', 's'].includes(e.key.toLowerCase())) e.preventDefault();
+  });
+
+  // ---- access code ----
+  const payBtn = $('paybtn');
+  function setLocked(locked) {
+    $('lock').hidden = !locked;
+    payBtn.disabled = locked;
+    payBtn.textContent = locked ? 'Enter your access code to approve' : 'Approve & Pay via Stripe';
+    if (!locked) loadMap();
+  }
+  $('pinform').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('pinbtn'), err = $('pinerr');
+    err.textContent = ''; btn.disabled = true; btn.textContent = 'Checking…';
+    try {
+      const r = await fetch(`/preview/${C.slug}/unlock`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({pin: $('pin').value})});
+      if (r.ok) { setLocked(false); return; }
+      err.textContent = r.status === 401 ? "That code doesn't match. Please try again." : 'Something went wrong. Please try again.';
+    } catch { err.textContent = 'No connection. Please try again.'; }
+    btn.disabled = false; btn.textContent = 'View my map';
+    $('pin').select();
+  });
+
+  // ---- pan and zoom ----
+  const stage = $('stage'), canvas = $('canvas');
+  let img, iw = 0, ih = 0, s = 1, x = 0, y = 0, minS = .1;
+  const MAXS = 2.5;
+  function apply() { canvas.style.transform = `translate(${x}px,${y}px) scale(${s})`; }
+  function clamp() {            // keep at least part of the map on screen
+    const W = stage.clientWidth, H = stage.clientHeight, w = iw * s, h = ih * s, m = 80;
+    x = w <= W ? (W - w) / 2 : Math.min(m, Math.max(W - w - m, x));
+    y = h <= H ? (H - h) / 2 : Math.min(m, Math.max(H - h - m, y));
+  }
+  function fit() {
+    const W = stage.clientWidth, H = stage.clientHeight;
+    minS = Math.min(W / iw, H / ih) * 0.96; s = minS; clamp(); apply();
+  }
+  function zoomAt(f, cx, cy) {
+    const ns = Math.min(MAXS, Math.max(minS, s * f));
+    x = cx - (cx - x) * (ns / s); y = cy - (cy - y) * (ns / s); s = ns; clamp(); apply();
+  }
+  let loaded = false;
+  function loadMap() {
+    if (loaded) return; loaded = true;
+    $('loading').hidden = false;
+    img = new Image();
+    img.alt = ''; img.draggable = false; img.decoding = 'async';
+    img.onload = () => {
+      iw = img.naturalWidth; ih = img.naturalHeight;
+      img.width = iw; img.height = ih;
+      canvas.appendChild(img);
+      $('loading').hidden = true; $('tools').hidden = false; $('hint').hidden = false;
+      fit();
+    };
+    img.onerror = () => { $('loading').textContent = "The map didn't load. Please refresh the page."; loaded = false; };
+    img.src = `/preview/${C.slug}/map.jpg`;
+  }
+  const pts = new Map(); let last = null, pinch = null;
+  stage.addEventListener('pointerdown', (e) => {
+    if (!iw) return;
+    stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    stage.classList.add('drag'); $('hint').hidden = true;
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = {d: Math.hypot(a.x - b.x, a.y - b.y)}; }
+    last = {x: e.clientX, y: e.clientY};
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    const r = stage.getBoundingClientRect();
+    if (pts.size === 2 && pinch) {
+      const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+      zoomAt(d / pinch.d, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top); pinch.d = d; return;
+    }
+    x += e.clientX - last.x; y += e.clientY - last.y; last = {x: e.clientX, y: e.clientY}; clamp(); apply();
+  });
+  const up = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) stage.classList.remove('drag'); else last = [...pts.values()][0]; };
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  stage.addEventListener('wheel', (e) => {
+    if (!iw) return;
+    e.preventDefault();
+    const r = stage.getBoundingClientRect();
+    zoomAt(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0015)), e.clientX - r.left, e.clientY - r.top);
+  }, {passive: false});
+  stage.addEventListener('dblclick', (e) => { const r = stage.getBoundingClientRect(); zoomAt(1.8, e.clientX - r.left, e.clientY - r.top); });
+  const mid = () => [stage.clientWidth / 2, stage.clientHeight / 2];
+  $('zin').onclick = () => zoomAt(1.4, ...mid());
+  $('zout').onclick = () => zoomAt(1 / 1.4, ...mid());
+  $('zfit').onclick = fit;
+  addEventListener('resize', () => { if (!iw) return; const fitted = s <= minS * 1.001, keep = s; fit(); if (!fitted) { s = Math.max(minS, keep); clamp(); apply(); } });
+
+  // ---- pay ----
+  payBtn.addEventListener('click', async () => {
+    const err = $('payerr'); err.hidden = true;
+    payBtn.disabled = true; payBtn.textContent = 'Opening secure payment…';
+    try {
+      const r = await fetch('/api/preview-checkout', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({slug: C.slug, d3: totals().on})});
+      const o = await r.json().catch(() => ({}));
+      if (r.ok && o.url) { location.href = o.url; return; }
+      err.textContent = (o.error || "We couldn't open the payment page") + '. Please try again, or ask for a tax invoice below.';
+    } catch { err.textContent = 'No connection. Please try again.'; }
+    err.hidden = false; payBtn.disabled = false; payBtn.textContent = 'Approve & Pay via Stripe';
+  });
+
+  // ---- purchase order / tax invoice request ----
+  const dlg = $('po');
+  $('pobtn').onclick = () => {
+    $('pod3').checked = totals().on;
+    $('poform').hidden = false; $('posent').hidden = true; $('pofail').hidden = true; $('poerr').textContent = '';
+    dlg.showModal(); $('poname').focus();
+  };
+  $('poclose').onclick = $('podone').onclick = () => dlg.close();
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  $('poform').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = $('poname').value.trim(), email = $('poemail').value.trim(), err = $('poerr');
+    if (!name) { err.textContent = 'Please add your name.'; $('poname').focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please check your email address.'; $('poemail').focus(); return; }
+    err.textContent = '';
+    const on = !!(C.addon && $('pod3').checked), total = C.base.amount + (on ? C.addon.amount : 0);
+    const message = [
+      'TAX INVOICE REQUEST (client preview ' + C.slug + ')',
+      'Organisation: ' + ($('poorg').value.trim() || '-'),
+      'Purchase order: ' + ($('ponum').value.trim() || 'not given'),
+      C.base.name + ': ' + money(C.base.amount),
+      on ? C.addon.name + ': ' + money(C.addon.amount) : '3D upgrade: not included',
+      'Total: ' + money(total) + ' AUD incl. GST',
+      'Notes: ' + ($('ponotes').value.trim() || '-'),
+    ].join('\n');
+    const btn = $('posend'); btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      await fetch(ORDER_SCRIPT_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'},
+        body: JSON.stringify({kind: 'contact', name, email, phone: $('pophone').value.trim(), park: C.client, message, website: $('powebsite').value})});
+      $('poform').hidden = true; $('posent').hidden = false;
+    } catch {
+      $('pomail').href = 'mailto:hello@interactiveparkmaps.com.au?subject=' + encodeURIComponent('Tax invoice request: ' + C.client) +
+        '&body=' + encodeURIComponent(message + '\n\nName: ' + name + '\nEmail: ' + email + '\nPhone: ' + ($('pophone').value.trim() || '-'));
+      $('poform').hidden = true; $('pofail').hidden = false;
+    }
+    btn.disabled = false; btn.textContent = 'Request Tax Invoice';
+  });
+
+  setLocked(C.pin && !C.unlocked);
+})();
+</script>
+</body>
+</html>

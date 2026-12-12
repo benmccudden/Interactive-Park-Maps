@@ -1,0 +1,70 @@
+# Client preview pages
+
+A private page per client: the draft map (watermarked, medium resolution), the quote, an **Approve & Pay via Stripe**
+button and a **Request Tax Invoice / PO** option right beside it.
+
+Mount Barker: `https://interactiveparkmaps.com.au/preview/mount-barker-8x92k` (expires end of 11 January 2027, Adelaide time)
+
+## How it fits together
+
+| File | What it does |
+|---|---|
+| `src/worker.js`, `PREVIEWS` | One entry per client: name, council, draft label, expiry, PIN secret name, prices |
+| `src/worker.js`, `preview()` | Serves `/preview/<slug>`, checks the PIN and expiry, and locks the map picture |
+| `src/worker.js`, `previewCheckout()` | `POST /api/preview-checkout`: makes the Stripe Checkout Session. Prices come from `PREVIEWS`, never from the browser |
+| `public/preview/template.html` | The page for every preview. The Worker fills in the client's details. Opening it directly gives 404 |
+| `public/preview/thank-you.html` | Where Stripe sends the client after paying (`/preview/thank-you`) |
+| `public/preview/<slug>/map.jpg` | The watermarked preview picture. Served only once the PIN has been entered |
+| `wrangler.jsonc` | `/preview/*` goes through the Worker first, so the picture can't be fetched around the PIN |
+
+Every `/preview/*` response has `X-Robots-Tag: noindex, nofollow` and the pages have the robots meta tag. Previews
+aren't in the sitemap or linked from the site.
+
+## Set the PIN (Cloudflare)
+
+1. Cloudflare dashboard > Workers & Pages > **interactive-park-maps** > Settings > Variables and Secrets.
+2. Add a **Secret** named `PREVIEW_PIN_MOUNT_BARKER` with a 4 to 8 digit code. Send the code to the client separately from the link.
+3. With no secret set, the preview opens without a code.
+
+The PIN stays valid until the preview expires (it's remembered in an HttpOnly cookie). Wrong codes wait about a second
+before answering. It's a light gate, not a bank vault: use 6 digits if you want it harder to guess.
+
+## Add a preview for another park
+
+1. Make the watermarked picture from the park's `engine/work/map.jpg` (1800 px wide, watermark baked into the pixels).
+   `py -I tools/watermark.py <map.jpg> <font.ttf> public/preview/<slug>/map.jpg` does this. Never upload the PDF or SVG.
+2. Save it as `public/preview/<park>-<random>/map.jpg`. Use a random suffix (e.g. `ballarat-4kq7z`) so the link can't be guessed.
+3. Copy the Mount Barker entry in `PREVIEWS`, change the slug, names, draft, `expires` and prices, and give it its own `pinSecret` name.
+4. Commit and push. Cloudflare deploys in a few minutes.
+
+To end a preview early, set `expires` to a past date and push.
+
+## Stripe
+
+Nothing new to set up: it uses the same `STRIPE_SECRET_KEY` as the main order form.
+
+- **Line items:** built from the amounts in `PREVIEWS` (AUD, GST included): $249 for the 2D map, plus $100 if the client turns on the 3D upgrade.
+- **Stripe Price IDs (optional):** create the products in Stripe (Product catalogue > Add product, one-off price in AUD, tax behaviour "inclusive"). Then put the `price_...` ID in that item's `price` field in `PREVIEWS`. Keep `amount` the same as the Stripe price, because the page shows `amount`.
+- **Checkout extras:** Checkout asks for an optional purchase order number. You'll see it on the payment in the Stripe dashboard.
+- **Metadata:** every payment carries `preview`, `park`, `owner`, `map_3d` and `total_aud`.
+- **Receipts:** turn on Successful-payment receipts in Stripe (Settings > Customer emails) so the client gets one, as the thank-you page says.
+
+## Tax invoice / PO requests
+
+The form sends to the same Google Apps Script as the contact page (`kind: "contact"`). The message starts with
+"TAX INVOICE REQUEST" and lists the organisation, PO number and chosen total. If the script can't be reached, the
+client gets a pre-filled email to hello@interactiveparkmaps.com.au instead. The updated `apps-script/Code.gs` (with the
+contact branch) must be pasted into Apps Script and redeployed for this to arrive by email.
+
+Your tax invoices need your ABN and the words "Tax invoice" to count for the council's GST credit.
+
+## What the copy protection does and doesn't do
+
+These are deterrents:
+- the watermark is in the picture itself and also laid over the whole page
+- right-click, dragging and Ctrl+P / Ctrl+S are blocked
+- printing the page gives a blank sheet
+- the picture is medium resolution and needs the PIN
+
+A screenshot still works, which is why the watermark is baked into the image. The print-ready files are never on
+the site.
