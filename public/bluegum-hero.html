@@ -32,15 +32,32 @@ footer a{color:var(--green);font-weight:800}
 :root[data-theme=dark] footer a{color:#9fd18a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) footer a{color:#9fd18a}}
 @media(max-width:600px){footer{justify-content:center;font-size:11px}header .contact{font-size:12px}}
-#print{margin-left:auto;align-self:center;color:#fff;border:1.5px solid rgba(255,255,255,.55);display:inline-flex;align-items:center;gap:8px}
-#print:hover{background:rgba(255,255,255,.12)}
-@media(max-width:600px){header{position:relative;padding-right:72px}#print .lbl{display:none}#print{position:absolute;right:12px;top:50%;transform:translateY(-50%);padding:0;width:44px;justify-content:center}}
-#closeMap,#fsMap{align-self:center;color:#fff;border:1.5px solid rgba(255,255,255,.55);display:inline-flex;align-items:center;gap:8px}
-#closeMap[hidden],#fsMap[hidden]{display:none}
-#print[hidden]+#closeMap,#print[hidden]+#closeMap+#fsMap{margin-left:auto}
-#closeMap:hover,#fsMap:hover{background:rgba(255,255,255,.12)}
-@media(max-width:600px){#closeMap .lbl,#fsMap .lbl{display:none}#closeMap,#fsMap{position:absolute;right:12px;top:50%;transform:translateY(-50%);padding:0;width:44px;justify-content:center}header.has-close{padding-right:124px}header.has-close #print{right:64px}}
-#paint{position:absolute;left:12px;top:88px;z-index:3;width:48px;height:48px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.18);color:var(--ink)}
+/* header buttons and logo: the same as the park maps (Print, Save PDF, Full screen) */
+#logo{flex:none;width:58px;height:58px;background:#fff;border-radius:10px;padding:5px;display:block}#logo svg{display:block;width:100%;height:100%}
+.hb{align-self:center;color:#fff;border:1.5px solid rgba(255,255,255,.55)!important;display:inline-flex;align-items:center;gap:8px}
+.hb:hover{background:rgba(255,255,255,.12)}
+.hb[hidden]{display:none}
+@media(max-width:600px){header{gap:10px}#logo{width:42px;height:42px;padding:3px}.hb .lbl{display:none}.hb{padding:0;width:44px;justify-content:center}}
+#vspin:disabled{opacity:.4;cursor:default}
+#controls{left:12px;top:88px;bottom:auto;transform:none;width:64px;flex-direction:column;flex-wrap:nowrap;gap:4px;padding:6px 4px}
+#v23{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 0 8px;width:100%;min-height:0}
+#v23 .t{font-size:13px;line-height:1}
+#v23 .sw{width:36px;height:20px;border-radius:10px;background:#c9d0c4;position:relative;transition:background .15s}
+#v23 .sw i{position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:left .15s}
+#v23[aria-checked=true] .sw{background:var(--green)}
+#v23[aria-checked=true] .sw i{left:18px}
+#vspin{width:100%;padding:0;display:grid;place-items:center}
+@media(max-width:600px){#controls{top:66px;width:54px;bottom:auto;padding:5px 3px}#controls #v23{min-height:0;padding:5px 0 7px;font-size:12px}#controls #vspin{min-height:40px;padding:0}}
+/* print view: the A4 printed map, with Print */
+#pv{position:fixed;inset:0;z-index:50;background:rgba(20,26,22,.82);display:flex;flex-direction:column}
+#pv[hidden]{display:none}
+#pv .pvbar{display:flex;align-items:center;gap:8px;padding:10px max(3vw,14px);background:#fff;flex-wrap:wrap}
+#pv .pvbar strong{flex:1;font-size:16px}
+#pv .pvbar button{border:1.5px solid var(--line)}
+#pv .pvwrap{flex:1;min-height:0;overflow:auto;display:grid;place-items:center;padding:18px}
+#pv img{display:block;max-width:100%;max-height:calc(100vh - 110px);width:auto;height:auto;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+@media print{body>*:not(#pv){display:none!important}#pv{position:static;background:none}#pv .pvbar{display:none}#pv .pvwrap{padding:0}#pv img{max-width:none;max-height:none;width:100%;box-shadow:none}@page{size:A4 landscape;margin:0}}
+#paint{position:absolute;left:12px;top:212px;z-index:3;width:48px;height:48px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.18);color:var(--ink)}
 #paint:hover,#paint[aria-expanded=true]{color:var(--green);border-color:var(--green)}
 #paint svg{width:24px;height:24px}
 #paint .chip{position:absolute;right:5px;bottom:5px;width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2px #fff}
@@ -53,7 +70,7 @@ footer a{color:var(--green);font-weight:800}
 #schemes button:hover{background:var(--line)}
 #schemes button[aria-checked=true]{background:var(--green);color:#fff}
 #schemes .sw2{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(0,0,0,.15)}
-@media(max-width:600px){#paint{top:66px;left:8px;width:42px;height:42px}#paint svg{width:21px;height:21px}#schemes{left:58px;top:66px;width:auto;max-width:calc(100% - 66px);max-height:calc(100% - 210px)}#schemes button{font-size:12.5px;min-height:36px;padding:0 8px;gap:7px}#schemes .sw2{width:15px;height:15px}}
+@media(max-width:600px){#paint{top:190px;left:8px;width:42px;height:42px}#paint svg{width:21px;height:21px}#schemes{left:58px;top:66px;width:auto;max-width:calc(100% - 66px);max-height:calc(100% - 210px)}#schemes button{font-size:12.5px;min-height:36px;padding:0 8px;gap:7px}#schemes .sw2{width:15px;height:15px}}
 #stage{position:relative;flex:1;min-height:0}
 #stage canvas{display:block;width:100%;height:100%;touch-action:none}
 .panel{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
@@ -117,7 +134,7 @@ html,body,#stage{background:transparent!important}
 </style>
 </head>
 <body>
-<header><div class="hd"><h1>Bluegum Reach Tourist Park</h1><p>Settlers Way · randomly generated sample park (fictional)</p></div><button id="print" hidden aria-label="Print the map" title="Save a flat A4 version of the map as a PDF, ready to print"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg><span class="lbl">Print</span></button><button id="closeMap" type="button" hidden aria-label="Close the live map and go back" title="Close the full-screen map"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lbl">Close</span></button><button id="fsMap" type="button" hidden aria-label="Open the map full screen" title="Open the map full screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl">Full screen</span></button></header>
+<header><span id="logo" role="img" aria-label="Bluegum Reach Tourist Park logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0284c7"/><path d="M8 40c8-4 16-4 24 0s16 4 24 0v9a29 29 0 0 1-48 0z" fill="#0369a1"/><path d="M32 12c10 6 13 17 6 27-3 4-6 5-6 5s-3-1-6-5c-7-10-4-21 6-27z" fill="#7cc33a"/><path d="M32 18v25" stroke="#3d6b17" stroke-width="2" stroke-linecap="round"/></svg></span><div class="hd"><h1>Bluegum Reach Tourist Park</h1><p>Settlers Way · randomly generated sample park (fictional)</p></div><button id="print" class="hb" hidden aria-label="Print view" title="See the A4 printed map, then print it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg><span class="lbl">Print</span></button><button id="savePdf" class="hb" hidden aria-label="Save PDF" title="Save the map as a PDF, in its digital colours"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span class="lbl">Save PDF</span></button><button id="closeMap" class="hb" type="button" hidden aria-label="Close the live map and go back" title="Close the full-screen map"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span class="lbl">Close</span></button><button id="fsMap" class="hb" type="button" hidden aria-label="Open the map full screen" title="Open the map full screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl">Full screen</span></button></header>
 <div id="stage">
   <button id="paint" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="schemes" aria-label="Change the map colours" title="Change the map colours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L12 14.8 9.2 12z"/><path d="M9.2 12c-2 0-3.7 1.6-3.7 3.6 0 1.6-1 2.9-2.5 3.4 1.2 1.3 3 2 4.9 2 3.1 0 5.6-2.5 5.6-5.6z"/></svg><span class="chip" aria-hidden="true"></span></button>
   <div id="schemes" class="panel" role="menu" aria-label="Map colours" hidden><p>Map colours</p></div>
@@ -138,9 +155,8 @@ html,body,#stage{background:transparent!important}
     <svg viewBox="-30 -30 60 60" aria-label="North arrow"><g id="needle"><path d="M0,-16 L6.5,0 L-6.5,0Z" fill="#d6262c"/><path d="M0,16 L6.5,0 L-6.5,0Z" fill="#9aa3ad"/><circle r="1.6" fill="#fff"/><text x="0" y="-18.5" font-family="Montserrat" font-weight="900" font-size="11" text-anchor="middle" fill="currentColor">N</text></g></svg>
   </div>
   <div id="controls" class="panel bar" role="toolbar" aria-label="View">
-    <button id="v3d" aria-pressed="true">3D view</button>
-    <button id="vtop" aria-pressed="false">Top down</button>
-    <button id="vspin" aria-pressed="true">Spin</button>
+    <button id="v23" role="switch" aria-checked="true" aria-label="3D view" title="3D view on or off"><span class="t">3D</span><span class="sw" aria-hidden="true"><i></i></span></button>
+    <button id="vspin" aria-pressed="true" aria-label="Spin" title="Spin"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
     <button id="editbtn" hidden title="Edit the map (only editors see this)">✎ Edit map</button>
   </div>
   <div id="edbar" class="panel bar" role="toolbar" aria-label="Editor" hidden>
@@ -163,6 +179,7 @@ html,body,#stage{background:transparent!important}
   <div id="err">The 3D view couldn't start in this browser.</div>
 </div>
 <footer><span>Map by Interactive Park Maps · Bluegum Reach Tourist Park (sample) · <span id="updated">Updated Nov 2026</span></span></footer>
+<div id="pv" hidden role="dialog" aria-modal="true" aria-label="Print view"><div class="pvbar"><strong>Printed map · A4</strong><button id="pv-print" class="primary" type="button">Print</button><button id="pv-x" type="button">Close</button></div><div class="pvwrap"><img id="pv-img" alt="The A4 printed map"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -669,8 +686,15 @@ const goTo = (p, t) => { anim = {t0: performance.now(), p0: camera.position.clon
 camera.position.set(...views.d3[0]); controls.target.set(...views.d3[1]);
 const $ = id => document.getElementById(id);
 const press = (el, on) => el.setAttribute('aria-pressed', on);
-$('v3d').onclick = () => { goTo(...views.d3); press($('v3d'), true); press($('vtop'), false); };
-$('vtop').onclick = () => { goTo(...views.top); press($('vtop'), true); press($('v3d'), false); };
+// the 3D switch: on = the tilted 3D view you can turn; off = the flat map from straight above (no turning, no spin)
+let mode3 = true;
+function setView(three) {
+  mode3 = three; $('v23').setAttribute('aria-checked', three ? 'true' : 'false');
+  controls.enableRotate = three; $('vspin').disabled = !three;
+  if (!three) { controls.autoRotate = false; press($('vspin'), false); }
+  goTo(...(three ? views.d3 : views.top));
+}
+$('v23').onclick = () => setView(!mode3);
 $('vspin').onclick = () => { controls.autoRotate = !controls.autoRotate; press($('vspin'), controls.autoRotate); };
 controls.autoRotateSpeed = 0.8;
 controls.autoRotate = true;   // hero: always slowly spinning
@@ -1144,16 +1168,29 @@ function flatMapCanvas(view = 'print') {
   }
   return c;
 }
-$('print').onclick = async () => {
+async function saveBlob(name, data) { await downloads.save({filename: name, data: data}); }
+const pdfOf = (canvas) => { const pdf = new jspdf.jsPDF({orientation: 'landscape', unit: 'mm', format: 'a4', compress: true}); pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 297, 210); return pdf.output('arraybuffer'); };
+const pdfName = () => 'sample-park-map' + (routeSite ? '-directions-' + routeSite.num : '') + '-A4.pdf';
+// Print: the A4 page in print-friendly colours, shown first, then printed (in the Claude app, where printing isn't possible, saved as a PDF)
+$('print').onclick = () => {
+  $('pv-img').src = flatMapCanvas().toDataURL('image/jpeg', 0.9); $('pv').hidden = false; $('pv-print').focus();
+};
+$('pv-print').onclick = async () => {
+  if (!(window.claude && claude.use)) { try { window.print(); return; } catch (_) {} }
+  if (downloads && window.jspdf) try { await saveBlob(pdfName(), pdfOf(flatMapCanvas())); } catch (_) {}
+};
+$('pv-x').onclick = () => { $('pv').hidden = true; $('print').focus(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('pv').hidden) $('pv-x').click(); });
+// Save PDF: the same A4 page in the map's bright digital colours, with the directions when a site is picked
+$('savePdf').onclick = async () => {
   if (!downloads || !window.jspdf) return;
-  const btn = $('print'); btn.disabled = true;
-  try {
-    const pdf = new jspdf.jsPDF({orientation: 'landscape', unit: 'mm', format: 'a4'});
-    pdf.addImage(flatMapCanvas().toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 297, 210);
-    await downloads.save({filename: 'sample-park-map-A4.pdf', data: pdf.output('arraybuffer')});
-  } catch (e) { if (e && e.code === 'host_unavailable') btn.title = 'This app can’t save files – open the map in a browser to print'; }
+  const btn = $('savePdf'); btn.disabled = true;
+  try { await saveBlob(pdfName(), pdfOf(flatMapCanvas('screen'))); }
+  catch (e) { if (e && e.code === 'host_unavailable') btn.title = 'This app can’t save files – open the map in a browser to save it'; }
   btn.disabled = false;
 };
+// Full screen, when the map is opened on its own page
+if ((window.parent === window || /[?&]page=1/.test(location.search)) && document.fullscreenEnabled) { $('fsMap').hidden = false; $('fsMap').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
 
 $('preview').onclick = async () => {
   if (!downloads) return;
@@ -1398,7 +1435,7 @@ renderer.domElement.addEventListener('pointerup', e => {
 });
 $('sitepop-go').onclick = () => {
   if (!popSite) return; const site = popSite, px = routeTo(site); if (!px) return;
-  drawRoute(px); highlightSite(site); routeSite = site; sendA4(); popSite = null; sitePop.hidden = true; goTo(...views.top); press($('vtop'), true); press($('v3d'), false);
+  drawRoute(px); highlightSite(site); routeSite = site; sendA4(); popSite = null; sitePop.hidden = true; setView(false);
 };
 $('editbtn').addEventListener('click', closeSite);
 const popV = new THREE.Vector3();
@@ -1420,10 +1457,10 @@ function tickSiteUI(now) {
 (async () => {
   // view-only copy embedded in the Interactive Park Maps website: no editing or saved layout.
   // It sends the website an image of the A4 page, and Print hands the finished PDF to the website to save.
-  if (parent === window) {   // opened on its own page (Try the 3D Map): Print saves the A4 PDF to this device
+  if (parent === window || /[?&]page=1/.test(location.search)) {   // opened on its own page, or under the site header (?page=1) (Try the 3D Map): Print saves the A4 PDF to this device
     if (window.jspdf) {
       downloads = {save: o => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([o.data], {type: 'application/pdf'})); a.download = o.filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); return Promise.resolve(); }};
-      $('print').hidden = false;
+      $('print').hidden = $('savePdf').hidden = false;
     }
     return;
   }
@@ -1434,7 +1471,7 @@ function tickSiteUI(now) {
   addEventListener('message', e => {
     if (e.source !== parent || !e.data || e.data.type !== 'campatlas-print-ready' || !window.jspdf) return;
     downloads = {save: o => { parent.postMessage({type: 'campatlas-save', data: o.data}, '*'); return Promise.resolve(); }};
-    $('print').hidden = false;
+    $('print').hidden = $('savePdf').hidden = false;
   });
   parent.postMessage({type: 'campatlas-print-hello'}, '*');
   try { parent.postMessage({type: 'campatlas-a4', src: flatMapCanvas().toDataURL('image/jpeg', 0.88)}, '*'); } catch (_) {}
@@ -1447,7 +1484,7 @@ function tickSiteUI(now) {
   if (editor) $('editbtn').hidden = false;
   downloads = await claude.use('downloads');
   if (downloads && editor) { $('publish').hidden = false; $('preview').hidden = false; }
-  if (downloads && window.jspdf) $('print').hidden = false;
+  if (downloads && window.jspdf) $('print').hidden = $('savePdf').hidden = false;
   if (!db) return;
   let unsub = null;
   const timer = setTimeout(() => { if (editor) status('Saved layout can’t be reached yet'); }, 10000);
@@ -1521,11 +1558,11 @@ requestAnimationFrame(loop);
 </script>
 <script>
 (function(){
-var c=document.getElementById('closeMap'),f=document.getElementById('fsMap');if(!c||!f||window.parent===window)return;
+var c=document.getElementById('closeMap'),f=document.getElementById('fsMap');if(!c||!f||window.parent===window||/[?&]page=1/.test(location.search))return;
 addEventListener('message',function(e){
   if(e.source!==window.parent||!e.data)return;
-  if(e.data.type==='campatlas-show-close'){c.hidden=false;f.hidden=true;c.closest('header').classList.add('has-close')}
-  else if(e.data.type==='campatlas-show-fullscreen'){f.hidden=false;c.hidden=true;f.closest('header').classList.add('has-close')}
+  if(e.data.type==='campatlas-show-close'){c.hidden=false;f.hidden=true}
+  else if(e.data.type==='campatlas-show-fullscreen'){f.hidden=false;c.hidden=true}
 });
 c.addEventListener('click',function(){window.parent.postMessage({type:'campatlas-close'},'*')});
 f.addEventListener('click',function(){window.parent.postMessage({type:'campatlas-fullscreen'},'*')});

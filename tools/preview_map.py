@@ -4,7 +4,8 @@
    The live map stays fully working (2D, directions, and 3D when the Worker turns it on), but:
    - the A4 print pictures inside it are swapped for 1800 px copies with the watermark baked in, so the print view
      (with directions drawn on it) still works but never holds the print-ready image
-   - Print and Save PDF are hidden in the print view, and printing the page gives a blank sheet
+   - the digital A4 page (Save PDF) is swapped the same way, so Save PDF gives a watermarked preview PDF
+   - Print is hidden in the print view, and printing the page gives a blank sheet
    - a watermark lies over the whole map, and right-click, dragging and Ctrl+P / Ctrl+S are blocked
    The Worker adds window.__START3D = true for the 3D version (?3d=1)."""
 import sys, re, io, math, base64
@@ -33,8 +34,8 @@ def watermark(data_url, W=1800):
     return 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
 
 
-# swap the A4 print pictures (with and without the subtitle) for watermarked medium-size copies
-for name in ('__A4', '__A4NS'):
+# swap the A4 pictures (printed with and without the subtitle, and the digital page) for watermarked medium-size copies
+for name in ('__A4', '__A4NS', '__A4D'):
     m = re.search(r"window\.%s\s*=\s*'(data:image/jpeg;base64,[A-Za-z0-9+/=]+)'" % name, s)
     assert m, name + ' not found'
     s = s[:m.start(1)] + watermark(m.group(1)) + s[m.end(1):]
@@ -58,7 +59,8 @@ JS = """
   document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && ['p', 's'].includes(e.key.toLowerCase())) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   window.print = () => {};
   const bar = document.querySelector('#pv .pvbar strong');
-  if (bar) { bar.textContent = 'Printed map · A4 preview'; const n = document.createElement('span'); n.className = 'pvnote'; n.textContent = 'Print and PDF unlock once you approve'; bar.after(n); }
+  if (bar) { bar.textContent = 'Printed map · A4 preview'; const n = document.createElement('span'); n.className = 'pvnote'; n.textContent = 'Printing unlocks once you approve'; bar.after(n); }
+  const sp = document.getElementById('savePdf'); if (sp) { sp.title = 'Save a watermarked preview PDF'; sp.setAttribute('aria-label', 'Save a watermarked preview PDF'); }
   const pb = document.getElementById('print'); if (pb) { pb.title = 'See the A4 printed map'; pb.setAttribute('aria-label', 'See the A4 printed map'); }
 })();
 </script>
