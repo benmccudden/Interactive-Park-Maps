@@ -482,15 +482,15 @@ function bbox(pts) {
 }
 const sitePts = it => it.poly.map(([x,z]) => [x*(it.sx||1), z*(it.sz||1)]);
 const textTex = (t, col = RED, size=150, sub=null) => {
-  const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d');
-  x.textBaseline = 'middle';
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x = c.getContext('2d');
+  x.scale(2, 2); x.textBaseline = 'middle';   // drawn at twice the size, so numbers stay sharp up close
   if (sub) {                                    // number, then P / UP smaller in ink
     x.font = `900 ${size}px Montserrat, sans-serif`; const a = x.measureText(t).width;
     x.font = `900 ${size*0.6}px Montserrat, sans-serif`; const bw = x.measureText(sub).width, gap = size*0.18, l = 256 - (a+gap+bw)/2;
     x.font = `900 ${size}px Montserrat, sans-serif`; x.fillStyle = col; x.fillText(t, l, 136);
     x.font = `900 ${size*0.6}px Montserrat, sans-serif`; x.fillStyle = '#1d2a33'; x.fillText(sub, l+a+gap, 142);
   } else { x.font = `900 ${size}px Montserrat, sans-serif`; x.textAlign = 'center'; x.fillStyle = col; x.fillText(t, 256, 136); }
-  const tx = new THREE.CanvasTexture(c); tx.encoding = THREE.sRGBEncoding; return tx;
+  const tx = new THREE.CanvasTexture(c); tx.encoding = THREE.sRGBEncoding; tx.anisotropy = renderer.capabilities.getMaxAnisotropy(); return tx;   // anisotropy: sharp when the map is tilted in 3D
 };
 
 // white vector icons inside the round label badges; anything else falls back to short text
@@ -552,7 +552,7 @@ function sprite(text, opts = {}) {
   }
   x.font = `900 ${size}px Montserrat, sans-serif`;
   x.fillStyle = fg; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(text, tx, c.height/2+2);
-  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
   const s = new THREE.Sprite(new THREE.SpriteMaterial({map: t, depthTest: false}));
   s.scale.set(c.width*0.06, c.height*0.06, 1); s.renderOrder = 10; s.center.set(0.5, 0);
   return s;
