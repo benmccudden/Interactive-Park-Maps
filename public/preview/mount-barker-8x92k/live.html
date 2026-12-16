@@ -20,6 +20,8 @@ header p{margin:0;color:var(--sub);font-weight:600;font-size:14px}
 .hb:hover{background:rgba(255,255,255,.12)}
 .hb[hidden]{display:none}
 @media(max-width:600px){.hb .lbl{display:none}.hb{padding:0;width:44px;justify-content:center}}
+/* phones: the park's name gets its own line, with the buttons under it */
+@media(max-width:600px){header{gap:8px 10px;padding-top:10px;padding-bottom:10px}header .hd{flex:1 1 calc(100% - 130px)}h1{font-size:18px;white-space:normal;line-height:1.15}header p{font-size:13px;line-height:1.3}.hb{flex:1 0 28%;width:auto;min-height:38px;gap:5px;white-space:nowrap}.hb .lbl{display:inline;font-size:12px}.hb svg{width:15px;height:15px}}
 #stage{position:relative;flex:1;min-height:0}
 #stage canvas{display:block;width:100%;height:100%;touch-action:none}
 .panel{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.18)}

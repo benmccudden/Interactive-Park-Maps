@@ -85,7 +85,7 @@ const PREVIEWS = {
   "mount-barker-8x92k": {
     client: "Mount Barker Caravan & Tourist Park",
     owner: "Mount Barker District Council",
-    draft: "Draft 32, December 2026",
+    draft: "Draft 33, December 2026",
     expires: "2027-01-11T23:59:59+10:30",          // end of 11 January 2027, Adelaide time
     pinSecret: "PREVIEW_PIN_MOUNT_BARKER",          // Cloudflare secret holding the PIN; not set = no PIN
     base: { name: "Custom To-Scale 2D Park Check-In Map", detail: "Print-ready A4 PDF + web assets", amount: 249, price: "" },
@@ -103,7 +103,7 @@ function withHeaders(res, extra = {}) {
 const pjson = (body, status = 200, extra = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", ...NOINDEX, ...extra } });
 const pageMsg = (status, title, text) =>
-  new Response(`<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | Interactive Park Maps</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:Geist,system-ui,'Segoe UI',sans-serif;color:#16202c;background:#f1f7fc}main{max-width:460px;margin:24px;padding:36px;background:#fff;border:1px solid #dbe5ee;border-radius:16px;text-align:center}h1{margin:0 0 10px;font-size:24px}p{margin:0;color:#4a5868;line-height:1.55}a{color:#0369a1;font-weight:600}</style></head><body><main><h1>${title}</h1><p>${text}</p></main></body></html>`,
+  new Response(`<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | Interactive Park Maps</title><link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;900&display=swap" rel="stylesheet"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:Overpass,system-ui,'Segoe UI',sans-serif;color:#14252f;background:#a6d470}main{max-width:460px;margin:24px;padding:36px;background:#fff;border:2px solid #14252f;border-radius:4px}h1{margin:0 0 10px;font-size:28px;font-weight:900;line-height:1.1}p{margin:0;color:#3a4a52;line-height:1.55}a{color:#174a6d;font-weight:600}</style></head><body><main><h1>${title}</h1><p>${text}</p></main></body></html>`,
     { status, headers: { "content-type": "text/html; charset=utf-8", ...NOINDEX } });
 
 const isExpired = (pv) => Date.now() > Date.parse(pv.expires);
@@ -227,7 +227,7 @@ async function preview(request, env, url) {
   const m = path.match(/^\/preview\/([a-z0-9-]+)(\/map\.jpg|\/live|\/unlock)?\/?$/);
   const slug = m && m[1], pv = slug && Object.hasOwn(PREVIEWS, slug) ? PREVIEWS[slug] : null;
   if (!pv) return pageMsg(404, "Preview not found", `Please check the link, or email <a href="mailto:hello@interactiveparkmaps.com.au">hello@interactiveparkmaps.com.au</a>.`);
-  if (isExpired(pv)) return pageMsg(410, "This preview has expired", `Email <a href="mailto:hello@interactiveparkmaps.com.au">hello@interactiveparkmaps.com.au</a> and we'll send you a fresh link.`);
+  if (isExpired(pv)) return pageMsg(410, "This preview has expired", `Email <a href="mailto:hello@interactiveparkmaps.com.au">hello@interactiveparkmaps.com.au</a> and I'll send you a fresh link.`);
   if (m[2] === "/unlock") return unlock(request, env, slug, pv);
   if (m[2] === "/map.jpg") {
     if (!(await unlocked(request, slug, pv, env))) return pjson({ error: "Enter the access code first" }, 401);
