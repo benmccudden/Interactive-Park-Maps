@@ -27,14 +27,14 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Interactive Park Maps", "url": "https://interactiveparkmaps.com.au/", "logo": "https://interactiveparkmaps.com.au/icon-512.png", "image": "https://interactiveparkmaps.com.au/og-image.jpg", "email": "hello@interactiveparkmaps.com.au", "description": "To-scale 2D maps of Australian caravan, holiday and tourist parks, in your own logo and colours, with a bright digital map and a print-friendly A4 printed map. From $199 incl. GST, paid online when you order.", "areaServed": {"@type": "Country", "name": "Australia"}, "offers": [{"@type": "Offer", "name": "Park map", "priceCurrency": "AUD", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 199, "priceCurrency": "AUD", "valueAddedTaxIncluded": true}}, {"@type": "Offer", "name": "3D map upgrade", "price": "100", "priceCurrency": "AUD"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* Interactive Park Maps site, built from park-maps.html on the combined site by build-maps-only.cjs. Edit that page, not this one. */
-:root{--content:1092px;--pad:clamp(16px,4vw,24px);--ink:#16202c;--blue:#0284c7;--blue-d:#0369a1;--hi:#0284c7;--body:#4a5868;--muted:#5b6878;--soft:#4a5868;--band:#f1f7fc;--line:#dbe5ee;--field:#cbd8e3;--green:#7cc33a;--wash:#eef6e6;--sage:#cfe3bf;color-scheme:light}
+:root{--content:1240px;--pad:clamp(16px,4vw,24px);--ink:#14252f;--blue:#1f5f8b;--blue-d:#174a6d;--hi:#1f5f8b;--body:#3a4a52;--muted:#56666d;--soft:#3a4a52;--band:#e9f2df;--line:#c9d3cb;--field:#9fb0a8;--green:#a6d470;--powered:#ffc45c;--cabin:#ff9e88;--wash:#eef6e6;--sage:#cfe3bf;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:#fff;color:var(--ink);font-family:Geist,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font-family:Overpass,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{max-width:100%;height:auto}
 a{color:var(--ink)}a:hover{color:var(--blue)}
 input,select,textarea,button{font:inherit}
@@ -63,32 +63,9 @@ h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.015em}
 .eyebrow{display:inline-block;margin-bottom:14px;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--green) 22%,transparent);color:#3d6b17;font-size:14px;font-weight:700}
 /* how it works */
 #how{padding:64px 0}
-.flow{margin:40px 0 0;padding:0;list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:28px;counter-reset:st}
-.flow li{counter-increment:st;position:relative;padding-top:68px}
-.flow li::before{content:counter(st);position:absolute;top:0;left:0;width:50px;height:50px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px var(--band);z-index:1}
-.flow li::after{content:"";position:absolute;top:24px;left:50px;right:-28px;height:2px;background:#b9d4e8}
-.flow li:last-child::after{display:none}
-.flow li:last-child::before{content:"✓";background:#5f9f2e}
-.flow h3{font-size:18px;margin-bottom:6px}
-.flow p{margin:0;font-size:15px;line-height:1.55;color:var(--body)}
-@media(max-width:820px){.flow{grid-auto-flow:row;gap:0}.flow li{padding:0 0 28px 70px;min-height:76px}.flow li::before{top:0}.flow li::after{top:50px;bottom:0;left:24px;right:auto;width:2px;height:auto}.flow h3{padding-top:12px}}
 /* hero */
-.hero{padding:48px var(--pad) 8px;text-align:center}
-.hero h1{margin:0 auto;font-size:clamp(40px,6vw,68px);line-height:1.02;font-weight:800;letter-spacing:-.035em;max-width:820px;text-wrap:balance}
-.hero h1 span{color:var(--hi)}
-.hero p{margin:20px auto 0;font-size:clamp(18px,2vw,21px);line-height:1.45;font-weight:600;max-width:1092px;text-wrap:pretty}
-.hero .hprice{margin:22px auto 0;display:grid;justify-items:center;gap:10px}
-.hero .hprice .pill{padding:6px 16px;border-radius:999px;background:#eef6fc;border:1px solid #cfe3f3;color:var(--blue-d);font-size:15px;font-weight:600}
-.hero .hprice .amt{display:flex;align-items:baseline;gap:8px}
-.hero .hprice .amt small{font-size:17px;font-weight:600;color:var(--body)}
-.hero .hprice b{font-size:clamp(26px,3vw,32px);font-weight:800;letter-spacing:-.02em;color:var(--blue)}
-.hero .hprice i{font-style:normal;color:#9fb2c2}
-.hero .cta{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.heromap{max-width:calc(var(--content) + 2*var(--pad));margin:0 auto;padding:36px var(--pad) 0}
-.heromap .views{padding:0}
 .sheet{background:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(20,48,74,.06),0 12px 32px rgba(20,48,74,.1);overflow:hidden}
 .sheet img{display:block;width:100%;height:auto}
-.heromap p{margin:10px 0 0;text-align:center;font-size:12px;color:var(--muted)}
 /* hero: screen view and print view of the same map, split by a divider you can drag */
 .compare{position:relative;aspect-ratio:3508/2480;background:#fff;user-select:none;touch-action:pan-y}
 .compare img{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -101,64 +78,11 @@ h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.015em}
 .compare .tag.l{left:14px}.compare .tag.r{right:14px}
 .compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
 .compare:has(input:focus-visible) .knob{outline:3px solid color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:2px}
-.views{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 32px;font-size:15px;line-height:1.5;color:var(--body)}
-.views b{color:var(--ink)}
-/* benefits */
-.benefits{padding:40px var(--pad) 56px}
-.benefits .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-@media(max-width:1060px){.benefits .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.benefits .grid{grid-template-columns:minmax(0,1fr)}}
-@media(min-width:1061px){.benefit{padding:24px 20px 26px}.benefit h3{font-size:19px}}
-.benefit{display:grid;gap:12px;align-content:start;background:#fff;border:1px solid var(--line);border-top:4px solid var(--c,var(--blue));border-radius:16px;padding:26px 24px 28px;box-shadow:0 10px 28px rgba(22,32,44,.07);transition:transform .2s,box-shadow .2s}
-.benefit:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(22,32,44,.11)}
-.benefit .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--t,#e0f2fe);color:var(--c,var(--blue))}
-.benefit .ico svg{width:28px;height:28px}
-.benefit h3{margin:4px 0 0;font-size:20px;letter-spacing:-.01em}
-.benefit p{margin:0;font-size:15px;line-height:1.6;color:var(--body);text-wrap:pretty}
-.benefit.b2{--c:#4d9a1f;--t:#e9f5dc}
-.benefit.b3{--c:#d97706;--t:#fdf1dc}
-.benefit.b4{--c:#d9583f;--t:#fde8e3}
-@media(prefers-reduced-motion:reduce){.benefit,.benefit:hover{transition:none;transform:none}}
 /* print style */
 .band{background:var(--band)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 #print,#brand,#upgrade{padding:64px 0}
 #upgrade{padding:32px 0;background:#fff}   /* white, edge to edge, and tight around the 3D map */
-.pv-top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:48px;align-items:center}
-.pv-ink{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;gap:10px;max-width:460px}
-.pv-ink b{font-size:15px}
-.pv-ink div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px;color:var(--body)}
-.pv-ink s{display:block;height:10px;border-radius:5px;background:#e3ecf3;text-decoration:none;overflow:hidden}
-.pv-ink s u{display:block;height:100%;background:#16202c;border-radius:5px}
-.pv-ink .pv s u{background:var(--blue)}
-.pv-ink em{font-style:normal;font-weight:700;color:var(--ink);text-align:right}
-.pv-ink small{font-size:13px;color:var(--muted);line-height:1.5}
-.pv-map{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 18px 40px -28px rgba(22,32,44,.45)}
-.pv-map img{display:block;width:100%;height:auto;border-radius:6px}
-.pv-map figcaption{margin-top:10px;font-size:13px;color:var(--muted);text-align:center}
-.swatches{margin-top:44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.swatches .sw{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
-@media(max-width:900px){.pv-top{grid-template-columns:minmax(0,1fr);gap:28px}.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.swatches{grid-template-columns:minmax(0,1fr)}}
-.sw{display:flex;gap:14px;align-items:flex-start}
-.sw i{flex:none;width:40px;height:40px;border-radius:8px;border:2px solid #2b3a44}
-.sw b{display:block;font-size:15px}
-.sw span{font-size:14px;color:var(--muted);line-height:1.5}
-#brand .split{align-items:stretch}
-#brand .split>div:first-child{align-self:center}
-#brand .logos{grid-template-rows:minmax(0,1fr) auto}
-.lg{align-content:center}
-.lg .mk{background:#fff!important;border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;align-items:center;min-height:84px}
-.plogo{width:100%;height:auto;display:block}
-/* branding */
-.logos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.lg{border:1px solid var(--line);border-radius:10px;padding:18px;background:#fff;display:grid;gap:10px}
-.lg .mk{min-height:84px;padding:10px 12px}
-.lg small{font-size:13px;color:var(--muted)}
-.dots{display:flex;gap:8px;margin-top:4px}
-.dots i{width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 1px rgba(20,48,74,.15)}
-.bar{grid-column:1/-1;border-radius:8px;padding:14px 16px;color:#fff;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:800}
-.bar span{font-weight:600;opacity:.9;font-size:14px}
 .tick{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px;line-height:1.5;color:var(--body)}
 .tick li{display:flex;gap:10px}
 .tick li::before{content:"✓";color:var(--hi);font-weight:800}
@@ -314,14 +238,77 @@ footer.full .fbase{margin-top:48px;padding:20px 0 28px;border-top:1px solid #2c3
 @media(prefers-reduced-motion:reduce){.burger path{transition:none}}
 @media(max-width:400px){.logo.ipm{font-size:18px;gap:10px}.logo.ipm img{width:53px;height:32px}}
 @media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:460px){.logos{grid-template-columns:minmax(0,1fr)}}
+/* hero: words on the left, the map on the right, on the map's own grass */
+.hero{background:var(--green);border-bottom:2px solid var(--ink)}
+.hero .in2{max-width:calc(var(--content) + 2*var(--pad));margin:0 auto;padding:clamp(32px,4.5vw,64px) var(--pad);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px clamp(28px,3.5vw,56px);align-items:center}
+.hero h1{margin:0;font-size:clamp(38px,4.5vw,62px);line-height:1.02;font-weight:900;letter-spacing:-.025em;text-wrap:balance}
+.hero p{margin:20px 0 0;font-size:18px;line-height:1.5;max-width:34em}
+.hero .price b{font-weight:800}
+.hero .cta{margin-top:26px;display:flex;gap:14px 22px;align-items:center;flex-wrap:wrap}
+.hero .cta .btn{background:var(--ink)}.hero .cta .btn:hover{background:#25404f}
+.hero .cta a:not(.btn){font-weight:700;text-underline-offset:4px}.hero .cta a:not(.btn):hover{color:var(--ink);text-decoration-thickness:2px}
+.hero figure{margin:0}
+.hero figcaption{margin-top:10px;font-size:14px;line-height:1.45}
+@media(max-width:940px){.hero .in2{grid-template-columns:minmax(0,1fr)}}
+/* what guests get: notes keyed to places on the map */
+#notes-map{padding:72px 0}
+.keyed{margin-top:32px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 48px;align-items:center}
+.crop{position:relative;overflow:hidden;border:2px solid var(--ink);border-radius:4px;background:var(--green)}
+.crop img{position:absolute;max-width:none;height:auto;display:block}
+.crop.park{aspect-ratio:1142/972}.crop.park img{width:140.1%;left:-3.5%;top:-11%}
+.crop.park svg{position:absolute;inset:0;width:100%;height:100%}
+.crop.close{aspect-ratio:682/530}.crop.close img{width:234.6%;left:-73.3%;top:-30.2%}
+.keys{margin:0;padding:0;list-style:none;display:grid;gap:22px}
+.keys li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:16px}
+.keys i{width:36px;height:36px;border:2px solid var(--ink);border-radius:3px;background:var(--powered);font-style:normal;font-weight:900;font-size:18px;line-height:1;display:grid;place-items:center;padding-top:3px}
+.keys p{margin:0;font-size:16px;line-height:1.55;color:var(--body)}
+.keys b{color:var(--ink)}
+@media(max-width:820px){.keyed{grid-template-columns:minmax(0,1fr)}}
+figure.plain{margin:0}figure.plain figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
+@media(min-width:821px){#print .split{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+#print p+p{margin-top:14px}
+/* the same map header in three parks' colours */
+.heads{margin-top:32px;display:grid;gap:12px}
+.mhead{display:flex;align-items:center;gap:clamp(12px,2vw,22px);padding:10px clamp(10px,1.6vw,18px);background:var(--c);color:#fff;border:2px solid var(--ink);border-radius:4px}
+.mhead svg.mk{flex:none;width:58px;height:58px;padding:5px;background:#fff;border-radius:6px}
+.mhead b{display:block;font-size:clamp(17px,2.7vw,30px);font-weight:900;line-height:1.1;text-transform:uppercase}
+.mhead span{font-size:clamp(13px,1.4vw,16px);font-weight:600}
+.mhead .n{margin-left:auto;flex:none;width:44px;height:44px}
+/* how it works: three stops along the blue route line */
+#how{padding:72px 0}
+.route{margin:36px 0 0;padding:0 0 0 52px;list-style:none;display:grid;gap:32px;position:relative;max-width:760px}
+.route li{position:relative}
+.route li::before{content:"";position:absolute;left:-47px;top:1px;width:16px;height:16px;border-radius:50%;background:#fff;border:6px solid var(--blue);z-index:1}
+.route li:not(:last-child)::after{content:"";position:absolute;left:-37px;top:14px;bottom:-34px;width:8px;background:var(--blue)}
+.route li:last-child::before{border-radius:3px;background:var(--powered);border:2px solid var(--ink);width:24px;height:24px}
+.route h3{font-size:21px}
+.route p{margin:6px 0 0;font-size:16px;line-height:1.6;color:var(--body)}
+/* flat and outlined, like the map: no soft shadows, small corners */
+h2{font-size:clamp(29px,3.6vw,42px);font-weight:900;letter-spacing:-.02em}
+.intro{font-size:17px}
+.site{background:#fff;backdrop-filter:none;border-bottom:2px solid var(--ink)}
+.btn{border-radius:5px;padding:15px 22px 12px;font-weight:800;font-size:16px}
+.btn.line{box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}.btn.line:hover{background:var(--band);color:var(--ink)}
+.sheet{border:2px solid var(--ink);border-radius:4px;box-shadow:none}
+.compare .tag{border-radius:3px;border:1.5px solid var(--ink);box-shadow:none;background:#fff;padding:7px 11px 4px}
+.compare .knob{border:2px solid var(--ink);box-shadow:none;color:var(--ink)}
+.compare .div::before{background:var(--ink);box-shadow:none}
+.sum,.ccard{border:2px solid var(--ink)!important;border-radius:4px!important;box-shadow:none!important}
+.in,.slide,.choose label,.look .sug{border-radius:4px}
+.opt{background:none;padding:0;color:var(--muted);font-weight:500;font-size:14px}
+.choose label:has(input:checked){background:var(--band)}
+.about .ph img{border:2px solid var(--ink);border-radius:4px}
+.about p{font-size:17px}
+footer.full{background:var(--ink)}
+footer.full h4{text-transform:none;letter-spacing:0;font-size:16px}
+footer.full .freach .more{color:var(--green)}
 </style>
 </head>
 <body>
 <header class="site"><div class="nav">
   <a class="logo ipm" href="#" aria-label="Interactive Park Maps home"><img src="assets/ipm-logo.svg" alt="" width="63" height="38">Interactive Park Maps</a>
-  <nav class="links" id="menu" aria-label="Main"><a href="/try-3d-map">Try the 3D Map</a><a href="#how">How It Works</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="/contact">Contact</a><a class="btn mob" href="#order">Order a Park Map</a></nav>
-  <a class="btn" href="#order">Order a Park Map</a>
+  <nav class="links" id="menu" aria-label="Main"><a href="/try-3d-map">Try the 3D map</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="/contact">Contact</a><a class="btn mob" href="#order">Order a park map</a></nav>
+  <a class="btn" href="#order">Order a park map</a>
   <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="b1" d="M4 7h16"/><path class="b2" d="M4 12h16"/><path class="b3" d="M4 17h16"/></svg></button>
 </div>
 <script>
@@ -338,88 +325,64 @@ footer.full .fbase{margin-top:48px;padding:20px 0 28px;border-top:1px solid #2c3
 </header>
 
 <main>
-<section class="hero">
-  
-  <h1>To-Scale Park Maps for <span>Aussie Caravan Parks.</span></h1>
-  <p>We draw your park to scale from its real layout, in your own colours and logo. You get two views of it: a bright one for screens and a print-friendly one for paper. Use it on your website, your booking page and your check&#8209;in printouts.</p>
-  <p class="hprice"><span class="pill">Ready in 48 hours</span><span class="amt"><b>From $199</b><small>incl. GST</small></span></p>
-  <div class="cta"><a class="btn" href="#order">Order Your Park Map</a><a class="btn line" href="#pricing">See Pricing</a></div>
-</section>
-
-<section class="heromap">
-  <div class="sheet compare" id="compare" style="--at:50%">
+<section class="hero"><div class="in2">
+  <div>
+    <h1>To-scale maps for Aussie caravan parks</h1>
+    <p>Send me the map you hand out now. I redraw it to scale from aerial photos, with your logo and your site numbers: a bright version for your website, and a light one that won't flatten the office printer.</p>
+    <p class="price"><b>From $199 incl. GST</b>, back to you within 48 hours.</p>
+    <div class="cta"><a class="btn" href="#order">Order a park map</a><a href="/try-3d-map">Have a play with the 3D one</a></div>
+  </div>
+  <figure>
+    <div class="sheet compare" id="compare" style="--at:50%">
     <img class="prt" id="img-print" src="assets/map-print.jpg" alt="Printed map of the Bluegum Reach Tourist Park: light colours and crisp outlines for the office printer" width="1600" height="1131">
     <img class="scr" id="img-screen" src="assets/map-screen.jpg" alt="Digital map of the same park in bright colours, for websites and booking pages" width="1600" height="1131">
     <div class="div" aria-hidden="true"><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
-    <span class="tag l" id="tag-l">Digital map</span><span class="tag r" id="tag-r">Printed map</span>
+    <span class="tag l" id="tag-l">Website</span><span class="tag r" id="tag-r">Printed</span>
     <input type="range" id="split" min="0" max="100" value="50" aria-label="Drag to compare the digital map (left) and printed map (right)">
   </div>
-  <p>Bluegum Reach Tourist Park, an example park (not a real place). Drag the handle to compare.</p>
-  <div class="wrap views"><div><b>Digital map.</b> Bright colours for your website and booking page, where they look their best.</div><div><b>Printed map.</b> Light, print-friendly colours for check-in printouts and the noticeboard, without emptying the toner.</div></div>
-</section>
+    <figcaption>Drag the handle: website version on the left, printed version on the right. Bluegum Reach is a made-up park I use as the sample.</figcaption>
+  </figure>
+</div></section>
 
-<section class="benefits wrap">
-  <div class="grid">
-    <div class="benefit b1"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><h3>Guests Find Their Site First Go</h3><p>They tap their site number and follow a blue line from the entrance. No circling the park after a long drive.</p></div>
-    <div class="benefit b4"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><path d="M8 19h6a4 4 0 0 0 0-8H10a4 4 0 0 1 0-8h4"/><path d="M18 1.5l3 3-3 3"/></svg></span><h3>Printed Directions to Any Site</h3><p>Select a site and the map draws the route from the entrance. Print it or save it as a PDF to hand guests at check-in.</p></div>
-    <div class="benefit b2"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Fewer Questions at Reception</h3><p>Every site, cabin, amenities block and dump point is on the map, so your team spends less time giving directions.</p></div>
-    <div class="benefit b3"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><h3>One Map Everywhere</h3><p>The same map goes on your website, your booking page and the noticeboard, so they always match. Print it or save it as a PDF from the digital map any time.</p></div>
+
+
+<section id="notes-map"><div class="wrap">
+  <h2>What it sorts out at check-in</h2>
+  <div class="keyed">
+    <div class="crop park"><img src="assets/map-screen.jpg" alt="The sample park map with a blue route from the entrance to cabin 3" width="1600" height="1131" loading="lazy"><svg viewBox="40 107 1142 972" aria-hidden="true"><path d="M800 163L884 224" stroke="#14252f" stroke-width="5"/><circle cx="884" cy="224" r="9" fill="#14252f"/><rect x="765" y="128" width="70" height="70" rx="5" fill="#ffc45c" stroke="#14252f" stroke-width="5"/><text x="800" y="180" text-anchor="middle" font-size="48" font-weight="900" fill="#14252f">A</text><rect x="649" y="470" width="70" height="70" rx="5" fill="#ffc45c" stroke="#14252f" stroke-width="5"/><text x="684" y="522" text-anchor="middle" font-size="48" font-weight="900" fill="#14252f">B</text><path d="M105 690L192 634" stroke="#14252f" stroke-width="5"/><circle cx="192" cy="634" r="9" fill="#14252f"/><rect x="70" y="655" width="70" height="70" rx="5" fill="#ffc45c" stroke="#14252f" stroke-width="5"/><text x="105" y="707" text-anchor="middle" font-size="48" font-weight="900" fill="#14252f">C</text><path d="M760 325L756 392" stroke="#14252f" stroke-width="5"/><circle cx="756" cy="392" r="9" fill="#14252f"/><rect x="725" y="290" width="70" height="70" rx="5" fill="#ffc45c" stroke="#14252f" stroke-width="5"/><text x="760" y="342" text-anchor="middle" font-size="48" font-weight="900" fill="#14252f">D</text></svg></div>
+    <ul class="keys">
+      <li><i>A</i><p><b>Their site, lit up.</b> Guests tap their number and it's highlighted. No second lap with the van on, looking for cabin 3.</p></li>
+      <li><i>B</i><p><b>The way there.</b> A blue line from the entrance to the site. Print it or save it as a PDF and hand it over with the key.</p></li>
+      <li><i>C</i><p><b>The things people ring reception about.</b> Dump point, toilets, laundry, bins, camp kitchen.</p></li>
+      <li><i>D</i><p><b>Sites drawn the way they sit.</b> Drive-throughs are on their real angle and at their real size, next to the road they come off.</p></li>
+    </ul>
   </div>
-</section>
+</div></section>
 
 <section id="print" class="band">
-  <div class="wrap">
-    <div class="pv-top">
-      <div>
-        <h2>A Printed Map Made for the Office Printer</h2>
-        <p class="intro">Your digital map stays bright. For paper, every map also comes as a printed map in our print-friendly style, light enough to print on an ordinary office printer.</p>
-        <div class="pv-ink" aria-label="Rough ink coverage on an A4 page">
-          <b>Ink on an A4 page</b>
-          <div>Dark, solid maps<s><u style="width:85%"></u></s><em>High</em></div>
-          <div class="pv">Our printed map<s><u style="width:18%"></u></s><em>Low</em></div>
-          <small>A rough guide: light washes with dark outlines stay sharp and use far less ink.</small>
-        </div>
-      </div>
-      <figure class="pv-map"><img src="assets/map-print.jpg" alt="The printed map of the Bluegum Reach Tourist Park map: pale grounds, light site colours, crisp outlines and a legend" width="1600" height="1131"><figcaption>Printed map, A4 landscape, with legend, scale bar and north arrow</figcaption></figure>
+  <div class="wrap split">
+    <div>
+      <h2>The printed one is a different drawing</h2>
+      <p class="intro">Print a bright website map fifty times a week and you'll go through a lot of toner. So you also get a paper version: white roads, pale grass, outlined trees, and dark site numbers you can read under an awning light.</p>
+      <p class="intro">It's one A4 page with a legend, scale bar and north arrow. Same layout as the website one, so the map in a guest's hand matches the one on their phone.</p>
     </div>
-    <div class="swatches">
-      <div class="sw"><i style="background:#e4f0d8"></i><div><b>Light grass wash</b><span>Pale green grounds and white roads instead of heavy dark fills.</span></div></div>
-      <div class="sw"><i style="background:#cfe3bf"></i><div><b>Outlined trees</b><span>Hand-drawn style canopies with crisp outlines, never dark ink blobs.</span></div></div>
-      <div class="sw"><i style="background:#fbe6c8"></i><div><b>Soft site colours</b><span>Light blues, creams, greens and corals, so dark site numbers stay easy to read.</span></div></div>
-      <div class="sw"><i style="background:#1a7fbf"></i><div><b>Clear route lines</b><span>A blue guide line from the entrance to the guest's site, with start and end markers.</span></div></div>
-    </div>
+    <figure class="plain"><div class="crop close"><img src="assets/map-print.jpg" alt="Close-up of the printed map: white roads, pale grass, outlined trees and dark site numbers" width="1600" height="1131" loading="lazy"></div><figcaption>Close-up of the printed map</figcaption></figure>
   </div>
 </section>
 
-<section id="brand">
-  <div class="wrap split">
-    <div>
-      <h2>Your Logo and Colours, Found for You</h2>
-      <p class="intro">You don't need to send artwork. We find your park's website, take the best copy of your logo and use your brand colours on the map's header, legend and accents.</p>
-      <ul class="tick">
-        <li>Part of a group? Both logos go on the map, yours and the group's</li>
-        <li>Grounds and sites stay light, so your colours never cost extra ink</li>
-        <li>Prefer different colours? Tell us in the order form</li>
-      </ul>
-    </div>
-    <div class="logos" aria-label="Example of a map header in a park's own colours">
-      <div class="lg"><div class="mk"><svg class="plogo" viewBox="0 0 220 64" role="img" aria-label="Example park logo: Bluegum Reach Tourist Park"><circle cx="32" cy="32" r="29" fill="#0284c7"/><path d="M8 40c8-4 16-4 24 0s16 4 24 0v9a29 29 0 0 1-48 0z" fill="#0369a1"/><path d="M32 12c10 6 13 17 6 27-3 4-6 5-6 5s-3-1-6-5c-7-10-4-21 6-27z" fill="#7cc33a"/><path d="M32 18v25" stroke="#3d6b17" stroke-width="2" stroke-linecap="round"/><text x="72" y="30" font-family="Geist,sans-serif" font-weight="800" font-size="19" fill="#16202c" letter-spacing=".02em" textLength="140" lengthAdjust="spacingAndGlyphs">BLUEGUM REACH</text><text x="72" y="49" font-family="Geist,sans-serif" font-weight="600" font-size="13" fill="#0284c7" letter-spacing=".18em" textLength="118" lengthAdjust="spacingAndGlyphs">TOURIST PARK</text></svg></div><small>Your park logo, from your website</small><div class="dots"><i style="background:#0284c7"></i><i style="background:#7cc33a"></i><i style="background:#16202c"></i></div></div>
-      <div class="lg"><div class="mk"><svg class="plogo" viewBox="0 0 220 64" role="img" aria-label="Example group logo: Coastal Parks Group"><rect x="3" y="7" width="50" height="50" rx="12" fill="#16202c"/><circle cx="28" cy="27" r="9" fill="#7cc33a"/><path d="M11 42c6-4 11-4 17 0s11 4 17 0" stroke="#0284c7" stroke-width="4" fill="none" stroke-linecap="round"/><text x="66" y="30" font-family="Geist,sans-serif" font-weight="800" font-size="20" fill="#16202c">Coastal</text><text x="66" y="49" font-family="Geist,sans-serif" font-weight="600" font-size="13" fill="#4a5868" letter-spacing=".14em">PARKS GROUP</text></svg></div><small>Group logo, if your park is part of one</small><div class="dots"><i style="background:#16202c"></i><i style="background:#0284c7"></i><i style="background:#7cc33a"></i></div></div>
-      <div class="bar" style="background:#0369a1">BLUEGUM REACH TOURIST PARK<span>Map header in your colours</span></div>
-    </div>
-  </div>
-</section>
+<section id="brand"><div class="wrap">
+  <h2>Your logo, your colours</h2>
+  <p class="intro">You don't have to dig out the artwork. I take the logo and colours from your website and use them on the map's header and legend. If you're part of a group, theirs goes on too. Want something different? Say so in the order form.</p>
+  <div class="heads" role="img" aria-label="The sample park's map header in blue, red and green"><div class="mhead" style="--c:#1f5f8b"><svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#1f5f8b"/><path d="M8 40c8-4 16-4 24 0s16 4 24 0v9a29 29 0 0 1-48 0z" fill="#174a6d"/><path d="M32 12c10 6 13 17 6 27-3 4-6 5-6 5s-3-1-6-5c-7-10-4-21 6-27z" fill="#a6d470"/><path d="M32 18v25" stroke="#14252f" stroke-width="2" stroke-linecap="round"/></svg><div><b>Bluegum Reach Tourist Park</b><span>Settlers Way</span></div><svg class="n" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#fff"/><path d="M22 6l6 16H16z" fill="#d6262c"/><path d="M22 38l6-16H16z" fill="#8b979d"/></svg></div><div class="mhead" style="--c:#8a2f2b"><svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#8a2f2b"/><path d="M8 40c8-4 16-4 24 0s16 4 24 0v9a29 29 0 0 1-48 0z" fill="#6b211e"/><path d="M32 12c10 6 13 17 6 27-3 4-6 5-6 5s-3-1-6-5c-7-10-4-21 6-27z" fill="#a6d470"/><path d="M32 18v25" stroke="#14252f" stroke-width="2" stroke-linecap="round"/></svg><div><b>Bluegum Reach Tourist Park</b><span>Settlers Way</span></div><svg class="n" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#fff"/><path d="M22 6l6 16H16z" fill="#d6262c"/><path d="M22 38l6-16H16z" fill="#8b979d"/></svg></div><div class="mhead" style="--c:#2c6640"><svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#2c6640"/><path d="M8 40c8-4 16-4 24 0s16 4 24 0v9a29 29 0 0 1-48 0z" fill="#1f4c2f"/><path d="M32 12c10 6 13 17 6 27-3 4-6 5-6 5s-3-1-6-5c-7-10-4-21 6-27z" fill="#a6d470"/><path d="M32 18v25" stroke="#14252f" stroke-width="2" stroke-linecap="round"/></svg><div><b>Bluegum Reach Tourist Park</b><span>Settlers Way</span></div><svg class="n" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#fff"/><path d="M22 6l6 16H16z" fill="#d6262c"/><path d="M22 38l6-16H16z" fill="#8b979d"/></svg></div></div>
+</div></section>
 
 <section id="how" class="band">
   <div class="wrap">
-    <h2>How It Works</h2>
-    <p class="intro">You send us a few details and your current map. We do the rest.</p>
-    <ol class="flow">
-      <li><h3>You Send Us the Basics</h3><p>Your park's name and address, your current site map, and any drone or aerial photos you have.</p></li>
-      <li><h3>We Find Your Park From Above</h3><p>Current aerial imagery fixes the true scale, so roads, sites and buildings sit where they really are.</p></li>
-      <li><h3>We Read Your Current Map</h3><p>Site numbers, cabin names, amenities and signs come straight from it, so guests see the numbers they already know.</p></li>
-      <li><h3>We Draw It in Your Colours</h3><p>A bright digital map and a print-friendly printed map, with your logo, a legend, scale bar and north arrow.</p></li>
-      <li><h3>You Get Your Maps</h3><p>Within 48 hours of your order: the interactive map, the printed map as an A4 PDF, and the 3D map if you added it.</p></li>
+    <h2>How it works</h2>
+    <ol class="route">
+      <li><h3>You send what you've got</h3><p>Your park's address and the map you give guests now. A photo of a faded photocopy is fine. Drone shots help if you have them.</p></li>
+      <li><h3>I draw it over the aerial photo</h3><p>That's what makes it to scale: roads, sites and buildings go where they really are. The site numbers and names come off your current map, so nothing changes for your regulars.</p></li>
+      <li><h3>You get your maps</h3><p>Within 48 hours of your order: the interactive map for your website, the A4 PDF for the front desk, and the 3D map if you added it.</p></li>
       
     </ol>
   </div>
@@ -431,13 +394,11 @@ footer.full .fbase{margin-top:48px;padding:20px 0 28px;border-top:1px solid #2c3
   <div class="wrap split float">
     <div class="three">
       <iframe src="bluegum-hero.html" title="Rotating 3D map of Bluegum Reach Tourist Park, an example park" tabindex="-1"></iframe>
-      <p class="cap">The same example park as a 3D map</p>
     </div>
     <div>
-      <h2>Want More Wow? Add a 3D Map</h2>
-      <p class="intro">Upgrade to a 3D map guests can spin, zoom and explore on your website. It's built from your 2D map, so the two always match.</p>
-      <ul class="tick"><li>Shows off the pool, waterfront and cabins before guests book</li><li>Tap a site for directions from the entrance</li></ul>
-      <p style="margin-top:24px"><a class="btn line" href="/try-3d-map">Try the 3D Map</a></p>
+      <h2>Or stand it up in 3D</h2>
+      <p class="intro">For another $100 I build the same map in 3D for your website. Guests can spin it round, zoom in on the pool, and see how far the cabins are from the water before they book.</p>
+            <p style="margin-top:24px"><a class="btn line" href="/try-3d-map">Try the 3D map</a></p>
     </div>
   </div>
 </section>
@@ -445,11 +406,11 @@ footer.full .fbase{margin-top:48px;padding:20px 0 28px;border-top:1px solid #2c3
 <section id="order" class="band">
   <div class="wrap">
     <span id="pricing" class="anchor" aria-hidden="true"></span>
-    <h2>Pricing and Ordering</h2>
-    <p class="intro">Your park map starts from $199 incl. GST, and the price depends on how many sites you have. Order and pay online, and your map follows within 48 hours. Any extra changes are quoted by email.</p>
+    <h2>Pricing and ordering</h2>
+    <p class="intro">It starts at $199 incl. GST and goes up with the number of sites. Pay by card here and your map follows within 48 hours. If you want changes after that, I'll quote them by email.</p>
     <div class="buy">
     <aside class="sum" aria-labelledby="sum-h">
-      <h3 id="sum-h">Your Park Map</h3>
+      <h3 id="sum-h">Your park map</h3>
       <p class="from"><span>From</span><b>$199</b></p>
       <p class="what">Your park drawn to scale in your logo and colours, with a legend, scale bar and north arrow, as a bright digital map for your website and a print-ready A4 printed map.</p>
       <div class="lines" aria-live="polite">
@@ -457,11 +418,11 @@ footer.full .fbase{margin-top:48px;padding:20px 0 28px;border-top:1px solid #2c3
         <div id="sum-3d" hidden><span>3D map upgrade</span><b>$100</b></div>
         <div class="tot"><span>Total incl. GST</span><b id="sum-total">$199</b></div>
       </div>
-      <p class="fine"><b>48-hour turnaround</b> once you've paid and we have your address and current map.</p>
+      <p class="fine"><b>48-hour turnaround</b> once you've paid and I have your address and current map.</p>
     </aside>
     <form novalidate>
       <div class="f" role="group" aria-labelledby="find-l">
-        <span class="l" id="find-l">Find your park</span><span class="h">Start typing your park's name or address and pick it from the list. We fill in the address for you.</span>
+        <span class="l" id="find-l">Find your park</span><span class="h">Start typing your park's name or address and pick it from the list. The address fills itself in.</span>
         <div class="look">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input class="in" id="find" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug" autocomplete="off" placeholder="e.g. Bluegum Reach Tourist Park, Settlers Way">
@@ -470,7 +431,7 @@ footer.full .fbase{margin-top:48px;padding:20px 0 28px;border-top:1px solid #2c3
       </div>
       <label class="f"><span class="l">Caravan park name</span><span class="h">As you'd like it shown on your map.</span><input class="in" id="park" autocomplete="organization"></label>
       <div class="f" role="group" aria-labelledby="addr-l">
-        <span class="l" id="addr-l">Park address</span><span class="h">We use this to find your park from above and set the scale.</span>
+        <span class="l" id="addr-l">Park address</span><span class="h">So I can find your park from above and set the scale.</span>
         <input class="in" id="addr" placeholder="Street address" aria-label="Street address" autocomplete="address-line1">
         <div class="row">
           <input class="in" id="town" placeholder="Suburb or town" aria-label="Suburb or town" autocomplete="address-level2">
@@ -495,11 +456,11 @@ footer.full .fbase{margin-top:48px;padding:20px 0 28px;border-top:1px solid #2c3
           
         </div>
       </div>
-      <label class="f"><span class="l">Your site map and photos</span><span class="h">Add the map you give guests now (photo, scan or PDF). Drone or aerial photos are optional but help us place buildings and trees. Up to 6 files.</span><input class="in" type="file" id="files" multiple accept="image/*,application/pdf"></label>
-      <label class="f"><span class="l">Anything we should know, or extra changes you'd like? <span class="opt">Optional</span></span><span class="h">Brand colours you'd rather use, new sites or cabins, extra amenity icons or other edits. We'll quote any extras by email after you order.</span><textarea class="in" id="notes" rows="4" placeholder="e.g. Use our green and gold, add 3 cabins along the waterfront, show the new camp kitchen near the amenities block"></textarea></label>
+      <label class="f"><span class="l">Your site map and photos</span><span class="h">Add the map you give guests now (photo, scan or PDF). Drone or aerial photos are optional but help me place buildings and trees. Up to 6 files.</span><input class="in" type="file" id="files" multiple accept="image/*,application/pdf"></label>
+      <label class="f"><span class="l">Anything I should know, or extra changes you'd like? <span class="opt">Optional</span></span><span class="h">Brand colours you'd rather use, new sites or cabins, extra amenity icons or other edits. I'll quote any extras by email after you order.</span><textarea class="in" id="notes" rows="4" placeholder="e.g. Use our green and gold, add 3 cabins along the waterfront, show the new camp kitchen near the amenities block"></textarea></label>
       <label class="f"><span class="l">Email</span><span class="h">Where we'll send your receipt and your map.</span><input class="in" type="email" id="email" autocomplete="email"></label>
       <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <button class="btn" id="go" type="button">Continue to Payment</button>
+      <button class="btn" id="go" type="button">Continue to payment</button>
       <p id="err" role="alert"></p>
       <div id="done" role="status"></div>
     </form>
@@ -509,13 +470,13 @@ footer.full .fbase{margin-top:48px;padding:20px 0 28px;border-top:1px solid #2c3
 
 <section id="about">
   <div class="wrap">
-    <h2>About Us</h2>
+    <h2>Who draws them</h2>
     <div class="about">
       <div class="ph"><img src="assets/ben-desk.jpg" alt="Ben working on a park map at his desk" loading="lazy"></div>
       <div class="txt">
         <div class="who"><b>Ben</b><span>Founder of Interactive Park Maps</span></div>
-        <p>Ben and his family have spent years towing a van around Australia, staying everywhere from beachside holiday parks to small-town showgrounds. Too many arrivals ended with a photocopied map and a slow lap of the park looking for the right site.</p>
-        <p>He started drawing park maps to fix that. Every map is built from your park's real layout, so guests see the same roads, sites and amenities they'll find when they pull in.</p>
+        <p>G'day, I'm Ben. My family and I have spent years towing a van around Australia, staying everywhere from beachside holiday parks to small-town showgrounds. Too many arrivals ended with a photocopied map and a slow lap of the park looking for our site.</p>
+        <p>I started drawing park maps to fix that. If you've got a question, email me at <a href="mailto:hello@interactiveparkmaps.com.au">hello@interactiveparkmaps.com.au</a>.</p>
       </div>
     </div>
   </div>
@@ -529,11 +490,11 @@ footer.full .fbase{margin-top:48px;padding:20px 0 28px;border-top:1px solid #2c3
       <div class="fbrand">
         <a class="logo ipm" href="#"><img src="assets/ipm-logo.svg" alt="" width="63" height="38">Interactive Park Maps</a>
         <p>To-scale maps of Australian caravan and tourist parks, in your own colours and logo. From $199 incl. GST, ready in 48 hours.</p>
-        <a class="btn" href="#order">Order Your Park Map</a>
+        <a class="btn" href="#order">Order a park map</a>
       </div>
-      <nav aria-label="Your map"><h4>Your Map</h4><a href="#print">Printed Map</a><a href="#brand">Your Logo and Colours</a><a href="#upgrade">3D Map Upgrade</a><a href="#how">How It Works</a></nav>
-      <nav aria-label="Company"><h4>Company</h4><a href="#pricing">Pricing</a><a href="#about">About Us</a><a href="#order">Order Online</a><a href="/contact">Contact Us</a></nav>
-      <div class="freach"><h4>Get in Touch</h4><a href="mailto:hello@interactiveparkmaps.com.au">hello@<wbr>interactiveparkmaps.com.au</a><span>Mapping parks right across Australia</span><a class="more" href="/contact">Send us a message →</a></div>
+      <nav aria-label="Your map"><h4>The maps</h4><a href="#print">Printed map</a><a href="#brand">Your logo and colours</a><a href="#upgrade">3D map</a><a href="#how">How it works</a></nav>
+      <nav aria-label="Company"><h4>Company</h4><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#order">Order online</a><a href="/contact">Contact</a></nav>
+      <div class="freach"><h4>Get in touch</h4><a href="mailto:hello@interactiveparkmaps.com.au">hello@<wbr>interactiveparkmaps.com.au</a><a class="more" href="/contact">Send me a message</a></div>
     </div>
     <div class="fbase"><span>© 2026 Interactive Park Maps</span><span>Prices in AUD, incl. GST · Card payments by Stripe</span></div>
   </div>
@@ -683,7 +644,7 @@ function showPrice() {
     $('sum-size').textContent = 'Map, ' + SIZE_TXT($('sites').value);
     $('sum-map').textContent = money(pr.map); $('sum-3d').hidden = !pr.d3; $('sum-total').textContent = money(pr.total);
   }
-  go.textContent = pr ? 'Continue to Payment \u2013 ' + money(pr.total) : 'Continue to Payment';
+  go.textContent = pr ? 'Continue to payment \u2013 ' + money(pr.total) : 'Continue to payment';
   $('sites-price').textContent = pr ? money(pr.total) : '';
 }
 
@@ -776,8 +737,8 @@ go.addEventListener('click', async function () {
     $('order').scrollIntoView();
     if (o && o.orderId === cancelId) {
       say('Your payment wasn’t finished. Your order details and files are saved, so you only need to pay.');
-      const again = document.createElement('button'); again.type = 'button'; again.className = 'btn'; again.textContent = 'Try Payment Again'; again.style.marginTop = '12px';
-      again.addEventListener('click', async function () { again.disabled = true; again.textContent = 'Opening payment…'; try { await pay(o); } catch (_) { again.disabled = false; again.textContent = 'Try Payment Again'; err.textContent = 'The payment page couldn’t open. Try again in a moment, or email us at hello@interactiveparkmaps.com.au.'; } });
+      const again = document.createElement('button'); again.type = 'button'; again.className = 'btn'; again.textContent = 'Try payment again'; again.style.marginTop = '12px';
+      again.addEventListener('click', async function () { again.disabled = true; again.textContent = 'Opening payment…'; try { await pay(o); } catch (_) { again.disabled = false; again.textContent = 'Try payment again'; err.textContent = 'The payment page couldn’t open. Try again in a moment, or email us at hello@interactiveparkmaps.com.au.'; } });
       done.append(document.createElement('br'), again);
     } else say('Your payment wasn’t finished. Fill in the form again when you’re ready, or email us at hello@interactiveparkmaps.com.au.');
   }
