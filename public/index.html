@@ -335,7 +335,7 @@ footer.full .freach .more{color:var(--green)}
   <figure>
     <div class="sheet compare" id="compare" style="--at:50%">
     <img class="prt" id="img-print" src="assets/map-print.jpg" alt="Printed map of the Bluegum Reach Tourist Park: light colours and crisp outlines for the office printer" width="1600" height="1131">
-    <img class="scr" id="img-screen" src="assets/map-screen.jpg" alt="Digital map of the same park in bright colours, for websites and booking pages" width="1600" height="1131">
+    <img class="scr" id="img-screen" src="assets/map-screen.jpg" alt="Digital map of the same park in natural colours, for websites and booking pages" width="1600" height="1131">
     <div class="div" aria-hidden="true"><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
     <span class="tag l" id="tag-l">Website</span><span class="tag r" id="tag-r">Printed</span>
     <input type="range" id="split" min="0" max="100" value="50" aria-label="Drag to compare the digital map (left) and printed map (right)">
@@ -502,13 +502,8 @@ footer.full .freach .more{color:var(--green)}
 
 <script>
 {
-// the 3D map also draws the A4 page, so the 2D picture at the top always matches the current map
-const hero = document.querySelector('.three iframe'), imgPrint = document.getElementById('img-print'), imgScreen = document.getElementById('img-screen');
-const swapIn = (el, src) => { if (typeof src !== 'string' || src.indexOf('data:image/jpeg;base64,') !== 0) return; const img = new Image(); img.onload = function () { el.src = img.src; }; img.src = src; };
-addEventListener('message', function (e) {
-  if (!hero || e.source !== hero.contentWindow || !e.data || e.data.type !== 'campatlas-a4') return;
-  swapIn(imgPrint, e.data.src); swapIn(imgScreen, e.data.screen);
-});
+// the 2D pictures at the top are saved from the same map (assets/map-print.jpg, assets/map-screen.jpg), so the page shows
+// one finished version straight away instead of swapping in fresh copies while the 3D map loads
 
 // hero comparison: drag (or use arrow keys) to move the divider; on load it sweeps across once to show both views
 const cmp = document.getElementById('compare'), split = document.getElementById('split'), tagL = document.getElementById('tag-l'), tagR = document.getElementById('tag-r');
