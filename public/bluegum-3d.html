@@ -12,7 +12,7 @@
    PICTURE: the whole ground as a 3D diorama filling the screen
    COLOUR and TYPE: showground green band, grass, sign red #d6262c; Montserrat heavy
    LAYOUT: thin title band, full-bleed 3D scene, floating legend, controls along the foot */
-:root{color-scheme:light;--bg:light-dark(#eef2e6,#0f1a13);--ink:light-dark(#1d2a33,#e9efe6);--muted:light-dark(#5d6a62,#a9b8ad);--panel:light-dark(rgba(255,255,255,.95),rgba(20,32,24,.94));--line:light-dark(#d5dccd,#2c3d31);--chip:light-dark(#fff,#1b2a20);--green:#0d2a3f;--sub:#9fd3f0;--red:#d6262c;--sel:#f2b632}
+:root{color-scheme:light;--bg:light-dark(#eef2e6,#0f1a13);--ink:light-dark(#1d2a33,#e9efe6);--muted:light-dark(#5d6a62,#a9b8ad);--panel:light-dark(rgba(255,255,255,.95),rgba(20,32,24,.94));--line:light-dark(#d5dccd,#2c3d31);--chip:light-dark(#fff,#1b2a20);--green:#1f5f8b;--sub:#cfe8f7;--red:#d6262c;--sel:#f2b632}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
@@ -203,6 +203,7 @@ const SCHEMES = {
 };
 const SKEY = 'ipm-map-scheme';
 let schemeName = 'harbour';   // Bluegum Reach's colours: harbour blue
+// (the :root defaults --green / --sub in the page's styles are set to the same colours, so the header is never drawn in another colour first)
 // website copy: no colour picker, always the park's own colours
 let SC = SCHEMES[schemeName];
 // ---------- fixed ground: randomly generated park (fictional), north up, 0.30 m per px ----------
