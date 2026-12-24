@@ -222,7 +222,7 @@ h3 { font-size: 1.12rem; letter-spacing: -0.01em; font-weight: 650; }
 .hero-trust span { margin: 0 12px; color: var(--line-strong); font-weight: 400; }
 .hero-media { position: relative; }
 .hero-media figure { margin: 0; }
-/* the web map sits in a browser window */
+/* the digital map sits in a browser window */
 .map-frame {
   position: relative;
   background: var(--paper);
@@ -844,6 +844,10 @@ textarea { resize: vertical; min-height: 120px; }
   color: var(--green);
 }
 .map-icon svg { width: 20px; height: 20px; }
+/* icon and title side by side */
+.map-title { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.map-title .map-icon { flex: none; margin-bottom: 0; }
+.version-card .map-title strong { margin-bottom: 0; }
 
 /* Pricing table: map and map + 3D columns */
 .tiers th:nth-child(2), .tiers td:nth-child(2) { text-align: right; }
