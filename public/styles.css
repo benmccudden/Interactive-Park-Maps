@@ -1065,3 +1065,16 @@ body.try .map3d { flex: 1; min-height: 0; display: block; width: 100%; border: 0
 .try-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 .maps-cta { margin: 22px 0 0; }
 @media (max-width: 720px) { .try-frame { height: 74vh; min-height: 420px; } }
+
+/* "Three maps" header: text on the left, a stand-out Try the map button on the right */
+.maps-header { max-width: none; display: grid; grid-template-columns: minmax(0, 680px) auto; column-gap: 48px; justify-content: space-between; align-items: center; }
+.maps-header h2 { grid-column: 1; }
+.maps-header > p:not(.maps-cta) { grid-column: 1; margin-bottom: 0; }
+.maps-header .maps-cta { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.btn-big { padding: 17px 30px; font-size: 1.05rem; gap: 10px; box-shadow: 0 6px 18px rgba(23, 58, 77, 0.28); }
+.btn-big svg { transition: transform 0.15s ease; }
+.btn-big:hover svg { transform: translateX(3px); }
+@media (max-width: 860px) {
+  .maps-header { grid-template-columns: 1fr; }
+  .maps-header .maps-cta { grid-column: 1; grid-row: auto; margin-top: 22px; }
+}
