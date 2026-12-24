@@ -1078,3 +1078,22 @@ body.try .map3d { flex: 1; min-height: 0; display: block; width: 100%; border: 0
   .maps-header { grid-template-columns: 1fr; }
   .maps-header .maps-cta { grid-column: 1; grid-row: auto; margin-top: 22px; }
 }
+
+/* ---------- button hovers: one clear, consistent effect on every button ----------
+   every button lifts a little and gets a stronger shadow; colours change enough to notice */
+.btn { transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); box-shadow: var(--shadow-sm); }
+/* solid navy buttons: darker navy (this also fixes the menu's Get a map button, which turned pale grey) */
+.btn-primary:hover, .main-nav a.btn-primary:hover, .main-nav a.btn-primary[aria-current="page"]:hover {
+  background: #07202d; border-color: #07202d; color: #fff; box-shadow: 0 10px 22px rgba(23, 58, 77, 0.35);
+}
+/* white outline buttons: fill with navy */
+.btn-secondary:hover { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 10px 22px rgba(23, 58, 77, 0.25); }
+/* white buttons on the dark navy cards and band: turn logo green */
+.price-box .btn-primary:hover, .cta-band .btn-primary:hover, .aside-card.dark .btn:hover {
+  background: #8fd19a; border-color: #8fd19a; color: var(--navy-deep); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3);
+}
+.nav-toggle { transition: border-color 0.15s ease, background-color 0.15s ease; }
+.nav-toggle:hover { border-color: var(--navy); background: var(--surface); }
+@media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }
