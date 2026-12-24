@@ -1003,3 +1003,9 @@ body.try .map3d { flex: 1; min-height: 0; display: block; width: 100%; border: 0
   .field-row.three { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .field-row.three > :first-child { grid-column: 1 / -1; }
 }
+/* About: Ben's photo beside the text */
+.about-inner { display: grid; grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr); gap: 56px; align-items: center; }
+.about-photo { margin: 0; border-radius: var(--radius); overflow: hidden; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3); }
+.about-photo img { width: 100%; height: auto; display: block; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 50%; }
+@media (max-width: 860px) { .about-inner { grid-template-columns: 1fr; gap: 32px; } .about-photo { max-width: 520px; } }
+@media (max-width: 860px) { .about-photo img { aspect-ratio: 1 / 1; object-position: 50% 52%; } }
