@@ -85,7 +85,7 @@ const PREVIEWS = {
   "mount-barker-8x92k": {
     client: "Mount Barker Caravan & Tourist Park",
     owner: "Mount Barker District Council",
-    draft: "Draft 34, December 2026",
+    draft: "Draft",
     expires: "2027-01-11T23:59:59+10:30",          // end of 11 January 2027, Adelaide time
     pinSecret: "PREVIEW_PIN_MOUNT_BARKER",          // Cloudflare secret holding the PIN; not set = no PIN
     base: { name: "Custom To-Scale 2D Park Check-In Map", detail: "Print-ready A4 PDF + web assets", amount: 249, price: "" },
