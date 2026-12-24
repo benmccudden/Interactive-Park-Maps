@@ -63,7 +63,7 @@
   <main>
     <!-- Hero -->
     <section class="hero" aria-label="Introduction">
-      <div class="container hero-grid">
+      <div class="container hero-grid hero-stack">
         <div class="hero-copy">
           <h1>To-scale maps for Australian caravan parks.</h1>
           <p class="lead">Send the map you hand out now. I’ll redraw it to scale with your logo and site numbers — a clear version for your website and a lighter one for the front desk.</p>
@@ -73,7 +73,8 @@
           </div>
           <p class="hero-trust">From $199 incl. GST <span aria-hidden="true">/</span> 48-hour turnaround <span aria-hidden="true">/</span> Web + print</p>
         </div>
-        <div class="hero-media">
+      </div>
+      <div class="hero-media hero-wide">
           <figure>
             <div class="map-frame compare" id="compare" style="--at:50%">
               <img class="prt" id="img-print" src="assets/map-print.jpg" alt="Printed map of the Bluegum Reach Tourist Park: light colours and crisp outlines for the office printer" width="1600" height="1131" fetchpriority="high" decoding="async">
@@ -82,9 +83,8 @@
               <span class="tag l" id="tag-l">Website</span><span class="tag r" id="tag-r">Printed</span>
               <input type="range" id="split" min="0" max="100" value="50" aria-label="Drag to compare the digital map (left) and printed map (right)">
             </div>
-            <figcaption class="map-caption">Drag the handle: website version on the left, printed version on the right. Bluegum Reach is a made-up park I use as the sample.</figcaption>
+            <figcaption class="map-caption container">Drag the handle: website version on the left, printed version on the right. Bluegum Reach is a made-up park I use as the sample.</figcaption>
           </figure>
-        </div>
       </div>
     </section>
 
@@ -251,7 +251,7 @@
         sweeping = t < keys[keys.length-1][0] ? requestAnimationFrame(step) : 0;
       };
       var start = function () { if (!sweeping) sweeping = requestAnimationFrame(step); };
-      if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); } }, {threshold: .4}); io.observe(cmp); } else start();
+      if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); } }, {threshold: .2}); io.observe(cmp); } else start();
     })();
   </script>
 
