@@ -1009,3 +1009,24 @@ body.try .map3d { flex: 1; min-height: 0; display: block; width: 100%; border: 0
 .about-photo img { width: 100%; height: auto; display: block; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 50%; }
 @media (max-width: 860px) { .about-inner { grid-template-columns: 1fr; gap: 32px; } .about-photo { max-width: 520px; } }
 @media (max-width: 860px) { .about-photo img { aspect-ratio: 1 / 1; object-position: 50% 52%; } }
+
+/* tighter spacing between sections */
+.section { padding: 72px 0; }
+.hero { padding: 64px 0 72px; }
+.section-header { margin-bottom: 36px; }
+.maps-header { margin-top: 64px; }
+.cta-band { padding: 64px 0; }
+.page-hero { padding: 56px 0 40px; }
+.section-tight { padding: 32px 0 72px; }
+.site-footer { padding: 48px 0 28px; }
+.footer-grid { padding-bottom: 32px; }
+@media (max-width: 980px) { .hero { padding: 48px 0 56px; } }
+@media (max-width: 720px) {
+  .section { padding: 48px 0; }
+  .hero { padding: 36px 0 44px; }
+  .section-header { margin-bottom: 28px; }
+  .maps-header { margin-top: 48px; }
+  .cta-band { padding: 48px 0; }
+  .page-hero { padding: 40px 0 28px; }
+  .section-tight { padding: 24px 0 48px; }
+}

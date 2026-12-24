@@ -65,7 +65,6 @@
     <section class="hero" aria-label="Introduction">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Caravan park maps, drawn properly</p>
           <h1>To-scale maps for Australian caravan parks.</h1>
           <p class="lead">Send the map you hand out now. I’ll redraw it to scale with your logo and site numbers — a clear version for your website and a lighter one for the front desk.</p>
           <div class="actions">
@@ -93,7 +92,6 @@
     <section class="section section-alt" id="how-it-works">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">How it works</p>
           <h2>Three steps, then it’s done.</h2>
           <p>A photo of the map you already use is enough to get started.</p>
         </div>
@@ -116,7 +114,6 @@
         </div>
 
         <div class="section-header maps-header" id="benefits">
-          <p class="eyebrow">What you get</p>
           <h2>Three maps, one layout.</h2>
           <p>Your logo and colours, with a legend, scale bar and north arrow. Same layout in every version, so the handout matches what guests see online.</p>
         </div>
@@ -143,7 +140,7 @@
           </figure>
           <figure class="version-card">
             <div class="version-frame">
-              <img src="assets/map-3d.jpg" alt="The optional 3D version of the sample caravan park map, viewed from an angle." width="1200" height="800" loading="lazy" decoding="async">
+              <img src="assets/map-3d.jpg?v=2" alt="The optional 3D version of the sample caravan park map, viewed from an angle." width="1200" height="800" loading="lazy" decoding="async">
             </div>
             <figcaption>
               <span class="map-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3l8-4.5Z"/><path d="M4 7.3 12 12l8-4.7"/><path d="M12 12v9.2"/></svg></span>
@@ -159,8 +156,7 @@
     <section class="section" id="pricing">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">Pricing</p>
-          <h2>Based on the size of your park.</h2>
+          <h2>Pricing, based on the size of your park.</h2>
           <p>It starts at $199 incl. GST and goes up with the number of sites. Pay by card when you order. If I’ve got something wrong, I’ll correct it for free. Later changes are quoted by email.</p>
         </div>
         <div class="price-card">
@@ -172,8 +168,8 @@
               <div class="slide">
                 <div class="size"><output id="sites-out" for="sites-r">Less than 50 sites</output></div>
                 <div class="track"><span class="rail"></span><span class="fill" id="sites-fill"></span>
-                  <input type="range" id="sites-r" min="0" max="10" step="1" value="0" aria-labelledby="calc-l" aria-valuetext="Less than 50 sites"></div>
-                <div class="ticks" aria-hidden="true"><span style="--p:0">&lt;50</span><span style="--p:.2">100</span><span style="--p:.4">200</span><span style="--p:.6">300</span><span style="--p:.8">400</span><span style="--p:1">500+</span></div>
+                  <input type="range" id="sites-r" min="0" max="7" step="1" value="0" aria-labelledby="calc-l" aria-valuetext="Less than 50 sites"></div>
+                <div class="ticks" aria-hidden="true"><span style="--p:0">&lt;50</span><span style="--p:.2857">100</span><span style="--p:.5714">200</span><span style="--p:.8571">300</span><span style="--p:1">350+</span></div>
               </div>
             </div>
             <div class="check-field">
@@ -203,7 +199,6 @@
       <div class="container cta-inner about-inner">
         <figure class="about-photo"><img src="/assets/ben-desk.jpg" alt="Ben working on a park map at his desk" width="656" height="1606" loading="lazy" decoding="async"></figure>
         <div>
-          <p class="eyebrow" style="color: #b9c9c4;">About</p>
           <h2>Drawn by someone who’s been the guest.</h2>
           <p>G’day, I’m Ben. After years of towing a van around Australia and arriving to photocopied maps, I started Interactive Park Maps. Questions? Email <a href="mailto:hello@interactiveparkmaps.com.au">hello@interactiveparkmaps.com.au</a>.</p>
         </div>
@@ -212,13 +207,13 @@
   </main>
   <script>
     // price slider (as on the live site): each step is a range of 50 sites, priced at the bottom of its range.
-    // $149 + $2 a site; "Less than 50 sites" is $199 (priced as 25 sites). The 3D map adds $100. All incl. GST.
+    // $149 + $2 a site; "Less than 50 sites" is $199 (priced as 25 sites), "350 sites or more" is $849. The 3D map adds $100. All incl. GST.
     (function () {
       var r = document.getElementById('sites-r'); if (!r) return;
       var $ = function (id) { return document.getElementById(id); };
-      var STEPS = ['lt50', '50', '100', '150', '200', '250', '300', '350', '400', '450', '500+'];
-      var SITES = function (v) { return v === 'lt50' ? 25 : v === '500+' ? 500 : +v; };
-      var SIZE = function (v) { return v === 'lt50' ? 'less than 50 sites' : v === '500+' ? '500 sites or more' : v + ' to ' + (+v + 49) + ' sites'; };
+      var STEPS = ['lt50', '50', '100', '150', '200', '250', '300', '350+'];
+      var SITES = function (v) { return v === 'lt50' ? 25 : v === '350+' ? 350 : +v; };
+      var SIZE = function (v) { return v === 'lt50' ? 'less than 50 sites' : v === '350+' ? '350 sites or more' : v + ' to ' + (+v + 49) + ' sites'; };
       var money = function (n) { return '$' + n.toLocaleString('en-AU'); };
       var d3 = $('add-3d'), hid = $('site-count');
       var sync = function () {

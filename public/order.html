@@ -61,7 +61,6 @@
   <main>
     <section class="page-hero">
       <div class="container page-hero-inner">
-        <p class="eyebrow">Order your map</p>
         <h1>A few details, then I’ll take it from there.</h1>
         <p class="lead">Fill in your park’s details and add the map you hand out now. Pay by card, and your web and print maps are with you within 48 hours.</p>
       </div>
@@ -107,8 +106,8 @@
               <div class="slide">
                 <div class="size"><output id="sites-out" for="sites-r">Less than 50 sites</output></div>
                 <div class="track"><span class="rail"></span><span class="fill" id="sites-fill"></span>
-                  <input type="range" id="sites-r" min="0" max="10" step="1" value="0" aria-labelledby="sites-l" aria-valuetext="Less than 50 sites"></div>
-                <div class="ticks" aria-hidden="true"><span style="--p:0">&lt;50</span><span style="--p:.2">100</span><span style="--p:.4">200</span><span style="--p:.6">300</span><span style="--p:.8">400</span><span style="--p:1">500+</span></div>
+                  <input type="range" id="sites-r" min="0" max="7" step="1" value="0" aria-labelledby="sites-l" aria-valuetext="Less than 50 sites"></div>
+                <div class="ticks" aria-hidden="true"><span style="--p:0">&lt;50</span><span style="--p:.2857">100</span><span style="--p:.5714">200</span><span style="--p:.8571">300</span><span style="--p:1">350+</span></div>
               </div>
               <input type="hidden" id="sites" value="lt50">
             </div>
@@ -276,9 +275,9 @@ find.addEventListener('blur', () => setTimeout(() => showSug(false), 120));
 // price: $149 + $2 a site; "Less than 50 sites" is $199
 // (priced as 25 sites). The 3D map adds $100. All incl. GST. The checkout on our server works the price out again
 // itself, so this is only what the customer sees.
-const SITES = v => v === 'lt50' ? 25 : v === '500+' ? 500 : +v;
-const SIZE_TXT = v => v === 'lt50' ? 'less than 50 sites' : v === '500+' ? '500 sites or more' : v + ' to ' + (+v + 49) + ' sites';
-const STEPS = ['lt50', '50', '100', '150', '200', '250', '300', '350', '400', '450', '500+'];
+const SITES = v => v === 'lt50' ? 25 : v === '350+' ? 350 : +v;
+const SIZE_TXT = v => v === 'lt50' ? 'less than 50 sites' : v === '350+' ? '350 sites or more' : v + ' to ' + (+v + 49) + ' sites';
+const STEPS = ['lt50', '50', '100', '150', '200', '250', '300', '350+'];
 { // size slider: each step is a range of 50 sites, priced at the bottom of its range
   const r = $('sites-r'), out = $('sites-out'), fill = $('sites-fill'), hid = $('sites');
   const sync = () => {

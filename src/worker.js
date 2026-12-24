@@ -3,15 +3,15 @@
 // is served straight from ./public. The price is worked out here, never taken from the browser:
 //   Park map  $149 + $2 a site
 //   Sizes are ranges of 50 sites priced at the bottom of the range; "Less than 50 sites" is priced as 25 sites
-//   ($199) and "500 sites or more" as 500.   3D map upgrade: +$100.
+//   ($199) and "350 sites or more" as 350 (the older "500 sites or more" as 500).   3D map upgrade: +$100.
 // All prices include GST. Needs the secret STRIPE_SECRET_KEY (Cloudflare dashboard > this Worker > Settings >
 // Variables and Secrets). Without it, checkout answers an error and the page tells the customer we'll email a link.
 
 const PACKAGES = { full: { name: "Park map", base: 149 } };   // one package
 const PER_SITE = 2, UPGRADE_3D = 100;
-const SIZES = { lt50: 25, "500+": 500 };
+const SIZES = { lt50: 25, "350+": 350, "500+": 500 };
 for (let n = 50; n < 500; n += 50) SIZES[String(n)] = n;
-const sizeText = (v) => (v === "lt50" ? "less than 50 sites" : v === "500+" ? "500 sites or more" : `${v} to ${+v + 49} sites`);
+const sizeText = (v) => (v === "lt50" ? "less than 50 sites" : v === "350+" ? "350 sites or more" : v === "500+" ? "500 sites or more" : `${v} to ${+v + 49} sites`);
 
 export function priceOf(pkg, size, d3) {
   const p = PACKAGES[pkg], sites = SIZES[size];
