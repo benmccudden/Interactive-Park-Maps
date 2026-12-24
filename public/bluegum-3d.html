@@ -692,6 +692,8 @@ function setView(three) {
   goTo(...(three ? views.d3 : views.top));
 }
 $('v23').onclick = () => setView(!mode3);
+// ?view=2d (the website's Try the map page): open on the flat map from straight above, with no fly-in from 3D
+if (/[?&]view=2d/.test(location.search)) { setView(false); anim = null; camera.position.set(...views.top[0]); controls.target.set(...views.top[1]); }
 $('vspin').onclick = () => { controls.autoRotate = !controls.autoRotate; press($('vspin'), controls.autoRotate); };
 controls.autoRotateSpeed = 0.8;
 controls.autoRotate = true;   // open in the 3D view, slowly spinning
@@ -1598,7 +1600,7 @@ window.parent.postMessage({type:'campatlas-close-hello'},'*');
 })();
 </script>
 <style id="ipm-tour-css">
-/* "How to use" tutorial on the Try the 3D Map page: floating tips that point at each control */
+/* "How to use" tutorial on the Try the map page: floating tips that point at each control */
 .tour-ring{position:fixed;z-index:60;border:3px solid #0284c7;border-radius:14px;box-shadow:0 0 0 5px rgba(2,132,199,.22);pointer-events:none;transition:top .25s ease,left .25s ease,width .25s ease,height .25s ease,opacity .2s}
 .tour{position:fixed;z-index:61;width:min(310px,calc(100vw - 24px));box-sizing:border-box;background:#fff;color:#16202c;border-radius:14px;box-shadow:0 14px 40px rgba(22,32,44,.3);padding:18px 18px 14px;font:14.5px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;transition:top .25s ease,left .25s ease;animation:tourIn .22s ease}
 @keyframes tourIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -1629,9 +1631,9 @@ window.parent.postMessage({type:'campatlas-close-hello'},'*');
   var stage = document.getElementById('stage'); if (!stage) return;
   var KEY = 'ipm-3d-tour-seen';
   var STEPS = [
-    {at: null, t: 'Explore the park', p: 'Drag to turn the park, and scroll or pinch to zoom in. Right-drag, or drag with two fingers, to slide it around.'},
+    {at: null, t: 'Explore the park', p: 'Drag to move around the map, and scroll or pinch to zoom in.'},
     {at: null, t: 'Find any site', p: 'Tap a numbered site, then Directions. A blue line shows the way from the entrance.'},
-    {at: 'controls', t: '3D or flat', p: 'Flip the 3D switch for a flat map from straight above, and use the arrow to start or stop the spin.', side: 'right'},
+    {at: 'controls', t: 'See it in 3D', p: 'Flip the 3D switch to stand the park up in 3D, then drag to turn it round. The arrow starts or stops the spin.', side: 'right'},
     {at: 'legend', t: 'What everything means', p: 'Open the legend to see what each colour and icon stands for.', side: 'below'},
     {at: 'print', t: 'Print it', p: 'See the A4 printed map in ink-friendly colours, then print it. If you’ve picked a site, its directions are printed too.', side: 'below'},
     {at: 'savePdf', t: 'Save a PDF', p: 'Save the map as a PDF in its bright digital colours, with the directions if you’ve picked a site.', side: 'below'}

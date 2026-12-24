@@ -22,8 +22,8 @@ PAGES = [  # file, source, path, title, description, menu item shown as current,
      'Order a to-scale map of your caravan park: a digital map for your website and a print-ready A4 map, from $199 incl. GST. Pay by card and get your maps within 48 hours.', 'order', ''),
     ('contact.html', 'contact.html', '/contact', 'Contact Us | Interactive Park Maps',
      'Get in touch with Interactive Park Maps about a to-scale map for your caravan or tourist park. Send a message or email hello@interactiveparkmaps.com.au.', 'contact', ''),
-    ('try-3d-map.html', 'try-3d-map.html', '/try-3d-map', 'Try the 3D Map | Interactive Park Maps',
-     'Spin, zoom and tap around a sample caravan park in 3D, then print it or save it as a PDF.', 'try', 'try'),
+    ('try-map.html', 'try-map.html', '/try-map', 'Try the Map | Interactive Park Maps',
+     'Try a sample caravan park map: tap any site for directions from the entrance, switch to 3D, print it or save it as a PDF.', 'try', ''),
 ]
 
 LD = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": BRAND, "url": SITE + "/",
@@ -86,7 +86,7 @@ def header(current):
       <nav class="main-nav" id="main-nav" aria-label="Primary">
         <a href="/#how-it-works">How it works</a>
         <a href="/#pricing">Pricing</a>
-        <a href="/try-3d-map"{cur('try')}>Try the 3D map</a>
+        <a href="/try-map"{cur('try')}>Try the map</a>
         <a href="/#about">About</a>
         <a href="/contact"{cur('contact')}>Contact</a>
         <a class="btn btn-primary btn-small nav-cta" href="/order"{cur('order')}>Get a map</a>
@@ -112,7 +112,7 @@ FOOTER = f'''  <footer class="site-footer">
             <li><a href="/#how-it-works">How it works</a></li>
             <li><a href="/#benefits">What you get</a></li>
             <li><a href="/#pricing">Pricing</a></li>
-            <li><a href="/try-3d-map">Try the 3D map</a></li>
+            <li><a href="/try-map">Try the map</a></li>
           </ul>
         </div>
         <div class="footer-col">

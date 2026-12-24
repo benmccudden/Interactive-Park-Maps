@@ -695,6 +695,8 @@ function setView(three) {
   goTo(...(three ? views.d3 : views.top));
 }
 $('v23').onclick = () => setView(!mode3);
+// ?view=2d (the website's Try the map page): open on the flat map from straight above, with no fly-in from 3D
+if (/[?&]view=2d/.test(location.search)) { setView(false); anim = null; camera.position.set(...views.top[0]); controls.target.set(...views.top[1]); }
 $('vspin').onclick = () => { controls.autoRotate = !controls.autoRotate; press($('vspin'), controls.autoRotate); };
 controls.autoRotateSpeed = 0.8;
 controls.autoRotate = true;   // hero: always slowly spinning
