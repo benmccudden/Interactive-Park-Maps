@@ -1,0 +1,79 @@
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <p class="eyebrow">Contact</p>
+        <h1>Get in touch</h1>
+        <p class="lead">Questions about a map for your park, changes to a map you already have, or anything else? Send me a message and I’ll reply by email.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container order-layout">
+        <form class="order-form" id="cform" novalidate aria-label="Send a message">
+          <div class="two field-row">
+            <div class="f field"><label for="cname">Your name</label><input type="text" id="cname" autocomplete="name"></div>
+            <div class="f field"><label for="cpark">Caravan park <span class="muted">(optional)</span></label><input type="text" id="cpark" autocomplete="organization"></div>
+          </div>
+          <div class="two field-row">
+            <div class="f field"><label for="cemail">Email</label><input type="email" id="cemail" autocomplete="email"></div>
+            <div class="f field"><label for="cphone">Phone <span class="muted">(optional)</span></label><input type="tel" id="cphone" autocomplete="tel"></div>
+          </div>
+          <div class="f field"><label for="cmsg">Message</label><textarea id="cmsg" rows="7"></textarea></div>
+          <input type="text" id="cwebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <div class="form-footer">
+            <button class="btn btn-primary" id="csend" type="submit">Send message</button>
+            <p id="cerr" role="alert"></p>
+            <div id="cdone" role="status"></div>
+          </div>
+        </form>
+
+        <aside class="order-aside" aria-label="Other ways to reach me">
+          <div class="aside-card">
+            <h3>Email</h3>
+            <p>Prefer your own inbox? Write to me directly.</p>
+            <p><a class="mail" href="mailto:hello@interactiveparkmaps.com.au">hello@interactiveparkmaps.com.au</a></p>
+          </div>
+          <div class="aside-card quick">
+            <h3>Quick answers</h3>
+            <ul>
+              <li><b>Price:</b> from $199 incl. GST, depending on how many sites you have.</li>
+              <li><b>Timing:</b> your map is ready within 48 hours of your order.</li>
+              <li><b>Corrections:</b> free. If I’ve got something wrong, I’ll fix it.</li>
+              <li><b>Changes:</b> new or different things are quoted by email.</li>
+            </ul>
+            <p style="margin:18px 0 0"><a class="btn btn-primary" href="/order">Order a park map</a></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <script>
+{
+const ORDER_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwU6fhODPqIALLbQZbdWZqLmmbwpnhOX7fXm0ksZYA_jf78YANtdpGpkVZymGTn57eu/exec';
+const $ = id => document.getElementById(id);
+const form = $('cform'), err = $('cerr'), done = $('cdone'), go = $('csend');
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+form.addEventListener('submit', async function (e) {
+  e.preventDefault(); err.textContent = '';
+  const name = $('cname').value.trim(), email = $('cemail').value.trim(), msg = $('cmsg').value.trim();
+  if (!name) { err.textContent = 'Enter your name.'; $('cname').focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Enter a valid email address.'; $('cemail').focus(); return; }
+  if (!msg) { err.textContent = 'Write a message.'; $('cmsg').focus(); return; }
+  const data = {kind: 'contact', name, email, phone: $('cphone').value.trim(), park: $('cpark').value.trim(), message: msg, website: $('cwebsite').value};
+  go.disabled = true; go.textContent = 'Sending…';
+  try {
+    const res = await fetch(ORDER_SCRIPT_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(data)});
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error || 'failed');
+    form.querySelectorAll('.two,.f,button').forEach(el => el.hidden = true);
+    done.style.display = 'block';
+    done.innerHTML = 'Thanks, ' + esc(name) + '. Your message is on its way, and I’ll reply to <b>' + esc(email) + '</b>.';
+  } catch (x) {
+    go.disabled = false; go.textContent = 'Send message';
+    const body = msg + '\n\n' + name + (data.park ? '\n' + data.park : '') + (data.phone ? '\n' + data.phone : '');
+    const href = 'mailto:hello@interactiveparkmaps.com.au?subject=' + encodeURIComponent('Website message from ' + name) + '&body=' + encodeURIComponent(body);
+    err.innerHTML = 'Sorry, your message didn’t send. <a href="' + href + '">Email it to me instead</a>.';
+  }
+});
+}
+  </script>

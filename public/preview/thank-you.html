@@ -8,27 +8,28 @@
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#a6d470;color:#14252f;font-family:Overpass,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
-header{background:#fff;border-bottom:2px solid #14252f}
-header a{display:flex;align-items:center;gap:10px;height:68px;max-width:1288px;margin:0 auto;padding:0 24px;font-weight:800;font-size:21px;color:#14252f;text-decoration:none}
-header img{width:63px;height:38px}
-main{flex:1;display:grid;place-items:center;padding:40px 16px}
-.card{max-width:560px;background:#fff;border:2px solid #14252f;border-radius:4px;padding:40px 36px}
-h1{margin:0 0 12px;font-size:38px;line-height:1.05;font-weight:900;letter-spacing:-.02em}
-p{margin:0 0 12px;color:#3a4a52;font-size:16.5px}
-ol{color:#3a4a52;margin:18px 0 22px;padding-left:22px}
-ol li{margin:6px 0}
-a.btn{display:inline-block;background:#1f5f8b;color:#fff;text-decoration:none;font-weight:800;padding:16px 22px 12px;border-radius:5px}
-a.btn:hover{background:#174a6d}
-small{display:block;margin-top:18px;color:#56666d;font-size:14px}
-small a{color:#174a6d}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#f4f6f8;color:#0f1d27;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}
+header{background:#fff;border-bottom:1px solid #dfe4e9}
+header a{display:flex;align-items:center;gap:10px;min-height:72px;max-width:1208px;margin:0 auto;padding:0 24px;font-weight:700;font-size:17px;letter-spacing:-.02em;color:#0f1d27;text-decoration:none}
+header img{width:46px;height:auto}
+main{flex:1;display:grid;place-items:center;padding:48px 16px}
+.card{max-width:580px;background:#fff;border:1px solid #dfe4e9;border-radius:10px;padding:44px 40px;box-shadow:0 2px 4px rgba(15,29,39,.05),0 24px 48px rgba(15,29,39,.12)}
+.card::before{content:"";display:block;width:48px;height:48px;margin-bottom:22px;border-radius:50%;background:#e9f3ea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233d8a46' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/24px no-repeat}
+h1{margin:0 0 12px;font-size:36px;line-height:1.1;font-weight:800;letter-spacing:-.03em}
+p{margin:0 0 12px;color:#475764;font-size:16.5px}
+ol{color:#475764;margin:20px 0 26px;padding-left:22px}
+ol li{margin:8px 0}
+a.btn{display:inline-block;background:#173a4d;color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:6px}
+a.btn:hover{background:#0f2b3a}
+small{display:block;margin-top:20px;color:#6b7a86;font-size:14px}
+small a{color:#173a4d}
 </style>
 </head>
 <body>
-<header><a href="/"><img src="/assets/ipm-logo.svg" alt="" width="53" height="32">Interactive Park Maps</a></header>
+<header><a href="/"><img src="/assets/ipm-logo.svg" alt="" width="46" height="28">Interactive Park Maps</a></header>
 <main><div class="card">
   <h1>Thanks, that's paid</h1>
   <p>Your map is approved. Stripe will email your receipt for your records.</p>

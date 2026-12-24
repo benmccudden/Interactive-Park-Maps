@@ -39,8 +39,8 @@ async function checkout(request, env) {
   f.set("mode", "payment");
   f.set("client_reference_id", orderId);
   f.set("customer_email", email);
-  f.set("success_url", `${site}/?paid=${encodeURIComponent(orderId)}#order`);
-  f.set("cancel_url", `${site}/?cancelled=${encodeURIComponent(orderId)}#order`);
+  f.set("success_url", `${site}/order?paid=${encodeURIComponent(orderId)}#order`);
+  f.set("cancel_url", `${site}/order?cancelled=${encodeURIComponent(orderId)}#order`);
   f.set("line_items[0][quantity]", "1");
   f.set("line_items[0][price_data][currency]", "aud");
   f.set("line_items[0][price_data][unit_amount]", String(pr.map * 100));

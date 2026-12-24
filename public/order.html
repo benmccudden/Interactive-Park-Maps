@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Order a Park Map | Interactive Park Maps</title>
+<link rel="canonical" href="https://interactiveparkmaps.com.au/order">
+<meta name="description" content="Order a to-scale map of your caravan park: a digital map for your website and a print-ready A4 map, from $199 incl. GST. Pay by card and get your maps within 48 hours.">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#173a4d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Interactive Park Maps">
+<meta property="og:title" content="Order a Park Map | Interactive Park Maps">
+<meta property="og:description" content="Order a to-scale map of your caravan park: a digital map for your website and a print-ready A4 map, from $199 incl. GST. Pay by card and get your maps within 48 hours.">
+<meta property="og:url" content="https://interactiveparkmaps.com.au/order">
+<meta property="og:image" content="https://interactiveparkmaps.com.au/og-image.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_AU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Order a Park Map | Interactive Park Maps">
+<meta name="twitter:description" content="Order a to-scale map of your caravan park: a digital map for your website and a print-ready A4 map, from $199 incl. GST. Pay by card and get your maps within 48 hours.">
+<meta name="twitter:image" content="https://interactiveparkmaps.com.au/og-image.jpg?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=1">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Interactive Park Maps home">
+        <img src="/assets/ipm-logo.svg" alt="" width="46" height="28">
+        <span class="brand-name">Interactive Park Maps</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-nav-toggle>Menu</button>
+      <nav class="main-nav" id="main-nav" aria-label="Primary">
+        <a href="/#how-it-works">How it works</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/try-3d-map">Try the 3D map</a>
+        <a href="/#about">About</a>
+        <a href="/contact">Contact</a>
+        <a class="btn btn-primary btn-small nav-cta" href="/order" aria-current="page">Get a map</a>
+      </nav>
+    </div>
+  </header>
+  <script>
+    (function () {   // phone menu: the Menu button opens the links; picking one closes it
+      var btn = document.querySelector('[data-nav-toggle]'), nav = document.getElementById('main-nav');
+      if (!btn || !nav) return;
+      var set = function (on) { nav.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+      btn.addEventListener('click', function () { set(!nav.classList.contains('open')); });
+      nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    })();
+  </script>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <p class="eyebrow">Order your map</p>
+        <h1>A few details, then I’ll take it from there.</h1>
+        <p class="lead">Fill in your park’s details and add the map you hand out now. Pay by card, and your web and print maps are with you within 48 hours.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight" id="order">
+      <div class="container order-layout">
+        <form class="order-form" novalidate aria-label="Order a park map">
+          <fieldset class="form-step">
+            <span class="step-label">Step 1 of 3</span>
+            <legend>Your park</legend>
+            <p class="step-desc">So I can find the park from above and set the map to scale.</p>
+
+            <div class="field" role="group" aria-labelledby="find-l">
+              <span class="field-label" id="find-l">Find your park</span>
+              <span class="field-hint hint-top">Start typing your park’s name or address and pick it from the list. The address fills itself in.</span>
+              <div class="look">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="text" id="find" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug" autocomplete="off" placeholder="e.g. Bluegum Reach Tourist Park, Settlers Way">
+                <ul class="sug" id="sug" role="listbox" aria-label="Matching places" hidden></ul>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="park">Caravan park name</label>
+              <input type="text" id="park" placeholder="As you’d like it shown on the map" autocomplete="organization">
+            </div>
+
+            <div class="field" role="group" aria-labelledby="addr-l">
+              <span class="field-label" id="addr-l">Park address</span>
+              <input type="text" id="addr" placeholder="Street address" aria-label="Street address" autocomplete="address-line1">
+              <div class="field-row three">
+                <input type="text" id="town" placeholder="Suburb or town" aria-label="Suburb or town" autocomplete="address-level2">
+                <select class="empty" id="state" aria-label="State or territory" autocomplete="address-level1"><option value="">State</option><option>NSW</option><option>VIC</option><option>QLD</option><option>WA</option><option>SA</option><option>TAS</option><option>ACT</option><option>NT</option></select>
+                <input type="text" id="pc" placeholder="Postcode" aria-label="Postcode" inputmode="numeric" maxlength="4" autocomplete="postal-code">
+              </div>
+              <span class="field-hint">So I can find your park from above and set the scale.</span>
+            </div>
+
+            <div class="field price-slide">
+              <span class="field-label" id="sites-l">How many sites?</span>
+              <span class="field-hint hint-top">Count every site and cabin, then slide to your park’s size.</span>
+              <div class="slide">
+                <div class="size"><output id="sites-out" for="sites-r">Less than 50 sites</output></div>
+                <div class="track"><span class="rail"></span><span class="fill" id="sites-fill"></span>
+                  <input type="range" id="sites-r" min="0" max="10" step="1" value="0" aria-labelledby="sites-l" aria-valuetext="Less than 50 sites"></div>
+                <div class="ticks" aria-hidden="true"><span style="--p:0">&lt;50</span><span style="--p:.2">100</span><span style="--p:.4">200</span><span style="--p:.6">300</span><span style="--p:.8">400</span><span style="--p:1">500+</span></div>
+              </div>
+              <input type="hidden" id="sites" value="lt50">
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step">
+            <span class="step-label">Step 2 of 3</span>
+            <legend>Map &amp; extras</legend>
+            <p class="step-desc">Send the map you give guests now. A photo of a faded photocopy is fine.</p>
+
+            <div class="field">
+              <label for="files">Your site map and photos</label>
+              <input class="file-input" type="file" id="files" multiple accept="image/*,application/pdf">
+              <span class="field-hint">Add the map you give guests now (photo, scan or PDF). Drone or aerial photos are optional but help me place buildings and trees. Up to 6 files.</span>
+            </div>
+
+            <div class="field">
+              <label for="notes">Anything I should know, or extra changes you’d like? <span class="muted">(optional)</span></label>
+              <textarea id="notes" rows="4" placeholder="e.g. Use our green and gold, add 3 cabins along the waterfront, show the new camp kitchen near the amenities block"></textarea>
+              <span class="field-hint">Brand colours you’d rather use, new sites or cabins, extra amenity icons or other edits. I’ll quote any extras by email after you order.</span>
+            </div>
+
+            <div class="check-field">
+              <input type="checkbox" id="x3d">
+              <label for="x3d">Add a 3D map <span>A spinning 3D version for your website. +$100 incl. GST.</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step">
+            <span class="step-label">Step 3 of 3</span>
+            <legend>Contact &amp; payment</legend>
+            <p class="step-desc">Where I’ll send your receipt, your files and any questions.</p>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" placeholder="you@yourpark.com.au" autocomplete="email">
+            </div>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          </fieldset>
+
+          <div class="form-footer">
+            <button class="btn btn-primary" id="go" type="button">Continue to payment</button>
+            <p class="form-note">Your files are sent first, then you pay by card on Stripe’s secure checkout.</p>
+            <p id="err" role="alert"></p>
+            <div id="done" role="status"></div>
+          </div>
+        </form>
+
+        <aside class="order-aside" aria-label="Order summary">
+          <div class="aside-card dark">
+            <p class="price-from">Your price</p>
+            <p class="price-summary"><span class="amt" id="price-big">$199</span> <span>AUD incl. GST</span></p>
+            <div class="sum-lines" aria-live="polite">
+              <div><span id="sum-size">Map, less than 50 sites</span><b id="sum-map">$199</b></div>
+              <div id="sum-3d" hidden><span>3D map upgrade</span><b>$100</b></div>
+              <div class="sum-total"><span>Total incl. GST</span><b id="sum-total">$199</b></div>
+            </div>
+          </div>
+          <div class="aside-card">
+            <h3>What happens next</h3>
+            <ul>
+              <li>You pay by card on Stripe’s secure checkout.</li>
+              <li>I draw your park to scale over the aerial photo.</li>
+              <li>Your maps arrive within 48 hours.</li>
+            </ul>
+          </div>
+          <div class="aside-card">
+            <h3>Included in every order</h3>
+            <ul>
+              <li>Web map + print-ready A4 PDF</li>
+              <li>Your logo, colours and site numbers</li>
+              <li>Free corrections if I got it wrong</li>
+            </ul>
+          </div>
+          <div class="email-alt">
+            Prefer not to use the form? Email your map and details to <a href="mailto:hello@interactiveparkmaps.com.au">hello@interactiveparkmaps.com.au</a> and I’ll take it from there.
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <script>
+{
+const $ = id => document.getElementById(id);
+
+// park lookup: suggestions from OpenStreetMap (Photon), Australia only. The address fields below stay editable,
+// and the list always says what's happening: searching, no matches, or the lookup can't be reached.
+const find = $('find'), sug = $('sug');
+const STATES = {'New South Wales':'NSW','Victoria':'VIC','Queensland':'QLD','Western Australia':'WA','South Australia':'SA','Tasmania':'TAS','Australian Capital Territory':'ACT','Northern Territory':'NT'};
+const PARKY = ['caravan_site','camp_site','holiday_park','chalet','motel'];
+// park chain names the map data rarely includes; a search with one is retried without it
+const BRANDS = /\b(big ?4|discovery( parks)?|ingenia|nrma|reflections|tasman|g'?day|top tourist|family parks|holiday haven|seachange|aspen)\b/gi;
+let results = [], active = -1, timer = 0, ctl = null;
+const showSug = on => { sug.hidden = !on; find.setAttribute('aria-expanded', on ? 'true' : 'false'); if (!on) { active = -1; find.removeAttribute('aria-activedescendant'); } };
+const town = p => p.city || p.town || p.village || p.locality || p.district || p.county || '';
+function message(text) {
+  results = []; sug.textContent = '';
+  const li = document.createElement('li'); li.className = 'msg'; li.setAttribute('role', 'option'); li.setAttribute('aria-disabled', 'true'); li.textContent = text;
+  sug.append(li); showSug(true);
+}
+function render() {
+  sug.textContent = '';
+  results.forEach((f, i) => {
+    const p = f.properties, li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span');
+    li.id = 'sug-' + i; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', i === active ? 'true' : 'false');
+    b.textContent = p.name || [p.housenumber, p.street].filter(Boolean).join(' ') || town(p);
+    s.textContent = [p.name ? [p.housenumber, p.street].filter(Boolean).join(' ') : '', town(p), STATES[p.state] || p.state, p.postcode].filter(Boolean).join(', ');
+    li.append(b, s);
+    li.addEventListener('mousedown', ev => { ev.preventDefault(); pick(i); });
+    sug.append(li);
+  });
+  showSug(results.length > 0);
+  if (active >= 0) find.setAttribute('aria-activedescendant', 'sug-' + active);
+}
+function pick(i) {
+  const p = results[i] && results[i].properties; if (!p) return;
+  if (p.name && (PARKY.includes(p.osm_value) || !$('park').value.trim())) $('park').value = p.name;
+  $('addr').value = [p.housenumber, p.street].filter(Boolean).join(' ');
+  $('town').value = town(p);
+  const st = STATES[p.state] || ''; $('state').value = st; $('state').classList.toggle('empty', !st);
+  $('pc').value = (p.postcode || '').replace(/[^0-9]/g, '').slice(0, 4);
+  find.value = (p.name || $('addr').value) + (town(p) ? ', ' + town(p) : '');
+  results = []; showSug(false);
+  if (!$('addr').value) $('addr').focus();          // some places have no street address in the map data
+}
+async function search(q, signal) {
+  const r = await fetch('https://photon.komoot.io/api/?limit=8&lang=en&bbox=112.9,-43.7,153.7,-10.6&q=' + encodeURIComponent(q), {signal});
+  if (!r.ok) throw new Error('lookup ' + r.status);
+  const data = await r.json();
+  return (data.features || []).filter(f => f.properties && f.properties.countrycode === 'AU');
+}
+find.addEventListener('input', function () {
+  clearTimeout(timer); const q = find.value.trim();
+  if (q.length < 3) { results = []; showSug(false); return; }
+  timer = setTimeout(async function () {
+    if (ctl) ctl.abort(); ctl = new AbortController(); const sig = ctl.signal;
+    message('Searching…');
+    try {
+      const parky = f => PARKY.includes(f.properties.osm_value);
+      let found = await search(q, sig);
+      const plain = q.replace(BRANDS, ' ').replace(/\s+/g, ' ').trim();
+      if (!found.some(parky) && plain) {             // no parks yet: look for caravan parks by the same words, without any chain name
+        const more = await search(/park|camp|caravan/i.test(plain) ? plain : plain + ' caravan park', sig);
+        const seen = new Set(), key = f => f.properties.osm_id + ':' + f.properties.name;
+        found = more.concat(found).filter(f => !seen.has(key(f)) && seen.add(key(f)));
+      }
+      if (sig.aborted) return;
+      found.sort((a, b) => PARKY.includes(b.properties.osm_value) - PARKY.includes(a.properties.osm_value));
+      results = found.slice(0, 6); active = -1;
+      if (results.length) render(); else message('No matches. Try the park name and town, or fill in the address below.');
+    } catch (e) {
+      if (sig.aborted) return;
+      message('The address lookup isn’t available right now. Please fill in the address below.');
+    }
+  }, 280);
+});
+find.addEventListener('keydown', function (e) {
+  if (sug.hidden || !results.length) { if (e.key === 'Escape') showSug(false); return; }
+  if (e.key === 'ArrowDown') { e.preventDefault(); active = (active + 1) % results.length; render(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); active = (active - 1 + results.length) % results.length; render(); }
+  else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); pick(active); }
+  else if (e.key === 'Escape') { showSug(false); }
+});
+find.addEventListener('blur', () => setTimeout(() => showSug(false), 120));
+
+// price: $149 + $2 a site; "Less than 50 sites" is $199
+// (priced as 25 sites). The 3D map adds $100. All incl. GST. The checkout on our server works the price out again
+// itself, so this is only what the customer sees.
+const SITES = v => v === 'lt50' ? 25 : v === '500+' ? 500 : +v;
+const SIZE_TXT = v => v === 'lt50' ? 'less than 50 sites' : v === '500+' ? '500 sites or more' : v + ' to ' + (+v + 49) + ' sites';
+const STEPS = ['lt50', '50', '100', '150', '200', '250', '300', '350', '400', '450', '500+'];
+{ // size slider: each step is a range of 50 sites, priced at the bottom of its range
+  const r = $('sites-r'), out = $('sites-out'), fill = $('sites-fill'), hid = $('sites');
+  const sync = () => {
+    const v = STEPS[+r.value], txt = SIZE_TXT(v), lab = txt.charAt(0).toUpperCase() + txt.slice(1);
+    hid.value = v; out.textContent = lab; r.setAttribute('aria-valuetext', lab);
+    fill.style.width = 'calc(' + (r.value / (STEPS.length - 1)) + ' * (100% - 26px))';
+    hid.dispatchEvent(new Event('change'));
+  };
+  r.addEventListener('input', sync); sync();
+}
+const pkg = () => 'full';   // one package
+const money = n => '$' + n.toLocaleString('en-AU');
+function price() {
+  const v = $('sites').value; if (!v) return null;
+  const map = 149 + 2*SITES(v), d3 = $('x3d').checked ? 100 : 0;
+  return {map, d3, total: map + d3};
+}
+function showPrice() {
+  const pr = price();
+  if (pr) {
+    $('sum-size').textContent = 'Map, ' + SIZE_TXT($('sites').value);
+    $('sum-map').textContent = money(pr.map); $('sum-3d').hidden = !pr.d3; $('sum-total').textContent = money(pr.total);
+  }
+  go.textContent = pr ? 'Continue to payment \u2013 ' + money(pr.total) : 'Continue to payment';
+  if ($('sites-price')) $('sites-price').textContent = pr ? money(pr.total) : '';
+  if ($('price-big')) $('price-big').textContent = pr ? money(pr.total) : '$199';
+}
+
+// order form: checks, then the order and its files go to the Google Apps Script order receiver (Google Drive + an
+// email to us), then our server opens a Stripe checkout for the exact price and the customer pays there.
+const ORDER_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwU6fhODPqIALLbQZbdWZqLmmbwpnhOX7fXm0ksZYA_jf78YANtdpGpkVZymGTn57eu/exec';
+const CHECKOUT_URL = '/api/checkout';
+const PC = {NSW:[[1000,2599],[2619,2899],[2921,2999]],ACT:[[200,299],[2600,2618],[2900,2920]],VIC:[[3000,3999],[8000,8999]],QLD:[[4000,4999],[9000,9999]],SA:[[5000,5999]],WA:[[6000,6999]],TAS:[[7000,7999]],NT:[[800,999]]};
+const pcOk = (st, n) => (PC[st] || []).some(r => n >= r[0] && n <= r[1]);
+$('state').addEventListener('change', function () { this.classList.toggle('empty', !this.value); });
+$('pc').addEventListener('input', function () { this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4); });
+const err = $('err'), done = $('done'), files = $('files'), go = $('go'), TOO_MANY = 'Please choose up to 6 files.';
+$('sites').addEventListener('change', function () { this.classList.toggle('empty', !this.value); });
+['sites', 'x3d'].forEach(id => $(id).addEventListener('change', showPrice));
+showPrice();
+files.addEventListener('change', function () {
+  if (files.files.length > 6) { err.textContent = TOO_MANY; files.value = ''; }
+  else if (err.textContent === TOO_MANY) err.textContent = '';
+});
+const MAX_TOTAL = 35*1024*1024;   // upload limit after photos are shrunk
+const toB64 = b => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(b); });
+function shrink(file) {             // big photos are scaled to 4000 px, plenty for mapping; PDFs and small images go as they are
+  return new Promise(function (ok) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size < 3*1024*1024) { ok(file); return; }
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = function () {
+      const k = Math.min(1, 4000/Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth*k); c.height = Math.round(img.naturalHeight*k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      c.toBlob(b => ok(b && b.size < file.size ? new File([b], file.name.replace(/\.\w+$/, '') + '.jpg', {type: 'image/jpeg'}) : file), 'image/jpeg', 0.88);
+    };
+    img.onerror = function () { URL.revokeObjectURL(u); ok(file); };
+    img.src = u;
+  });
+}
+const KEEP = 'ipm-pending-order';    // the order waiting for payment, so a cancelled payment can be retried without re-sending files
+const keep = o => { try { o ? sessionStorage.setItem(KEEP, JSON.stringify(o)) : sessionStorage.removeItem(KEEP); } catch (_) {} };
+const kept = () => { try { return JSON.parse(sessionStorage.getItem(KEEP) || 'null'); } catch (_) { return null; } };
+async function pay(o) {               // ask our server for a Stripe checkout page for this order, then go there
+  const res = await fetch(CHECKOUT_URL, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(o)});
+  const out = await res.json().catch(() => ({}));
+  if (!res.ok || !out.url) throw new Error('checkout');
+  keep(o); location.href = out.url;
+}
+const say = text => { done.style.display = 'block'; done.textContent = text; };
+go.addEventListener('click', async function () {
+  const p = $('park').value.trim(), a = $('addr').value.trim(), tw = $('town').value.trim(), st = $('state').value, pc = $('pc').value.trim(), em = $('email').value.trim(), up = [...files.files];
+  if (!p || !a || !tw || !st || !pc || !em || !up.length) { err.textContent = 'Please add your caravan park name, full address, email and current site map.'; return; }
+  if (!$('sites').value) { err.textContent = 'Please choose how many sites your park has.'; $('sites-r').focus(); return; }
+  if (!/^[0-9]{4}$/.test(pc)) { err.textContent = 'Enter a 4-digit Australian postcode.'; return; }
+  if (!pcOk(st, +pc)) { err.textContent = 'That postcode isn’t in ' + st + '. Check the state and postcode.'; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err.textContent = 'Enter a valid email address.'; return; }
+  err.textContent = ''; done.style.display = 'none';
+  const fmt = 'Park map', extras = [$('x3d').checked ? '3D map' : '', ''].filter(Boolean);
+  const pr = price();
+  // the order receiver stores these fields; the package, size and price ride at the top of the notes
+  const notes = ['Package: ' + fmt, 'Park size: ' + SIZE_TXT($('sites').value), 'Extras: ' + (extras.join(', ') || 'none'), 'Price: ' + money(pr.total) + ' incl. GST (paid by card at checkout, see Stripe)', '', $('notes').value.trim() || '(no other notes)'].join('\n');
+  const label = go.textContent; go.disabled = true; go.textContent = 'Sending your files…';
+  const d = new Date(), orderId = 'IPM-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+  try {
+    const sent = []; let total = 0;
+    for (const f0 of up) { const f = await shrink(f0); total += f.size; if (total > MAX_TOTAL) throw new Error('size'); sent.push({role: 'map', name: f.name, type: f.type, data: await toB64(f)}); }
+    const res = await fetch(ORDER_SCRIPT_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify({orderId, park: p, address: a, town: tw, state: st, postcode: pc, email: em, notes, website: $('website').value, files: sent})});
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error || 'failed');
+  } catch (x) {
+    go.disabled = false; go.textContent = label;
+    err.textContent = x.message === 'size'
+      ? 'Your files are too large to send together. Try fewer or smaller photos.'
+      : 'Sorry, your order didn’t send. Check your connection and try again, or email us at hello@interactiveparkmaps.com.au.';
+    return;
+  }
+  go.textContent = 'Taking you to payment…';
+  try { await pay({orderId, pkg: pkg(), size: $('sites').value, d3: $('x3d').checked, email: em, park: p}); }
+  catch (_) {
+    go.textContent = 'Order received';
+    say('Thanks, ' + p + '. We’ve got your order (' + orderId + '), but the payment page couldn’t open. We’ll email you a link to pay ' + money(pr.total) + '.');
+  }
+});
+// back from Stripe: ?paid=<order> after paying, ?cancelled=<order> if they turned back
+{
+  const q = new URLSearchParams(location.search), paidId = q.get('paid'), cancelId = q.get('cancelled'), o = kept();
+  if (paidId) {
+    keep(null);
+    say('Payment received, thank you. Your order is ' + paidId + '. Stripe has emailed your receipt, and your map will follow within 48 hours.');
+    go.disabled = true; go.textContent = 'Order paid';
+    $('order').scrollIntoView();
+  } else if (cancelId) {
+    $('order').scrollIntoView();
+    if (o && o.orderId === cancelId) {
+      say('Your payment wasn’t finished. Your order details and files are saved, so you only need to pay.');
+      const again = document.createElement('button'); again.type = 'button'; again.className = 'btn'; again.textContent = 'Try payment again'; again.style.marginTop = '12px';
+      again.addEventListener('click', async function () { again.disabled = true; again.textContent = 'Opening payment…'; try { await pay(o); } catch (_) { again.disabled = false; again.textContent = 'Try payment again'; err.textContent = 'The payment page couldn’t open. Try again in a moment, or email us at hello@interactiveparkmaps.com.au.'; } });
+      done.append(document.createElement('br'), again);
+    } else say('Your payment wasn’t finished. Fill in the form again when you’re ready, or email us at hello@interactiveparkmaps.com.au.');
+  }
+}
+}
+  </script>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/assets/ipm-logo.svg" alt="" width="46" height="28">
+            <span class="brand-name">Interactive Park Maps</span>
+          </a>
+          <p>To-scale maps for Australian caravan and tourist parks. Clear for guests, practical for the front desk.</p>
+        </div>
+        <div class="footer-col">
+          <h4>The site</h4>
+          <ul>
+            <li><a href="/#how-it-works">How it works</a></li>
+            <li><a href="/#benefits">What you get</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/try-3d-map">Try the 3D map</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="/#about">About</a></li>
+            <li><a href="/order">Order a map</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:hello@interactiveparkmaps.com.au">hello@interactiveparkmaps.com.au</a></li>
+            <li><a href="/contact">Send a message</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Interactive Park Maps. Prices in AUD, incl. GST.</p>
+        <p>Card payments by Stripe.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
