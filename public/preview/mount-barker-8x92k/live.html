@@ -224,7 +224,7 @@ const renderer = new THREE.WebGLRenderer({antialias: true});
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.outputEncoding = THREE.sRGBEncoding;
 stage.prepend(renderer.domElement);
-const scene = new THREE.Scene(); scene.background = new THREE.Color('#dfecf4');
+const scene = new THREE.Scene(); scene.background = new THREE.Color((SCHEMES[schemeName] || SCHEMES.park).sky);   // start in the chosen scheme's colours, never another one first
 const camera = new THREE.PerspectiveCamera(42, 1, 3, 1500);
 const controls = new THREE.OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.maxPolarAngle = Math.PI*0.47; controls.minDistance = 20; controls.maxDistance = 560;
@@ -232,7 +232,7 @@ scene.add(new THREE.HemisphereLight('#ffffff', '#6d8f4a', 0.75));
 const sun = new THREE.DirectionalLight('#fff4dc', 0.95);
 sun.position.set(-90, 140, 70); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, {left: -200, right: 200, top: 150, bottom: -150, near: 10, far: 500}); sun.shadow.bias = -0.0006; scene.add(sun);
-const table = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.MeshStandardMaterial({color: '#e5edf2', roughness: 1}));
+const table = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.MeshStandardMaterial({color: (SCHEMES[schemeName] || SCHEMES.park).table, roughness: 1}));
 table.rotation.x = -Math.PI/2; table.receiveShadow = true; scene.add(table);
 // colour schemes, as on the website
 const paintBtn = $('paint'), schemeMenu = $('schemes');
