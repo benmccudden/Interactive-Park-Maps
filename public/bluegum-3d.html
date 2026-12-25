@@ -52,22 +52,28 @@ footer a{color:var(--green);font-weight:800}
 }
 /* tablets: icon-only buttons, so the park's name has room */
 @media(min-width:601px) and (max-width:960px){#hbs .hb{padding:0;width:44px;justify-content:center}#hbs .hb .lbl{display:none}}
-/* loading animation: a car and caravan on the road while the map gets ready. Only transforms and opacity move, so it stays smooth while the map is being built */
-#wait{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:var(--bg);color:var(--ink);font-weight:800;font-size:15px;transition:opacity .45s}
+/* loading animation: the website logo as a little 3D model, turning while the map gets ready. Only transforms and opacity move, so it stays smooth while the map is being built */
+#wait{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;text-align:center;background:var(--bg);color:var(--ink);font-weight:800;font-size:16px;transition:opacity .45s}
 #wait.gone{opacity:0;pointer-events:none}
-#wait .trip{position:relative;width:240px;height:104px;overflow:hidden;border-radius:14px}
-#wait svg{display:block}
-#wait .trees{position:absolute;left:0;top:8px;width:480px;animation:ldTrees 5s linear infinite;will-change:transform}
-#wait .road{position:absolute;left:0;right:0;top:82px;height:14px;border-radius:7px;background:#8a9096;overflow:hidden}
-#wait .road i{position:absolute;left:0;top:6px;width:480px;height:2px;background:repeating-linear-gradient(90deg,#fff 0 14px,transparent 14px 30px);animation:ldRoad .9s linear infinite;will-change:transform}
-#wait .rig{position:absolute;left:39px;top:27px;width:162px;height:62px}
-#wait .rig .top{animation:ldBob .7s ease-in-out infinite alternate;will-change:transform}
-#wait .rig b{position:absolute;top:46px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#fff 0 2px,transparent 2.5px),linear-gradient(#cfd6db,#cfd6db) center/2px 9px no-repeat,linear-gradient(#cfd6db,#cfd6db) center/9px 2px no-repeat,#2b3238;animation:ldWheel .7s linear infinite;will-change:transform}
-@keyframes ldTrees{to{transform:translateX(-240px)}}
-@keyframes ldRoad{to{transform:translateX(-30px)}}
-@keyframes ldBob{to{transform:translateY(-1.5px)}}
-@keyframes ldWheel{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){#wait *{animation:none!important}}
+#wait .logo3d{position:relative;width:240px;height:200px}
+#wait .iso,#wait .spin,#wait b{position:absolute;transform-style:preserve-3d}
+#wait .iso{left:38px;top:42px;width:164px;height:140px;transform:rotateX(56deg)}
+#wait .spin{inset:0;transform:rotateZ(40deg);animation:ldSpin 7s linear infinite;will-change:transform}
+#wait i{position:absolute;box-sizing:border-box;transform-origin:0 0}
+#wait .ground{position:absolute;left:0;top:0;display:block}
+#wait b{width:0;height:0;transform:rotateZ(-40deg);animation:ldFace 7s linear infinite;will-change:transform}
+#wait b svg{position:absolute;bottom:-2px;left:-20px;transform-origin:50% calc(100% - 2px);transform:rotateX(-56deg)}
+#wait b .pin3{left:-22px;animation:ldPin 1.1s ease-in-out infinite alternate}
+#wait .dots span{opacity:0;animation:ldDot1 1.8s linear infinite}
+#wait .dots span:nth-child(2){animation-name:ldDot2}
+#wait .dots span:nth-child(3){animation-name:ldDot3}
+@keyframes ldSpin{from{transform:rotateZ(40deg)}to{transform:rotateZ(400deg)}}
+@keyframes ldFace{from{transform:rotateZ(-40deg)}to{transform:rotateZ(-400deg)}}
+@keyframes ldPin{from{transform:rotateX(-56deg) translateY(0)}to{transform:rotateX(-56deg) translateY(-9px)}}
+@keyframes ldDot1{0%,18%{opacity:0}22%,96%{opacity:1}100%{opacity:0}}
+@keyframes ldDot2{0%,40%{opacity:0}44%,96%{opacity:1}100%{opacity:0}}
+@keyframes ldDot3{0%,62%{opacity:0}66%,96%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#wait *{animation:none!important}#wait .dots span{opacity:1}}
 #compass{padding:0;min-height:0;color:var(--ink);cursor:pointer}
 #compass:hover{border-color:var(--green);box-shadow:0 0 0 2px var(--green),0 6px 20px rgba(0,0,0,.18)}
 #vspin:disabled{opacity:.4;cursor:default}
@@ -205,7 +211,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   </div>
   <div id="det" class="panel" hidden></div>
   <div id="sitepop" class="panel" hidden><span id="sitepop-n"></span><button id="sitepop-go" class="primary">Directions</button></div>
-  <div id="wait" role="status"><div class="trip" aria-hidden="true"><div class="trees"><svg width="480" height="76" viewBox="0 0 480 76"><g id="ldt"><g transform="translate(28 14)"><rect x="-2" y="38" width="4" height="22" fill="#a58a6a"/><ellipse cy="30" rx="17" ry="14" fill="#8dbb74"/><ellipse cx="8" cy="22" rx="10" ry="8" fill="#a3cc8a"/></g><g transform="translate(98 14)"><rect x="-2" y="38" width="4" height="22" fill="#a58a6a"/><ellipse cy="30" rx="13" ry="10" fill="#79ab62"/><ellipse cx="6" cy="22" rx="8" ry="6" fill="#90be79"/></g><g transform="translate(150 14)"><rect x="-2" y="38" width="4" height="22" fill="#a58a6a"/><ellipse cy="30" rx="19" ry="15" fill="#9ac583"/><ellipse cx="10" cy="22" rx="11" ry="10" fill="#aed399"/></g><g transform="translate(212 14)"><rect x="-2" y="38" width="4" height="22" fill="#a58a6a"/><ellipse cy="30" rx="14" ry="11" fill="#82b26b"/><ellipse cx="7" cy="22" rx="8" ry="7" fill="#99c582"/></g></g><use href="#ldt" x="240"/></svg></div><div class="road"><i></i></div><div class="rig"><svg class="top" width="162" height="62" viewBox="0 0 162 62"><path d="M84 47h18" stroke="#5b646b" stroke-width="3"/><path d="M8 8h64c9 0 14 6 14 16v18c0 4-3 7-7 7H7c-4 0-7-3-7-7V18C0 12 3 8 8 8z" fill="#fff" stroke="#b9c3c9" stroke-width="1.5"/><path d="M.8 32h84.4v7H.8z" style="fill:var(--green)"/><rect x="9" y="15" width="21" height="12" rx="3" fill="#a9d6ec"/><rect x="60" y="15" width="17" height="12" rx="3" fill="#a9d6ec"/><rect x="37" y="14" width="16" height="33" rx="3" fill="#f3f6f7" stroke="#b9c3c9" stroke-width="1.5"/><circle cx="49" cy="32" r="1.4" fill="#5b646b"/><rect x="26" y="3" width="20" height="5" rx="2" fill="#cfd6db"/><path d="M100 48V36c0-3 2-5 5-5h3l7-12c1-2 3-3 5-3h13c3 0 5 1 6 3l7 12 9 2c4 1 6 3 6 7v8c0 2-1 3-3 3h-55c-2 0-3-1-3-3z" fill="#f0a63c"/><path d="M113 31l5-9c1-1 2-2 3-2h5v11zM130 20h3c1 0 3 1 3 2l5 9h-11z" fill="#d8eef7"/><circle cx="158" cy="39" r="2" fill="#fff3c4"/></svg><b style="left:36px"></b><b style="left:106px"></b><b style="left:139px"></b></div></div><span>Loading the park map…</span></div>
+  <div id="wait" role="status"><div class="logo3d" aria-hidden="true"><div class="iso"><div class="spin"><svg class="ground" width="164" height="140" viewBox="0 0 164 140"><rect x="1.5" y="1.5" width="161" height="137" fill="#d5e6f0" stroke="#29475a" stroke-width="3"/><rect x="13" y="13" width="138" height="114" rx="2" fill="#9bcf68" stroke="#355b43" stroke-width="2.5"/><path d="M38 126V96h30V76h20v32H58v18z" fill="#fff6df" stroke="#a88c61" stroke-width="1.5" stroke-linejoin="round"/><rect x="98" y="28" width="40" height="28" rx="2" fill="#78bde9" stroke="#397ca3" stroke-width="2"/><g fill="#1f3d20" opacity=".22"><circle cx="34" cy="40" r="13"/><circle cx="128" cy="100" r="14"/><circle cx="106" cy="78" r="6"/></g></svg><i style="left:0px;top:140px;width:164px;height:24px;background:#7290a0;border:2px solid #29475a;transform:translateZ(0px) rotateX(-90deg)"></i><i style="left:0px;top:0px;width:164px;height:24px;background:#7290a0;border:2px solid #29475a;transform:translateZ(0px) rotateX(-90deg)"></i><i style="left:164px;top:0px;width:140px;height:24px;background:#536e7d;border:2px solid #29475a;transform:translateZ(0px) rotateZ(90deg) rotateX(-90deg)"></i><i style="left:0px;top:0px;width:140px;height:24px;background:#536e7d;border:2px solid #29475a;transform:translateZ(0px) rotateZ(90deg) rotateX(-90deg)"></i><i style="left:52px;top:42px;width:34px;height:28px;background:#ef917c;border:1.5px solid #8b574d;transform:translateZ(17px)"></i><i style="left:52px;top:70px;width:34px;height:17px;background:#d56f61;border:1.5px solid #8b574d;transform:translateZ(17px) rotateX(-90deg)"></i><i style="left:52px;top:42px;width:34px;height:17px;background:#d56f61;border:1.5px solid #8b574d;transform:translateZ(17px) rotateX(-90deg)"></i><i style="left:86px;top:42px;width:28px;height:17px;background:#bb594f;border:1.5px solid #8b574d;transform:translateZ(17px) rotateZ(90deg) rotateX(-90deg)"></i><i style="left:52px;top:42px;width:28px;height:17px;background:#bb594f;border:1.5px solid #8b574d;transform:translateZ(17px) rotateZ(90deg) rotateX(-90deg)"></i><b style="left:34px;top:40px"><svg width="40" height="44" viewBox="-20 -42 40 44"><path d="M0 0v-12" stroke="#7a5a3c" stroke-width="4"/><g fill="#4b963f" stroke="#356b35" stroke-width="2"><circle cx="-7" cy="-26" r="10"/><circle cx="7" cy="-28" r="10"/><circle cx="1" cy="-17" r="10"/></g><g fill="#80c55a"><circle cx="-8" cy="-28" r="3"/><circle cx="6" cy="-31" r="3"/><circle cx="0" cy="-18" r="3"/></g></svg></b><b style="left:128px;top:100px"><svg width="40" height="44" viewBox="-20 -42 40 44"><path d="M0 0v-12" stroke="#7a5a3c" stroke-width="4"/><g fill="#4b963f" stroke="#356b35" stroke-width="2"><circle cx="-7" cy="-26" r="10"/><circle cx="7" cy="-28" r="10"/><circle cx="1" cy="-17" r="10"/></g><g fill="#80c55a"><circle cx="-8" cy="-28" r="3"/><circle cx="6" cy="-31" r="3"/><circle cx="0" cy="-18" r="3"/></g></svg></b><b style="left:106px;top:78px"><svg class="pin3" width="44" height="60" viewBox="-22 -58 44 60"><path d="M0-56c-11 0-19 8-19 19C-19-23 0 0 0 0s19-23 19-37c0-11-8-19-19-19z" fill="#f47b61" stroke="#fff" stroke-width="3"/><circle cy="-37" r="6.5" fill="#fff"/></svg></b></div></div></div><span>Loading map<span class="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></span></div>
   <div id="err">The 3D view couldn't start in this browser.</div>
 </div>
 <footer><span>Map by Interactive Park Maps · Bluegum Reach Tourist Park (sample) · <span id="updated">Updated Nov 2026</span></span></footer>
