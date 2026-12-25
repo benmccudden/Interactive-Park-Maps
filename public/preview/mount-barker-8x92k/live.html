@@ -383,20 +383,68 @@ function tree(grp, x, z, rad, sd) {
 }
 // a real 3D tree in the 2D map's colours and footprint: a trunk and a rounded, lumpy crown of leaf clusters,
 // spread to the 2D crown's own outline, with its lighter top where the 2D map draws its highlight
-const crownMats = {}, cmat = (c, o) => crownMats[c + o] || (crownMats[c + o] = new THREE.MeshLambertMaterial({color: new THREE.Color(c).convertSRGBToLinear().multiplyScalar(0.74), transparent: o < 1, opacity: o}));
-const crownGeo = new THREE.IcosahedronGeometry(1, 2);
+// Leafy tree crowns. A crown is a handful of overlapping clumps: a dark inner mass, covered in small cards that each carry a
+// cluster of leaves. The light is worked out once per card (sunny side and top lighter, underside darker), so each tree is only
+// two meshes and the map stays quick. clumps: [x, y, z, radius, height ratio]; pal: [shaded, middle, sunlit] colours.
+const leafTex = {};
+function leafMap(gum) {
+  if (leafTex[gum]) return leafTex[gum];
+  const S = 128, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d');
+  let sd = gum ? 911 : 407; const rnd = () => (sd = sd*16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < (gum ? 130 : 95); i++) {
+    const a = rnd()*6.283, d = Math.sqrt(rnd())*S*0.4, v = Math.round(185 + 70*Math.min(1, i/80)*(0.75 + rnd()*0.25)), L = gum ? 11 + rnd()*6 : 8 + rnd()*5, W = gum ? 2.6 : 4.6;
+    x.save(); x.translate(S/2 + Math.cos(a)*d, S/2 + Math.sin(a)*d); x.rotate(rnd()*6.283); x.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')';
+    x.beginPath(); x.moveTo(-L, 0); x.quadraticCurveTo(0, -W*1.7, L, 0); x.quadraticCurveTo(0, W*1.7, -L, 0); x.fill(); x.restore();
+  }
+  const d = x.getImageData(0, 0, S, S).data, px = new Uint8Array(d);        // see-through pixels keep a leaf shade, so the edges don't go black from a distance
+  for (let i = 0; i < px.length; i += 4) if (px[i + 3] < 200) px[i] = px[i + 1] = px[i + 2] = 215;
+  const t = new THREE.DataTexture(px, S, S, THREE.RGBAFormat); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
+  t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.needsUpdate = true;
+  return leafTex[gum] = t;
+}
+const leafCardMat = {}, crownCoreMat = new THREE.MeshBasicMaterial({vertexColors: true}), coreGeo = new THREE.IcosahedronGeometry(1, 2);
+const SUNDIR = new THREE.Vector3(-90, 140, 70).normalize();
+function foliage(grp, clumps, pal, gum, rnd) {
+  const lin = pal.map(p => new THREE.Color(p).convertSRGBToLinear()), col = new THREE.Color();
+  let lo = 1e9, hi = -1e9, cx = 0, cz = 0; clumps.forEach(([x, y, z, r, q]) => { lo = Math.min(lo, y - r*q); hi = Math.max(hi, y + r*q); cx += x/clumps.length; cz += z/clumps.length; });
+  const mid = lo + (hi - lo)*0.35, n = new THREE.Vector3(), out = new THREE.Vector3();
+  const light = (px, py, pz, k) => { out.set(px - cx, py - mid, pz - cz).normalize().multiplyScalar(0.75).addScaledVector(n, 0.55).normalize();
+    const l = Math.min(1, Math.max(0, 0.2 + 0.55*Math.max(0, out.dot(SUNDIR)) + 0.34*(py - lo)/(hi - lo) + k));
+    return l < 0.5 ? col.copy(lin[0]).lerp(lin[1], l*2) : col.copy(lin[1]).lerp(lin[2], l*2 - 1); };
+  const P = [], C = [], U = [], I = [], CP = [], CC = [], g0 = coreGeo.attributes.position;
+  const u = new THREE.Vector3(), v = new THREE.Vector3(), f = new THREE.Vector3();
+  clumps.forEach(([x, y, z, r, q], ci) => {
+    for (let i = 0; i < g0.count; i++) { n.fromBufferAttribute(g0, i); const px = x + n.x*r*0.88, py = y + n.y*r*q*0.88, pz = z + n.z*r*0.88; CP.push(px, py, pz); light(px, py, pz, -0.16); CC.push(col.r, col.g, col.b); }
+    const m = Math.round(34 + r*4), spin = rnd()*6.283;
+    for (let i = 0; i < m; i++) {                              // cards spread evenly over the clump
+      const yy = 1 - 2*(i + 0.5)/m, rr = Math.sqrt(1 - yy*yy), a = spin + i*2.39996; n.set(Math.cos(a)*rr, yy, Math.sin(a)*rr);
+      const j = 0.9 + rnd()*0.14, px = x + n.x*r*j, py = y + n.y*r*q*j, pz = z + n.z*r*j;
+      if (clumps.some(([X, Y, Z, R, Q], k) => k !== ci && ((px - X)/R)**2 + ((py - Y)/(R*Q))**2 + ((pz - Z)/R)**2 < 0.7)) continue;   // buried inside another clump
+      f.set(n.x + (rnd() - 0.5)*1.1, n.y + (rnd() - 0.5)*1.1 + 0.15, n.z + (rnd() - 0.5)*1.1).normalize();
+      u.set(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).cross(f).normalize(); v.copy(f).cross(u);
+      const s = r*(0.36 + rnd()*0.14), b = P.length/3; light(px, py, pz, (rnd() - 0.5)*0.24);
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([e, h]) => { P.push(px + (u.x*e + v.x*h)*s, py + (u.y*e + v.y*h)*s, pz + (u.z*e + v.z*h)*s); U.push((e + 1)/2, (h + 1)/2); C.push(col.r, col.g, col.b); });
+      I.push(b, b + 1, b + 2, b, b + 2, b + 3);
+    }
+  });
+  const geo = (p, c) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); return g; };
+  const core = new THREE.Mesh(geo(CP, CC), crownCoreMat); core.castShadow = true; grp.add(core);
+  const lg = geo(P, C); lg.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); lg.setIndex(I);
+  grp.add(new THREE.Mesh(lg, leafCardMat[gum] || (leafCardMat[gum] = new THREE.MeshBasicMaterial({vertexColors: true, map: leafMap(gum), alphaTest: 0.4, side: THREE.DoubleSide}))));
+}
 function crown(grp, t) {
   const [cx, cz] = t.c, R = t.r, h = 1.2 + R*0.55, ch = h + R*0.45, g = new THREE.Group(); g.position.set(cx, 0, cz);
   let sd = Math.abs(Math.round(cx*131 + cz*71)) % 2147483647 || 7; const rnd = () => (sd = sd*16807 % 2147483647) / 2147483647;
   const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18 + R*0.04, 0.3 + R*0.06, ch, 7), mat('#6b4f35')); trunk.position.y = ch/2; trunk.castShadow = true; g.add(trunk);
-  const blob = (x, y, z, r, col, sq) => { const b = new THREE.Mesh(crownGeo, cmat(col, 0.86)); b.position.set(x, y, z); b.scale.set(r, r*(sq || 0.82), r); b.rotation.y = rnd()*6.28; b.castShadow = true; g.add(b); };
-  blob(0, ch, 0, R*0.62, t.fill, 0.85);                                     // the body of the crown
+  const clumps = [];
+  clumps.push([0, ch, 0, R*0.66, 0.85]);                                    // the body of the crown
   const n = t.ol.length, k = Math.max(5, Math.min(9, Math.round(R*1.1)));
   for (let i = 0; i < k; i++) {                                             // leaf clusters round the edge, out to the 2D outline
-    const [ox, oz] = t.ol[Math.floor(i*n/k)], dx = ox - cx, dz = oz - cz, L = Math.hypot(dx, dz) || 1, rr = R*(0.36 + rnd()*0.1), d = Math.max(0, L - rr*0.95);
-    blob(dx/L*d, ch - R*0.08 + rnd()*R*0.2, dz/L*d, rr, shade(t.fill, 0.9 + rnd()*0.15));
+    const [ox, oz] = t.ol[Math.floor(i*n/k)], dx = ox - cx, dz = oz - cz, L = Math.hypot(dx, dz) || 1, rr = R*(0.36 + rnd()*0.1), d = Math.max(0, L - rr*1.02);
+    clumps.push([dx/L*d, ch - R*0.08 + rnd()*R*0.2, dz/L*d, rr, 0.85]);
   }
-  const [hx, hz, hr] = t.hl; blob(hx - cx, ch + R*0.32, hz - cz, Math.max(hr*0.85, R*0.3), t.hi, 0.75);   // the lighter top
+  for (let i = 0; i < 4; i++) { const a = i*1.571 + rnd()*0.7; clumps.push([Math.cos(a)*R*0.34, ch + R*(0.26 + rnd()*0.12), Math.sin(a)*R*0.34, R*(0.34 + rnd()*0.08), 0.8]); }   // the top
+  foliage(g, clumps, [shade(t.fill, 0.6), t.fill, t.hi], false, rnd);
   grp.add(g);
 }
 function along(pts, step, fn) { for (let i = 0; i < pts.length - 1; i++) { const [a, b] = [pts[i], pts[i+1]], L = Math.hypot(b[0]-a[0], b[1]-a[1]), n = Math.max(1, Math.round(L/step)); for (let k = 0; k < n; k++) fn(a[0] + (b[0]-a[0])*k/n, a[1] + (b[1]-a[1])*k/n, Math.atan2(b[1]-a[1], b[0]-a[0]), L/n); } }
