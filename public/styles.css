@@ -855,13 +855,6 @@ textarea { resize: vertical; min-height: 120px; }
 .tiers td:last-child { color: var(--ink-muted); font-weight: 600; }
 .tiers td { padding: 11px 0; }
 
-/* Order page: running total */
-.sum-lines { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 0.92rem; }
-.sum-lines > div { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; color: #b9cad5; }
-.sum-lines > div[hidden] { display: none; }
-.sum-lines b { color: #fff; font-variant-numeric: tabular-nums; }
-.sum-lines .sum-total { margin-top: 6px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.14); color: #fff; font-weight: 600; }
-.sum-lines .sum-total b { font-size: 1.15rem; }
 
 @media (max-width: 980px) {
   .version-grid.three-up { grid-template-columns: 1fr; max-width: 560px; }
@@ -919,11 +912,6 @@ textarea { resize: vertical; min-height: 120px; }
 .calc-title { font-size: 1.15rem; margin-bottom: 18px; }
 .calc .price-slide { margin-bottom: 16px; }
 .calc .check-field { margin: 0 0 4px; }
-.calc .sum-lines { border-top-color: var(--line); margin-top: 18px; }
-.calc .sum-lines > div { color: var(--ink-muted); }
-.calc .sum-lines b { color: var(--ink); }
-.calc .sum-lines .sum-total { border-top-color: var(--line); color: var(--ink); }
-.calc .sum-lines .sum-total b { color: var(--navy); font-size: 1.3rem; }
 .calc + .pricing-note { margin-top: 18px; }
 .track input:focus { box-shadow: none; border: 0; }
 
@@ -949,7 +937,6 @@ textarea { resize: vertical; min-height: 120px; }
 }
 .price-card .price-box .price-main { margin: 10px 0 4px; }
 .price-card .price-box .price-main .amt { font-size: inherit; color: #fff; font-weight: 800; letter-spacing: -0.04em; margin: 0; }
-.price-card .price-box .sum-lines { margin-top: 16px; }
 .price-card .price-box > p:not(.price-main):not(.small) { margin: 16px 0 22px; font-size: 0.95rem; }
 .price-card .price-box .btn-primary { margin-top: auto; }
 @media (max-width: 980px) {
@@ -1140,3 +1127,6 @@ body.try .map3d { flex: 1; min-height: 0; display: block; width: 100%; border: 0
 @keyframes pinNow { 0%, 17%, 100% { transform: none; } 2% { transform: scale(1.14, 0.84); } 6% { transform: translateY(-8px); } 10% { transform: scale(1.12, 0.86); } 13% { transform: translateY(-3px); } }
 @keyframes pinNowShade { 0%, 17%, 100% { transform: none; } 6% { transform: scale(0.55); } 13% { transform: scale(0.8); } }
 @media (min-width: 861px) and (max-width: 940px) { .nav-cta.btn-pin { gap: 5px; margin-left: 2px; } }
+/* price cards: one price, then one line saying what it covers */
+.price-card .price-box > p.price-for, .aside-card.dark p.price-for { margin: 0 !important; color: #fff; font-size: 1rem; font-weight: 600; }
+.price-card .price-box > p.price-for + p { margin-top: 4px !important; }

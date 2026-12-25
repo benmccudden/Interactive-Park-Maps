@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=7">
+<link rel="stylesheet" href="/styles.css?v=8">
 </head>
 <body>
   <header class="site-header">
@@ -188,11 +188,7 @@
           <div class="price-box">
             <span class="price-from">Your price</span>
             <p class="price-main"><span class="amt" id="price-big">$199</span> <span>AUD incl. GST</span></p>
-            <div class="sum-lines" aria-live="polite">
-              <div><span id="sum-size">Map, less than 50 sites</span><b id="sum-map">$199</b></div>
-              <div id="sum-3d" hidden><span>3D map upgrade</span><b>$100</b></div>
-              <div class="sum-total"><span>Total incl. GST</span><b id="sum-total">$199</b></div>
-            </div>
+            <p class="price-for" id="price-for" aria-live="polite">Map for less than 50 sites</p>
             <p>Digital and print maps, delivered in 48 hours.</p>
             <a class="btn btn-primary btn-pin" href="/order"><svg class="pin" viewBox="0 0 24 28" width="17" height="20" aria-hidden="true"><ellipse class="pin-shade" cx="12" cy="26" rx="5" ry="1.6"/><g class="pin-top"><path d="M12 1.5a8.5 8.5 0 0 0-8.5 8.5c0 6.2 8.5 14.5 8.5 14.5s8.5-8.3 8.5-14.5A8.5 8.5 0 0 0 12 1.5Z" fill="#f47b61"/><circle cx="12" cy="10" r="3.3" fill="#fff"/></g></svg>Order a map</a>
             <p class="small" style="margin-top: 16px; margin-bottom: 0;">Prefer email? <a href="mailto:hello@interactiveparkmaps.com.au">hello@interactiveparkmaps.com.au</a></p>
@@ -232,7 +228,7 @@
         $('sites-fill').style.width = 'calc(' + (r.value / (STEPS.length - 1)) + ' * (100% - 26px))';
         if ($('sites-price')) $('sites-price').textContent = money(map + extra);
         if (hid) hid.value = lab;
-        if ($('sum-size')) { $('sum-size').textContent = 'Map, ' + txt; $('sum-map').textContent = money(map); $('sum-3d').hidden = !extra; $('sum-total').textContent = money(map + extra); }
+        if ($('price-for')) $('price-for').textContent = 'Map for ' + txt + (extra ? ' + 3D map' : '');
         if ($('price-big')) $('price-big').textContent = money(map + extra);
       };
       r.addEventListener('input', sync); if (d3) d3.addEventListener('change', sync); sync();

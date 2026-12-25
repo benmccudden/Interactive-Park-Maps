@@ -99,11 +99,7 @@
           <div class="aside-card dark">
             <p class="price-from">Your price</p>
             <p class="price-summary"><span class="amt" id="price-big">$199</span> <span>AUD incl. GST</span></p>
-            <div class="sum-lines" aria-live="polite">
-              <div><span id="sum-size">Map, less than 50 sites</span><b id="sum-map">$199</b></div>
-              <div id="sum-3d" hidden><span>3D map upgrade</span><b>$100</b></div>
-              <div class="sum-total"><span>Total incl. GST</span><b id="sum-total">$199</b></div>
-            </div>
+            <p class="price-for" id="price-for" aria-live="polite">Map for less than 50 sites</p>
           </div>
           <div class="aside-card">
             <h3>What happens next</h3>
@@ -237,10 +233,7 @@ function price() {
 }
 function showPrice() {
   const pr = price();
-  if (pr) {
-    $('sum-size').textContent = 'Map, ' + SIZE_TXT($('sites').value);
-    $('sum-map').textContent = money(pr.map); $('sum-3d').hidden = !pr.d3; $('sum-total').textContent = money(pr.total);
-  }
+  if (pr) $('price-for').textContent = 'Map for ' + SIZE_TXT($('sites').value) + (pr.d3 ? ' + 3D map' : '');
   go.textContent = pr ? 'Continue to payment \u2013 ' + money(pr.total) : 'Continue to payment';
   if ($('sites-price')) $('sites-price').textContent = pr ? money(pr.total) : '';
   if ($('price-big')) $('price-big').textContent = pr ? money(pr.total) : '$199';
