@@ -25,7 +25,7 @@
             </div>
 
             <div class="field">
-              <label for="park">Caravan park name</label>
+              <label for="park">Holiday park name</label>
               <input type="text" id="park" placeholder="As you’d like it shown on the map" autocomplete="organization">
             </div>
 
@@ -290,7 +290,7 @@ async function pay(o) {               // ask our server for a Stripe checkout pa
 const say = text => { done.style.display = 'block'; done.textContent = text; };
 go.addEventListener('click', async function () {
   const p = $('park').value.trim(), a = $('addr').value.trim(), tw = $('town').value.trim(), st = $('state').value, pc = $('pc').value.trim(), em = $('email').value.trim(), up = [...files.files];
-  if (!p || !a || !tw || !st || !pc || !em || !up.length) { err.textContent = 'Please add your caravan park name, full address, email and current site map.'; return; }
+  if (!p || !a || !tw || !st || !pc || !em || !up.length) { err.textContent = 'Please add your holiday park name, full address, email and current site map.'; return; }
   if (!$('sites').value) { err.textContent = 'Please choose how many sites your park has.'; $('sites-r').focus(); return; }
   if (!/^[0-9]{4}$/.test(pc)) { err.textContent = 'Enter a 4-digit Australian postcode.'; return; }
   if (!pcOk(st, +pc)) { err.textContent = 'That postcode isn’t in ' + st + '. Check the state and postcode.'; return; }

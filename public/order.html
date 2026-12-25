@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Order a Park Map | Interactive Park Maps</title>
 <link rel="canonical" href="https://interactiveparkmaps.com.au/order">
-<meta name="description" content="Order a to-scale map of your caravan park: a digital map for your website and a print-ready A4 map, from $199 incl. GST. Pay by card and get your maps within 48 hours.">
+<meta name="description" content="Order a to-scale map of your holiday park: a digital map for your website and a print-ready A4 map, from $199 incl. GST. Pay by card and get your maps within 48 hours.">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
@@ -14,16 +14,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Interactive Park Maps">
 <meta property="og:title" content="Order a Park Map | Interactive Park Maps">
-<meta property="og:description" content="Order a to-scale map of your caravan park: a digital map for your website and a print-ready A4 map, from $199 incl. GST. Pay by card and get your maps within 48 hours.">
+<meta property="og:description" content="Order a to-scale map of your holiday park: a digital map for your website and a print-ready A4 map, from $199 incl. GST. Pay by card and get your maps within 48 hours.">
 <meta property="og:url" content="https://interactiveparkmaps.com.au/order">
-<meta property="og:image" content="https://interactiveparkmaps.com.au/og-image.jpg?v=2">
+<meta property="og:image" content="https://interactiveparkmaps.com.au/og-image.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Order a Park Map | Interactive Park Maps">
-<meta name="twitter:description" content="Order a to-scale map of your caravan park: a digital map for your website and a print-ready A4 map, from $199 incl. GST. Pay by card and get your maps within 48 hours.">
-<meta name="twitter:image" content="https://interactiveparkmaps.com.au/og-image.jpg?v=2">
+<meta name="twitter:description" content="Order a to-scale map of your holiday park: a digital map for your website and a print-ready A4 map, from $199 incl. GST. Pay by card and get your maps within 48 hours.">
+<meta name="twitter:image" content="https://interactiveparkmaps.com.au/og-image.jpg?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -85,7 +85,7 @@
             </div>
 
             <div class="field">
-              <label for="park">Caravan park name</label>
+              <label for="park">Holiday park name</label>
               <input type="text" id="park" placeholder="As you’d like it shown on the map" autocomplete="organization">
             </div>
 
@@ -350,7 +350,7 @@ async function pay(o) {               // ask our server for a Stripe checkout pa
 const say = text => { done.style.display = 'block'; done.textContent = text; };
 go.addEventListener('click', async function () {
   const p = $('park').value.trim(), a = $('addr').value.trim(), tw = $('town').value.trim(), st = $('state').value, pc = $('pc').value.trim(), em = $('email').value.trim(), up = [...files.files];
-  if (!p || !a || !tw || !st || !pc || !em || !up.length) { err.textContent = 'Please add your caravan park name, full address, email and current site map.'; return; }
+  if (!p || !a || !tw || !st || !pc || !em || !up.length) { err.textContent = 'Please add your holiday park name, full address, email and current site map.'; return; }
   if (!$('sites').value) { err.textContent = 'Please choose how many sites your park has.'; $('sites-r').focus(); return; }
   if (!/^[0-9]{4}$/.test(pc)) { err.textContent = 'Enter a 4-digit Australian postcode.'; return; }
   if (!pcOk(st, +pc)) { err.textContent = 'That postcode isn’t in ' + st + '. Check the state and postcode.'; return; }
@@ -412,7 +412,7 @@ go.addEventListener('click', async function () {
             <img src="/assets/ipm-logo.svg" alt="" width="46" height="28">
             <span class="brand-name">Interactive Park Maps</span>
           </a>
-          <p>To-scale maps for Australian caravan and tourist parks. Clear for guests, practical for the front desk.</p>
+          <p>To-scale maps for Australian holiday and tourist parks. Clear for guests, practical for the front desk.</p>
         </div>
         <div class="footer-col">
           <h4>The site</h4>

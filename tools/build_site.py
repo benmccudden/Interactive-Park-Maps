@@ -17,17 +17,17 @@ DESC = ('To-scale 2D maps of Australian caravan, holiday and tourist parks, in y
         'digital map and a print-friendly A4 printed map. From $199 incl. GST, paid online when you order.')
 
 PAGES = [  # file, source, path, title, description, menu item shown as current, body class
-    ('index.html', 'home.html', '/', 'Interactive Park Maps | To-Scale Park Maps for Australian Caravan Parks', DESC, None, ''),
+    ('index.html', 'home.html', '/', 'Interactive Park Maps | To-Scale Park Maps for Australian Holiday Parks', DESC, None, ''),
     ('order.html', 'order.html', '/order', 'Order a Park Map | Interactive Park Maps',
-     'Order a to-scale map of your caravan park: a digital map for your website and a print-ready A4 map, from $199 incl. GST. Pay by card and get your maps within 48 hours.', 'order', ''),
+     'Order a to-scale map of your holiday park: a digital map for your website and a print-ready A4 map, from $199 incl. GST. Pay by card and get your maps within 48 hours.', 'order', ''),
     ('contact.html', 'contact.html', '/contact', 'Contact Us | Interactive Park Maps',
-     'Get in touch with Interactive Park Maps about a to-scale map for your caravan or tourist park. Send a message or email hello@interactiveparkmaps.com.au.', 'contact', ''),
+     'Get in touch with Interactive Park Maps about a to-scale map for your holiday or tourist park. Send a message or email hello@interactiveparkmaps.com.au.', 'contact', ''),
     ('try-map.html', 'try-map.html', '/try-map', 'Try the Map | Interactive Park Maps',
-     'Try a sample caravan park map: tap any site for directions from the entrance, switch to 3D, print it or save it as a PDF.', 'try', ''),
+     'Try a sample holiday park map: tap any site for directions from the entrance, switch to 3D, print it or save it as a PDF.', 'try', ''),
 ]
 
 LD = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": BRAND, "url": SITE + "/",
-      "logo": SITE + "/icon-512.png?v=2", "image": SITE + "/og-image.jpg?v=2", "email": "hello@interactiveparkmaps.com.au",
+      "logo": SITE + "/icon-512.png?v=2", "image": SITE + "/og-image.jpg?v=3", "email": "hello@interactiveparkmaps.com.au",
       "description": DESC, "areaServed": {"@type": "Country", "name": "Australia"},
       "offers": [{"@type": "Offer", "name": "Park map", "priceCurrency": "AUD",
                   "priceSpecification": {"@type": "PriceSpecification", "minPrice": 199, "priceCurrency": "AUD", "valueAddedTaxIncluded": True}},
@@ -58,14 +58,14 @@ def head(path, title, desc, home):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/og-image.jpg?v=2">
+<meta property="og:image" content="{SITE}/og-image.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{SITE}/og-image.jpg?v=2">
+<meta name="twitter:image" content="{SITE}/og-image.jpg?v=3">
 {extra}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -104,7 +104,7 @@ FOOTER = f'''  <footer class="site-footer">
             <img src="/assets/ipm-logo.svg" alt="" width="46" height="28">
             <span class="brand-name">{BRAND}</span>
           </a>
-          <p>To-scale maps for Australian caravan and tourist parks. Clear for guests, practical for the front desk.</p>
+          <p>To-scale maps for Australian holiday and tourist parks. Clear for guests, practical for the front desk.</p>
         </div>
         <div class="footer-col">
           <h4>The site</h4>
