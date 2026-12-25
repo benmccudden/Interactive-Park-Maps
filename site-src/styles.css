@@ -1122,3 +1122,27 @@ body.try .map3d { flex: 1; min-height: 0; display: block; width: 100%; border: 0
 .btn-try { background: #2f7539; border-color: #2f7539; color: #fff; box-shadow: 0 6px 18px rgba(47, 117, 57, 0.26); }
 .btn-try:hover { background: #245c2d; border-color: #245c2d; color: #fff; box-shadow: 0 10px 22px rgba(47, 117, 57, 0.32); }
 .btn-try:hover svg { transform: none; }
+
+/* Get a map / Order a map: a map pin that hops now and then, and a dashed route that draws itself along the button when pointed at */
+.btn-pin { position: relative; }
+.btn-pin .pin { flex: none; overflow: visible; margin-left: -3px; }
+.btn-pin .pin-shade { fill: rgba(0, 0, 0, 0.38); transform-box: fill-box; transform-origin: center; }
+.btn-pin .pin-top { transform-box: fill-box; transform-origin: 50% 100%; }
+.btn-pin::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 5px; height: 2px;
+  background: repeating-linear-gradient(90deg, #f47b61 0 6px, transparent 6px 11px);
+  clip-path: inset(0 100% 0 0); transition: clip-path 0.45s ease;
+}
+.btn-pin:hover::after, .btn-pin:focus-visible::after, .btn-pin:active::after { clip-path: inset(0); }
+.btn-pin:active { transform: scale(0.96); }
+@media (prefers-reduced-motion: no-preference) {
+  .btn-pin:not(.nav-cta) .pin-top { animation: pinNow 5s 1.2s infinite; }
+  .btn-pin:not(.nav-cta) .pin-shade { animation: pinNowShade 5s 1.2s infinite; }
+  .btn-pin:hover .pin-top { animation: pinHop 0.7s infinite; }
+  .btn-pin:hover .pin-shade { animation: pinHopShade 0.7s infinite; }
+}
+@keyframes pinHop { 0%, 100% { transform: scale(1.14, 0.84); } 25% { transform: translateY(-5px) scale(0.95, 1.06); } 50% { transform: translateY(-8px); } 78% { transform: translateY(-3px) scale(0.96, 1.05); } }
+@keyframes pinHopShade { 0%, 100% { transform: scale(1.15); } 50% { transform: scale(0.55); } }
+@keyframes pinNow { 0%, 17%, 100% { transform: none; } 2% { transform: scale(1.14, 0.84); } 6% { transform: translateY(-8px); } 10% { transform: scale(1.12, 0.86); } 13% { transform: translateY(-3px); } }
+@keyframes pinNowShade { 0%, 17%, 100% { transform: none; } 6% { transform: scale(0.55); } 13% { transform: scale(0.8); } }
+@media (min-width: 861px) and (max-width: 940px) { .nav-cta.btn-pin { gap: 5px; margin-left: 2px; } }
