@@ -68,6 +68,8 @@ footer a{color:var(--green);font-weight:800}
 @keyframes ldBob{to{transform:translateY(-1.5px)}}
 @keyframes ldWheel{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#wait *{animation:none!important}}
+#compass{padding:0;min-height:0;color:var(--ink);cursor:pointer}
+#compass:hover{border-color:var(--green);box-shadow:0 0 0 2px var(--green),0 6px 20px rgba(0,0,0,.18)}
 #vspin:disabled{opacity:.4;cursor:default}
 #controls{left:12px;top:88px;bottom:auto;transform:none;width:64px;flex-direction:column;flex-wrap:nowrap;gap:4px;padding:6px 4px}
 #v23{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 0 8px;width:100%;min-height:0}
@@ -178,9 +180,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <li><span class="sw"><span class="sq" style="background:#f4f3ef;box-shadow:inset 0 0 0 1px #4b5862"></span></span>Road</li>
     </ul>
   </details>
-  <div id="compass" class="panel" title="North">
-    <svg viewBox="-30 -30 60 60" aria-label="North arrow"><g id="needle"><path d="M0,-16 L6.5,0 L-6.5,0Z" fill="#d6262c"/><path d="M0,16 L6.5,0 L-6.5,0Z" fill="#9aa3ad"/><circle r="1.6" fill="#fff"/><text x="0" y="-18.5" font-family="Montserrat" font-weight="900" font-size="11" text-anchor="middle" fill="currentColor">N</text></g></svg>
-  </div>
+  <button id="compass" type="button" class="panel" title="Face north" aria-label="Turn the map to face north">
+    <svg viewBox="-30 -30 60 60" aria-hidden="true"><g id="needle"><path d="M0,-16 L6.5,0 L-6.5,0Z" fill="#d6262c"/><path d="M0,16 L6.5,0 L-6.5,0Z" fill="#9aa3ad"/><circle r="1.6" fill="#fff"/><text x="0" y="-18.5" font-family="Montserrat" font-weight="900" font-size="11" text-anchor="middle" fill="currentColor">N</text></g></svg>
+  </button>
   <div id="controls" class="panel bar" role="toolbar" aria-label="View">
     <button id="v23" role="switch" aria-checked="true" aria-label="3D view" title="3D view on or off"><span class="t">3D</span><span class="sw" aria-hidden="true"><i></i></span></button>
     <button id="vspin" aria-pressed="true" aria-label="Spin" title="Spin"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
@@ -718,10 +720,11 @@ camera.position.set(...views.d3[0]); controls.target.set(...views.d3[1]);
 const $ = id => document.getElementById(id);
 const press = (el, on) => el.setAttribute('aria-pressed', on);
 // the 3D switch: on = the tilted 3D view you can turn; off = the flat map from straight above (no turning, no spin)
-let mode3 = true;
+let mode3 = true, routeMesh = null;   // routeMesh: the directions line on screen
 function setView(three) {
   mode3 = three; $('v23').setAttribute('aria-checked', three ? 'true' : 'false');
   controls.enableRotate = three; $('vspin').disabled = !three;
+  if (routeMesh) routeMesh.children.forEach(m => { m.material.depthTest = three; });   // flat map: the line is on top of the trees, as on the digital map
   if (!three) { controls.autoRotate = false; press($('vspin'), false); }
   goTo(...(three ? views.d3 : views.top));
 }
@@ -731,6 +734,27 @@ if (/[?&]view=2d/.test(location.search)) { setView(false); anim = null; camera.p
 $('vspin').onclick = () => { controls.autoRotate = !controls.autoRotate; press($('vspin'), controls.autoRotate); };
 controls.autoRotateSpeed = 0.8;
 controls.autoRotate = mode3;   // spins slowly when it opens in 3D; the flat 2D map never spins
+// tap the compass to turn the map round to face north, keeping the same tilt, zoom and place; the spin stops.
+// On a flat map drawn at an angle, tapping again when north is already up turns it back the way it was drawn.
+let turn = null;
+const endTurn = () => { if (turn) { turn = null; controls.enableDamping = true; } };
+const headingNow = () => { const o = camera.position.clone().sub(controls.target); return Math.atan2(o.x, o.z); };
+$('compass').onclick = () => {
+  if (anim) return;
+  controls.autoRotate = false; press($('vspin'), false);
+  const from = headingNow(), up = Math.atan2(-NORTH.x, -NORTH.z), gap = a => Math.atan2(Math.sin(a - from), Math.cos(a - from));
+  const by = !mode3 && Math.abs(gap(up)) < 0.02 ? gap(0) : gap(up);
+  controls.enableDamping = false;                  // drops any leftover spin at once, so it stops exactly on north
+  turn = {t0: performance.now(), from, by};
+};
+renderer.domElement.addEventListener('pointerdown', () => endTurn());
+function tickTurn(now) {
+  if (!turn) return; if (anim) return endTurn();
+  const t = Math.min(1, Math.max(0, (now - turn.t0) / 800)), e = t < .5 ? 2*t*t : 1 - (-2*t + 2)**2/2;
+  const s = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)); s.theta = turn.from + turn.by * e; s.phi = Math.max(s.phi, 1e-5);
+  camera.position.setFromSpherical(s).add(controls.target);
+  if (t === 1) { controls.update(); endTurn(); }
+}
 const needle = $('needle'), vA = new THREE.Vector3(), vB = new THREE.Vector3(), NORTH = new THREE.Vector3(0, 0, -30);
 function compass() {
   vA.copy(controls.target).project(camera); vB.copy(controls.target).add(NORTH).project(camera);
@@ -1336,7 +1360,7 @@ const sitePop = $('sitepop'), sitePopN = $('sitepop-n');
 let routeSite = null;   // the site the current directions lead to (also marked on the A4 map)
 let a4Timer = 0;
 const sendA4 = () => { if (!window.ipmEmbed) return; clearTimeout(a4Timer); a4Timer = setTimeout(() => { try { parent.postMessage({type: 'campatlas-a4', src: flatMapCanvas().toDataURL('image/jpeg', 0.88)}, '*'); } catch (_) {} }, 250); };
-let popSite = null, routeMesh = null, routeDot = null, routePts = null, routeCum = null;
+let popSite = null, routePts = null;
 const tapAt = {x: 0, y: 0, on: false};
 const W2P = (x, z) => [x / MPP + CX, z / MPP + CY], P2W = (px, py) => [(px - CX) * MPP, (py - CY) * MPP];
 function siteCentre(it) {
@@ -1451,30 +1475,52 @@ function thin(p, minD) {                         // drop route points bunched cl
   out.push(p[end], p[end + 1]); return out;
 }
 function clearRoute() {
-  [routeMesh, routeDot].forEach(m => { if (m) { scene.remove(m); m.geometry.dispose(); } });
-  routeMesh = routeDot = routePts = routeCum = null;
+  if (routeMesh) { scene.remove(routeMesh); routeMesh.traverse(m => { if (m.geometry) m.geometry.dispose(); if (m.material) m.material.dispose(); }); }
+  routeMesh = routePts = null;
 }
 function routeWorld(px) {                         // map-pixel route -> smoothed points in metres
   px = roundCorners(thin(simplify(px, 2), 8), 28);
   return px.map(p => P2W(p[0], p[1])).filter((p, i, a) => !i || Math.hypot(p[0] - a[i - 1][0], p[1] - a[i - 1][1]) > 0.05);
 }
-function drawRoute(px) {
+// the line looks the same as on the digital map (flatMapCanvas): blue with a white edge, white arrows pointing the way,
+// a ringed dot at the entrance, and it stops at the edge of the site. Sizes are the digital map's, in map pixels.
+function drawRoute(px, site) {
   clearRoute();
   const w = routeWorld(px);
   if (w.length < 2) return;
-  const half = 1.3, pos = [], idx = [];
-  w.forEach((p, i) => {
-    const a = w[Math.max(0, i - 1)], b = w[Math.min(w.length - 1, i + 1)], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz) || 1;
-    const nx = -dz / L * half, nz = dx / L * half;
-    pos.push(p[0] + nx, 0.32, p[1] + nz, p[0] - nx, 0.32, p[1] - nz);
-    if (i) { const k = i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); }
-  });
-  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx);
-  routeMesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({color: '#1f6fb5', side: THREE.DoubleSide, depthWrite: false, transparent: true, opacity: 0.92}));
-  routeMesh.renderOrder = 5; scene.add(routeMesh);
-  routeDot = new THREE.Mesh(new THREE.SphereGeometry(1.5, 16, 12), new THREE.MeshBasicMaterial({color: '#ffffff'}));
-  routeDot.renderOrder = 6; scene.add(routeDot);
-  routePts = w; routeCum = [0]; for (let i = 1; i < w.length; i++) routeCum.push(routeCum[i - 1] + Math.hypot(w[i][0] - w[i - 1][0], w[i][1] - w[i - 1][1]));
+  const g = new THREE.Group(), BLUE = '#1f6fb5', WHITE = '#ffffff';
+  const add = (pos, idx, col, order) => {
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx);
+    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({color: exactCol(col), side: THREE.DoubleSide, depthWrite: false, depthTest: mode3, transparent: true})); m.renderOrder = order; g.add(m); };
+  const ribbon = (pts, wide, y, col, order) => { const pos = [], idx = [], half = wide * MPP / 2;
+    pts.forEach((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz) || 1, nx = -dz / L * half, nz = dx / L * half;
+      pos.push(p[0] + nx, y, p[1] + nz, p[0] - nx, y, p[1] - nz);
+      if (i) { const k = i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); } });
+    add(pos, idx, col, order); };
+  const disc = (p, rad, y, col, order) => { const pos = [p[0], y, p[1]], idx = [];
+    for (let i = 0; i < 40; i++) { const t = i / 40 * Math.PI * 2; pos.push(p[0] + Math.cos(t) * rad * MPP, y, p[1] + Math.sin(t) * rad * MPP); idx.push(0, i + 1, (i + 1) % 40 + 1); }
+    add(pos, idx, col, order); };
+  // cut the line where it crosses into the site
+  let pts = w;
+  if (site && site.poly) {
+    const t = (site.rot || 0) * Math.PI / 180, c = Math.cos(t), n = Math.sin(t), sx = site.sx || 1, sz = site.sz || 1, q = site.poly;
+    const inside = ([X, Z]) => { const dx = X - site.x, dz = Z - site.z, u = (dx * c + dz * n) / sx, v = (-dx * n + dz * c) / sz; let on = false;
+      for (let i = 0, j = q.length - 1; i < q.length; j = i++) if ((q[i][1] > v) !== (q[j][1] > v) && u < (q[j][0] - q[i][0]) * (v - q[i][1]) / (q[j][1] - q[i][1]) + q[i][0]) on = !on;
+      return on; };
+    const k = w.findIndex(inside);
+    if (k > 0) { let a = w[k - 1], b = w[k]; for (let i = 0; i < 20; i++) { const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (inside(m)) b = m; else a = m; } pts = [...w.slice(0, k), a]; }
+  }
+  if (pts.length < 2) pts = w;
+  ribbon(pts, 11, 0.30, WHITE, 5);
+  ribbon(pts, 6.5, 0.32, BLUE, 5.1);
+  let carry = 25 * MPP;                            // an arrow every 45 map pixels
+  for (let i = 1; i < pts.length; i++) { const [ax, az] = pts[i - 1], [bx, bz] = pts[i], seg = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / (seg || 1), uz = (bz - az) / (seg || 1);
+    let d = carry; while (d < seg) { const at = (u, v) => [ax + ux * (d + u * MPP) - uz * v * MPP, az + uz * (d + u * MPP) + ux * v * MPP];
+      ribbon([at(-1.6, -2.2), at(1.4, 0)], 1.3, 0.34, WHITE, 5.2); ribbon([at(1.4, 0), at(-1.6, 2.2)], 1.3, 0.34, WHITE, 5.2); d += 45 * MPP; }
+    carry = d - seg; }
+  disc(w[0], 8.5, 0.35, BLUE, 5.3); disc(w[0], 5.5, 0.36, WHITE, 5.4); disc(w[0], 2.6, 0.37, BLUE, 5.5);
+  routeMesh = g; scene.add(g);
+  routePts = w;
 }
 // the selected site is shown in a darker shade of its own colour instead of getting a box drawn round it
 const hiCache = {};
@@ -1510,7 +1556,7 @@ renderer.domElement.addEventListener('pointerup', e => {
 });
 $('sitepop-go').onclick = () => {
   if (!popSite) return; const site = popSite, px = routeTo(site); if (!px) return;
-  drawRoute(px); highlightSite(site); routeSite = site; sendA4(); popSite = null; sitePop.hidden = true; setView(false);
+  drawRoute(px, site); highlightSite(site); routeSite = site; sendA4(); popSite = null; sitePop.hidden = true; setView(false);
 };
 $('editbtn').addEventListener('click', closeSite);
 const popV = new THREE.Vector3();
@@ -1519,12 +1565,6 @@ function tickSiteUI(now) {
     const [cx, cz] = siteCentre(popSite); popV.set(cx, 1, cz).project(camera);
     sitePop.style.visibility = popV.z > 1 ? 'hidden' : 'visible';
     sitePop.style.left = ((popV.x + 1) / 2 * stage.clientWidth) + 'px'; sitePop.style.top = ((1 - popV.y) / 2 * stage.clientHeight) + 'px';
-  }
-  if (routeDot) {                                // a dot runs along the route, entrance to site
-    const total = routeCum[routeCum.length - 1], s = (now / 1000 * 30) % total;
-    let i = 1; while (i < routeCum.length - 1 && routeCum[i] < s) i++;
-    const a = routePts[i - 1], b = routePts[i], f = (s - routeCum[i - 1]) / ((routeCum[i] - routeCum[i - 1]) || 1);
-    routeDot.position.set(a[0] + (b[0] - a[0]) * f, 1.2, a[1] + (b[1] - a[1]) * f);
   }
 }
 
@@ -1574,6 +1614,7 @@ function tickSiteUI(now) {
 // ---------- loop ----------
 const ease = t => t < .5 ? 2*t*t : 1 - (-2*t+2)**2/2;
 function loop(now) {
+  tickTurn(now);
   if (anim) {
     const t = Math.min(1, (now - anim.t0) / 900), e = ease(t);
     camera.position.lerpVectors(anim.p0, anim.p1, e); controls.target.lerpVectors(anim.q0, anim.q1, e);
@@ -1648,6 +1689,7 @@ window.parent.postMessage({type:'campatlas-close-hello'},'*');
     {at: null, t: 'Explore the park', p: 'Drag to move around the map, and scroll or pinch to zoom in.'},
     {at: null, t: 'Find any site', p: 'Tap a numbered site, then Directions. A blue line shows the way from the entrance.'},
     {at: 'controls', t: 'See it in 3D', p: 'Flip the 3D switch to stand the park up in 3D, then drag to turn it round. The arrow starts or stops the spin.', side: 'right'},
+    {at: 'compass', t: 'Face north', p: 'The red arrow always points north. Tap the compass to turn the map back round to face north.', side: 'right'},
     {at: 'legend', t: 'What everything means', p: 'Open the legend to see what each colour and icon stands for.', side: 'below'},
     {at: 'print', t: 'Print it', p: 'See the A4 printed map in ink-friendly colours, then print it. If you’ve picked a site, its directions are printed too.', side: 'below'},
     {at: 'savePdf', t: 'Save a PDF', p: 'Save the map as a PDF in its bright digital colours, with the directions if you’ve picked a site.', side: 'below'},

@@ -95,6 +95,8 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @keyframes ldBob{to{transform:translateY(-1.5px)}}
 @keyframes ldWheel{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#wait *{animation:none!important}}
+#compass{padding:0;min-height:0;color:var(--ink);cursor:pointer}
+#compass:hover{border-color:var(--green);box-shadow:0 0 0 2px var(--green),0 6px 20px rgba(0,0,0,.18)}
 #vspin:disabled{opacity:.4;cursor:default}
 #controls{left:12px;top:88px;bottom:auto;transform:none;width:64px;flex-direction:column;flex-wrap:nowrap;gap:4px;padding:6px 4px}
 #v23{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 0 8px;width:100%;min-height:0}
@@ -144,7 +146,7 @@ footer{display:flex;justify-content:flex-end;padding:6px max(3vw,16px);font-size
   <button id="paint" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="schemes" aria-label="Change the map colours" title="Change the map colours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L12 14.8 9.2 12z"/><path d="M9.2 12c-2 0-3.7 1.6-3.7 3.6 0 1.6-1 2.9-2.5 3.4 1.2 1.3 3 2 4.9 2 3.1 0 5.6-2.5 5.6-5.6z"/></svg><span class="chip" aria-hidden="true"></span></button>
   <div id="schemes" class="panel" role="menu" aria-label="Map colours" hidden><p>Map colours</p></div>
   <details id="legend" class="panel" open><summary>Legend</summary><ul id="lg"></ul></details>
-  <div id="compass" class="panel" title="North"><svg viewBox="-30 -30 60 60" aria-label="North arrow"><g id="needle"><path d="M0,-16 L6.5,0 L-6.5,0Z" fill="#d6262c"/><path d="M0,16 L6.5,0 L-6.5,0Z" fill="#9aa3ad"/><circle r="1.6" fill="#fff"/><text x="0" y="-18.5" font-family="Montserrat" font-weight="900" font-size="11" text-anchor="middle" fill="currentColor">N</text></g></svg></div>
+  <button id="compass" type="button" class="panel" title="Face north" aria-label="Turn the map to face north"><svg viewBox="-30 -30 60 60" aria-hidden="true"><g id="needle"><path d="M0,-16 L6.5,0 L-6.5,0Z" fill="#d6262c"/><path d="M0,16 L6.5,0 L-6.5,0Z" fill="#9aa3ad"/><circle r="1.6" fill="#fff"/><text x="0" y="-18.5" font-family="Montserrat" font-weight="900" font-size="11" text-anchor="middle" fill="currentColor">N</text></g></svg></button>
   <div id="controls" class="panel bar" role="toolbar" aria-label="View">
     <button id="v23" role="switch" aria-checked="false" aria-label="3D view" title="3D view on or off"><span class="t">3D</span><span class="sw" aria-hidden="true"><i></i></span></button>
     <button id="vspin" aria-pressed="false" aria-label="Spin" title="Spin"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
@@ -180,11 +182,11 @@ async function printImage() {
   const im = new Image(); await new Promise(ok => { im.onload = ok; im.src = window.__A4NS || window.__A4; });
   const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
   const F = window.__MAP.a4, k = c.width/F.W, P = q => [(F.FX + F.FW/2 + q[0]/F.m)*k, (F.FY + F.FH/2 + q[1]/F.m)*k];
-  // the selected site and the route, the same light blue as on screen
+  // the selected site and the route, the same blue as on screen and on the digital map
   x.save(); x.beginPath(); x.rect(F.FX*k, F.FY*k, F.FW*k, F.FH*k); x.clip();
-  if (R.site) { x.beginPath(); R.site.forEach((q, i) => { const [a, b] = P(q); i ? x.lineTo(a, b) : x.moveTo(a, b); }); x.closePath(); x.fillStyle = 'rgba(98,176,219,0.32)'; x.fill(); }
+  if (R.site) { x.beginPath(); R.site.forEach((q, i) => { const [a, b] = P(q); i ? x.lineTo(a, b) : x.moveTo(a, b); }); x.closePath(); x.fillStyle = 'rgba(31,111,181,0.3)'; x.fill(); }
   x.lineJoin = x.lineCap = 'round'; x.beginPath(); R.pts.forEach((q, i) => { const [a, b] = P(q); i ? x.lineTo(a, b) : x.moveTo(a, b); });
-  x.lineWidth = 2.6/F.m*k; x.strokeStyle = 'rgb(98,176,219)'; x.stroke(); x.restore();
+  x.lineWidth = 2.6/F.m*k; x.strokeStyle = '#1f6fb5'; x.stroke(); x.restore();
   // the header: the site in place of "SITE MAP"
   const S = F.sub; if (S && window.__A4NS) {
     try { if (window.__SUBFONT && !document.fonts.check('600 12px MBSub')) { const ff = new FontFace('MBSub', `url(${window.__SUBFONT})`, {weight: '600'}); await ff.load(); document.fonts.add(ff); } } catch (_) {}
@@ -636,7 +638,7 @@ function drawRoute(w) {
   w.forEach((p, i) => { const a = w[Math.max(0, i - 1)], b = w[Math.min(w.length - 1, i + 1)], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz) || 1, nx = -dz/L*half, nz = dx/L*half;
     pos.push(p[0] + nx, 0.09, p[1] + nz, p[0] - nx, 0.09, p[1] - nz); if (i) { const k = i*2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); } });
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx);
-  routeMesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({color: '#1f6fb5', side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1})); routeMesh.renderOrder = 5; scene.add(routeMesh);
+  routeMesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({color: new THREE.Color('#1f6fb5').convertSRGBToLinear(), side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1})); routeMesh.renderOrder = 5; scene.add(routeMesh);
   routeDot = new THREE.Mesh(new THREE.SphereGeometry(1.1, 16, 12), new THREE.MeshBasicMaterial({color: '#ffffff'})); routeDot.renderOrder = 6; scene.add(routeDot);
   routePts = w; routeCum = [0]; for (let i = 1; i < w.length; i++) routeCum.push(routeCum[i - 1] + Math.hypot(w[i][0] - w[i - 1][0], w[i][1] - w[i - 1][1]));
 }
@@ -673,6 +675,27 @@ function setView(three) { if (DATA.only2d && !window.__START3D) three = false; g
 $('v23').onclick = () => setView(!mode3);
 $('vspin').onclick = () => { controls.autoRotate = !controls.autoRotate; press($('vspin'), controls.autoRotate); };
 controls.autoRotateSpeed = 0.8; controls.autoRotate = false;
+// tap the compass to turn the map round to face north, keeping the same tilt, zoom and place; the spin stops.
+// On a flat map drawn at an angle, tapping again when north is already up turns it back the way it was drawn.
+let turn = null;
+const endTurn = () => { if (turn) { turn = null; controls.enableDamping = true; } };
+const headingNow = () => { const o = camera.position.clone().sub(controls.target); return Math.atan2(o.x, o.z); };
+$('compass').onclick = () => {
+  if (anim) return;
+  controls.autoRotate = false; press($('vspin'), false);
+  const from = headingNow(), up = Math.atan2(-north.x, -north.z), gap = a => Math.atan2(Math.sin(a - from), Math.cos(a - from));
+  const by = !mode3 && Math.abs(gap(up)) < 0.02 ? gap(0) : gap(up);
+  controls.enableDamping = false;                  // drops any leftover spin at once, so it stops exactly on north
+  turn = {t0: performance.now(), from, by};
+};
+renderer.domElement.addEventListener('pointerdown', () => endTurn());
+function tickTurn(now) {
+  if (!turn) return; if (anim) return endTurn();
+  const t = Math.min(1, Math.max(0, (now - turn.t0) / 800)), e = t < .5 ? 2*t*t : 1 - (-2*t + 2)**2/2;
+  const s = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)); s.theta = turn.from + turn.by * e; s.phi = Math.max(s.phi, 1e-5);
+  camera.position.setFromSpherical(s).add(controls.target);
+  if (t === 1) { controls.update(); endTurn(); }
+}
 const needle = $('needle'), vA = new THREE.Vector3(), vB = new THREE.Vector3();
 function compass() { vA.copy(controls.target).project(camera); vB.copy(controls.target).add(north).project(camera);
   needle.setAttribute('transform', `rotate(${(Math.atan2((vB.x - vA.x)*camera.aspect, vB.y - vA.y)*180/Math.PI).toFixed(1)})`); }
@@ -680,6 +703,7 @@ function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w 
 new ResizeObserver(resize).observe(stage); resize();
 const ease = t => t < .5 ? 2*t*t : 1 - (-2*t + 2)**2/2;
 function loop(now) {
+  tickTurn(now);
   if (anim && views) { const t = Math.min(1, (now - anim.t0)/900), e = ease(t); camera.position.lerpVectors(anim.p0, anim.p1, e); controls.target.lerpVectors(anim.q0, anim.q1, e); if (t === 1) anim = null; }
   controls.update();
   const tg = controls.target, cx = Math.max(-GW/2, Math.min(GW/2, tg.x)), cz = Math.max(-GD/2, Math.min(GD/2, tg.z));
