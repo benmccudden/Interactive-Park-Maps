@@ -1118,3 +1118,7 @@ body.try .map3d { flex: 1; min-height: 0; display: block; width: 100%; border: 0
 .nav-try svg { flex: none; }
 @media (max-width: 860px) { .main-nav a.nav-try { margin: 0 0 4px; } }
 @media (min-width: 861px) and (max-width: 940px) { .main-nav { gap: 2px; } .main-nav a { padding: 8px 9px; white-space: nowrap; } }
+/* the Try the map button under "Three maps, one layout": the menu link's look, in solid green */
+.btn-try { background: #2f7539; border-color: #2f7539; color: #fff; box-shadow: 0 6px 18px rgba(47, 117, 57, 0.26); }
+.btn-try:hover { background: #245c2d; border-color: #245c2d; color: #fff; box-shadow: 0 10px 22px rgba(47, 117, 57, 0.32); }
+.btn-try:hover svg { transform: none; }
