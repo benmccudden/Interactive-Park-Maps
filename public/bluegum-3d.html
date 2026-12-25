@@ -38,6 +38,22 @@ footer a{color:var(--green);font-weight:800}
 .hb:hover{background:rgba(255,255,255,.12)}
 .hb[hidden]{display:none}
 @media(max-width:600px){header{gap:10px}#logo{width:42px;height:42px;padding:3px}.hb .lbl{display:none}.hb{padding:0;width:44px;justify-content:center}}
+/* on phones, Print, Save PDF and Full screen fold into one menu button; on wider screens they sit in the header as before */
+#hbs{display:contents}
+#hbMenu,#hbMenu .cross{display:none}
+@media(max-width:600px){
+  header{position:relative;z-index:10}
+  #hbMenu{display:inline-flex}
+  header:not(:has(#hbs>.hb:not([hidden]))) #hbMenu{display:none}
+  #hbMenu[aria-expanded=true]{background:rgba(255,255,255,.18)}
+  #hbMenu[aria-expanded=true] .bars{display:none}
+  #hbMenu[aria-expanded=true] .cross{display:inline}
+  #hbs{display:none;position:absolute;right:max(3vw,16px);top:calc(100% + 6px);min-width:184px;padding:6px;flex-direction:column;gap:2px;background:var(--chip);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+  #hbs.open{display:flex}
+  #hbs .hb{align-self:stretch;width:auto;min-height:46px;padding:0 14px;gap:12px;justify-content:flex-start;color:var(--ink);border:0!important}
+  #hbs .hb .lbl{display:inline}
+  #hbs .hb:hover{background:var(--line)}
+}
 #vspin:disabled{opacity:.4;cursor:default}
 #controls{left:12px;top:88px;bottom:auto;transform:none;width:64px;flex-direction:column;flex-wrap:nowrap;gap:4px;padding:6px 4px}
 #v23{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 0 8px;width:100%;min-height:0}
@@ -131,7 +147,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </style>
 </head>
 <body>
-<header><span id="logo" role="img" aria-label="Bluegum Reach Tourist Park logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0284c7"/><path d="M8 40c8-4 16-4 24 0s16 4 24 0v9a29 29 0 0 1-48 0z" fill="#0369a1"/><path d="M32 12c10 6 13 17 6 27-3 4-6 5-6 5s-3-1-6-5c-7-10-4-21 6-27z" fill="#7cc33a"/><path d="M32 18v25" stroke="#3d6b17" stroke-width="2" stroke-linecap="round"/></svg></span><div class="hd"><h1>Bluegum Reach Tourist Park</h1><p>Settlers Way · randomly generated sample park (fictional)</p></div><button id="print" class="hb" hidden aria-label="Print view" title="See the A4 printed map, then print it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg><span class="lbl">Print</span></button><button id="savePdf" class="hb" hidden aria-label="Save PDF" title="Save the map as a PDF, in its digital colours"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span class="lbl">Save PDF</span></button><button id="closeMap" class="hb" type="button" hidden aria-label="Close the live map and go back" title="Close the full-screen map"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span class="lbl">Close</span></button><button id="fsMap" class="hb" type="button" hidden aria-label="Open the map full screen" title="Open the map full screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl">Full screen</span></button></header>
+<header><span id="logo" role="img" aria-label="Bluegum Reach Tourist Park logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0284c7"/><path d="M8 40c8-4 16-4 24 0s16 4 24 0v9a29 29 0 0 1-48 0z" fill="#0369a1"/><path d="M32 12c10 6 13 17 6 27-3 4-6 5-6 5s-3-1-6-5c-7-10-4-21 6-27z" fill="#7cc33a"/><path d="M32 18v25" stroke="#3d6b17" stroke-width="2" stroke-linecap="round"/></svg></span><div class="hd"><h1>Bluegum Reach Tourist Park</h1><p>Settlers Way · randomly generated sample park (fictional)</p></div><div id="hbs"><button id="print" class="hb" hidden aria-label="Print view" title="See the A4 printed map, then print it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg><span class="lbl">Print</span></button><button id="savePdf" class="hb" hidden aria-label="Save PDF" title="Save the map as a PDF, in its digital colours"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span class="lbl">Save PDF</span></button><button id="fsMap" class="hb" type="button" hidden aria-label="Open the map full screen" title="Open the map full screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl">Full screen</span></button></div><button id="hbMenu" class="hb" type="button" aria-expanded="false" aria-controls="hbs" aria-label="Map menu" title="Map menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 6.5h16M4 12h16M4 17.5h16"/><path class="cross" d="M18 6 6 18M6 6l12 12"/></svg></button><button id="closeMap" class="hb" type="button" hidden aria-label="Close the live map and go back" title="Close the full-screen map"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span class="lbl">Close</span></button></header>
 <div id="stage">
   <button id="paint" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="schemes" aria-label="Change the map colours" title="Change the map colours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L12 14.8 9.2 12z"/><path d="M9.2 12c-2 0-3.7 1.6-3.7 3.6 0 1.6-1 2.9-2.5 3.4 1.2 1.3 3 2 4.9 2 3.1 0 5.6-2.5 5.6-5.6z"/></svg><span class="chip" aria-hidden="true"></span></button>
   <div id="schemes" class="panel" role="menu" aria-label="Map colours" hidden><p>Map colours</p></div>
@@ -1213,7 +1229,7 @@ $('pv-print').onclick = async () => {
   if (!(window.claude && claude.use)) { try { window.print(); return; } catch (_) {} }
   if (downloads && window.jspdf) try { await saveBlob(pdfName(), pdfOf(flatMapCanvas())); } catch (_) {}
 };
-$('pv-x').onclick = () => { $('pv').hidden = true; $('print').focus(); };
+$('pv-x').onclick = () => { $('pv').hidden = true; ($('print').offsetParent ? $('print') : $('hbMenu')).focus(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('pv').hidden) $('pv-x').click(); });
 // Save PDF: the same A4 page in the map's bright digital colours, with the directions when a site is picked
 $('savePdf').onclick = async () => {
@@ -1225,6 +1241,14 @@ $('savePdf').onclick = async () => {
 };
 // Full screen, when the map is opened on its own page
 if ((window.parent === window || /[?&]page=1/.test(location.search)) && document.fullscreenEnabled) { $('fsMap').hidden = false; $('fsMap').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+
+// phones: the menu button opens Print, Save PDF and Full screen; picking one, tapping elsewhere or Escape closes it
+{ const mb = $('hbMenu'), box = $('hbs');
+  const set = on => { box.classList.toggle('open', on); mb.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+  mb.onclick = () => set(!box.classList.contains('open'));
+  box.addEventListener('click', e => { if (e.target.closest('button')) set(false); }, true);
+  document.addEventListener('pointerdown', e => { if (!box.contains(e.target) && !mb.contains(e.target)) set(false); }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('open')) { set(false); mb.focus(); } }); }
 
 $('preview').onclick = async () => {
   if (!downloads) return;
@@ -1637,7 +1661,8 @@ window.parent.postMessage({type:'campatlas-close-hello'},'*');
     {at: 'controls', t: 'See it in 3D', p: 'Flip the 3D switch to stand the park up in 3D, then drag to turn it round. The arrow starts or stops the spin.', side: 'right'},
     {at: 'legend', t: 'What everything means', p: 'Open the legend to see what each colour and icon stands for.', side: 'below'},
     {at: 'print', t: 'Print it', p: 'See the A4 printed map in ink-friendly colours, then print it. If you’ve picked a site, its directions are printed too.', side: 'below'},
-    {at: 'savePdf', t: 'Save a PDF', p: 'Save the map as a PDF in its bright digital colours, with the directions if you’ve picked a site.', side: 'below'}
+    {at: 'savePdf', t: 'Save a PDF', p: 'Save the map as a PDF in its bright digital colours, with the directions if you’ve picked a site.', side: 'below'},
+    {at: 'hbMenu', t: 'Print, save and more', p: 'Tap the menu to print the A4 map or save it as a PDF. If you’ve picked a site, its directions are included.', fs: ' You can open the map full screen from here too.', side: 'below'}
   ];
   var steps = [], i = 0, card = null, ring = null, lastFocus = null;
   var help = document.createElement('button');
@@ -1679,7 +1704,7 @@ window.parent.postMessage({type:'campatlas-close-hello'},'*');
   function show() {
     var s = steps[i];
     card.querySelector('h3').textContent = s.t;
-    card.querySelector('p').textContent = s.p;
+    card.querySelector('p').textContent = s.p + (s.fs && !document.getElementById('fsMap').hidden ? s.fs : '');   // some phones have no full screen
     card.querySelector('.dots').innerHTML = steps.map(function (_, k) { return '<i' + (k === i ? ' class="on"' : '') + '></i>'; }).join('');
     card.querySelector('.back').hidden = i === 0;
     var nx = card.querySelector('.next'); nx.textContent = i === steps.length - 1 ? 'Got it' : 'Next';
