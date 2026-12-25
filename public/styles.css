@@ -1123,17 +1123,11 @@ body.try .map3d { flex: 1; min-height: 0; display: block; width: 100%; border: 0
 .btn-try:hover { background: #245c2d; border-color: #245c2d; color: #fff; box-shadow: 0 10px 22px rgba(47, 117, 57, 0.32); }
 .btn-try:hover svg { transform: none; }
 
-/* Get a map / Order a map: a map pin that hops now and then, and a dashed route that draws itself along the button when pointed at */
+/* Get a map / Order a map: a map pin that hops now and then */
 .btn-pin { position: relative; }
 .btn-pin .pin { flex: none; overflow: visible; margin-left: -3px; }
 .btn-pin .pin-shade { fill: rgba(0, 0, 0, 0.38); transform-box: fill-box; transform-origin: center; }
 .btn-pin .pin-top { transform-box: fill-box; transform-origin: 50% 100%; }
-.btn-pin::after {
-  content: ""; position: absolute; left: 14px; right: 14px; bottom: 5px; height: 2px;
-  background: repeating-linear-gradient(90deg, #f47b61 0 6px, transparent 6px 11px);
-  clip-path: inset(0 100% 0 0); transition: clip-path 0.45s ease;
-}
-.btn-pin:hover::after, .btn-pin:focus-visible::after, .btn-pin:active::after { clip-path: inset(0); }
 .btn-pin:active { transform: scale(0.96); }
 @media (prefers-reduced-motion: no-preference) {
   .btn-pin:not(.nav-cta) .pin-top { animation: pinNow 5s 1.2s infinite; }
