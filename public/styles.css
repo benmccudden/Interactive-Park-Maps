@@ -1101,3 +1101,20 @@ body.try .map3d { flex: 1; min-height: 0; display: block; width: 100%; border: 0
 .nav-toggle { transition: border-color 0.15s ease, background-color 0.15s ease; }
 .nav-toggle:hover { border-color: var(--navy); background: var(--surface); }
 @media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }
+
+/* menu: Try the map comes first, as a green button with a map icon */
+.main-nav a.nav-try {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: 6px;
+  color: #2a6a33;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--green-pale);
+  box-shadow: inset 0 0 0 1.5px #9cc9a2;
+}
+.main-nav a.nav-try:hover, .main-nav a.nav-try[aria-current="page"] { color: #fff; background: #2f7539; box-shadow: none; }
+.nav-try svg { flex: none; }
+@media (max-width: 860px) { .main-nav a.nav-try { margin: 0 0 4px; } }
+@media (min-width: 861px) and (max-width: 940px) { .main-nav { gap: 2px; } .main-nav a { padding: 8px 9px; white-space: nowrap; } }

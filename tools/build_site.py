@@ -69,7 +69,7 @@ def head(path, title, desc, home):
 {extra}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=2">
+<link rel="stylesheet" href="/styles.css?v=3">
 </head>
 '''
 
@@ -84,9 +84,9 @@ def header(current):
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-nav-toggle>Menu</button>
       <nav class="main-nav" id="main-nav" aria-label="Primary">
+        <a class="nav-try" href="/try-map"{cur('try')}><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7 9 4Z"/><path d="M9 4v13M15 7v13"/></svg>Try the map</a>
         <a href="/#how-it-works">How it works</a>
         <a href="/#pricing">Pricing</a>
-        <a href="/try-map"{cur('try')}>Try the map</a>
         <a href="/#about">About</a>
         <a href="/contact"{cur('contact')}>Contact</a>
         <a class="btn btn-primary btn-small nav-cta" href="/order"{cur('order')}>Get a map</a>
