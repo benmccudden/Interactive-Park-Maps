@@ -14,14 +14,13 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sa
 header{background:var(--green);color:#fff;padding:12px max(3vw,16px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 #logo{height:58px;width:auto;background:#fff;border-radius:10px;padding:5px 8px;flex:none;display:block}#logo[hidden]{display:none}@media(max-width:600px){#logo{height:42px;padding:3px 5px}}
 header .hd{display:flex;flex-direction:column;gap:2px;flex:1 1 0;min-width:0}
-h1{margin:0;font-size:clamp(22px,4vw,34px);line-height:1.05;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header p{margin:0;color:var(--sub);font-weight:600;font-size:14px}
+h1{margin:0;font-size:clamp(22px,4vw,34px);line-height:1.05;font-weight:900}
 .hb{color:#fff;border:1.5px solid rgba(255,255,255,.55)!important;display:inline-flex;align-items:center;gap:8px}
 .hb:hover{background:rgba(255,255,255,.12)}
 .hb[hidden]{display:none}
 @media(max-width:600px){.hb .lbl{display:none}.hb{padding:0;width:44px;justify-content:center}}
 /* phones: the park's name gets its own line, with the buttons under it */
-@media(max-width:600px){header{gap:8px 10px;padding-top:10px;padding-bottom:10px}header .hd{flex:1 1 calc(100% - 130px)}h1{font-size:18px;white-space:normal;line-height:1.15}header p{font-size:13px;line-height:1.3}.hb{flex:1 0 28%;width:auto;min-height:38px;gap:5px;white-space:nowrap}.hb .lbl{display:inline;font-size:12px}.hb svg{width:15px;height:15px}}
+@media(max-width:600px){header{gap:8px 10px;padding-top:10px;padding-bottom:10px}header .hd{flex:1 1 calc(100% - 130px)}h1{font-size:18px;line-height:1.15}.hb{flex:1 0 28%;width:auto;min-height:38px;gap:5px;white-space:nowrap}.hb .lbl{display:inline;font-size:12px}.hb svg{width:15px;height:15px}}
 #stage{position:relative;flex:1;min-height:0}
 #stage canvas{display:block;width:100%;height:100%;touch-action:none}
 .panel{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
@@ -78,6 +77,24 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
   #hbs .hb svg{width:18px;height:18px}
   #hbs .hb:hover{background:var(--line)}
 }
+/* tablets: icon-only buttons, so the park's name has room */
+@media(min-width:601px) and (max-width:960px){#hbs .hb{padding:0;width:44px;justify-content:center}#hbs .hb .lbl{display:none}}
+/* loading animation: a car and caravan on the road while the map gets ready. Only transforms and opacity move, so it stays smooth while the map is being built */
+#wait{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:var(--bg);color:var(--ink);font-weight:800;font-size:15px;transition:opacity .45s}
+#wait.gone{opacity:0;pointer-events:none}
+#wait .trip{position:relative;width:240px;height:104px;overflow:hidden;border-radius:14px}
+#wait svg{display:block}
+#wait .trees{position:absolute;left:0;top:8px;width:480px;animation:ldTrees 5s linear infinite;will-change:transform}
+#wait .road{position:absolute;left:0;right:0;top:82px;height:14px;border-radius:7px;background:#8a9096;overflow:hidden}
+#wait .road i{position:absolute;left:0;top:6px;width:480px;height:2px;background:repeating-linear-gradient(90deg,#fff 0 14px,transparent 14px 30px);animation:ldRoad .9s linear infinite;will-change:transform}
+#wait .rig{position:absolute;left:39px;top:27px;width:162px;height:62px}
+#wait .rig .top{animation:ldBob .7s ease-in-out infinite alternate;will-change:transform}
+#wait .rig b{position:absolute;top:46px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#fff 0 2px,transparent 2.5px),linear-gradient(#cfd6db,#cfd6db) center/2px 9px no-repeat,linear-gradient(#cfd6db,#cfd6db) center/9px 2px no-repeat,#2b3238;animation:ldWheel .7s linear infinite;will-change:transform}
+@keyframes ldTrees{to{transform:translateX(-240px)}}
+@keyframes ldRoad{to{transform:translateX(-30px)}}
+@keyframes ldBob{to{transform:translateY(-1.5px)}}
+@keyframes ldWheel{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#wait *{animation:none!important}}
 #vspin:disabled{opacity:.4;cursor:default}
 #controls{left:12px;top:88px;bottom:auto;transform:none;width:64px;flex-direction:column;flex-wrap:nowrap;gap:4px;padding:6px 4px}
 #v23{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 0 8px;width:100%;min-height:0}
@@ -101,8 +118,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 #sitepop button{min-height:40px}
 #note{position:absolute;left:12px;bottom:12px;margin:0;font-size:12px;font-weight:600;color:#3a3f44;max-width:180px}
 #note[hidden]{display:none}
-#err,#wait{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;font-weight:700}
-#wait{display:grid;color:var(--muted)}
+#err{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;font-weight:700}
 footer{display:flex;justify-content:flex-end;padding:6px max(3vw,16px);font-size:12px;font-weight:600;color:#6b746d;border-top:1px solid var(--line)}
 @media(max-width:600px){#compass{width:54px;height:54px}#controls{top:74px;width:54px}#note{display:none}#paint{top:66px;left:8px;width:42px;height:42px}#schemes{left:58px;top:66px;width:auto;max-width:calc(100% - 66px)}footer{justify-content:center;font-size:11px}}
 </style>
@@ -117,7 +133,7 @@ footer{display:flex;justify-content:flex-end;padding:6px max(3vw,16px);font-size
 <meta name="robots" content="noindex, nofollow, noarchive">
 </head>
 <body>
-<header><img id="logo" alt="" hidden><div class="hd"><h1 id="ttl">Mount Barker Caravan & Tourist Park</h1><p id="addr">40 Cameron Road, Mount Barker SA 5251</p></div>
+<header><img id="logo" alt="" hidden><div class="hd"><h1 id="ttl">Mount Barker Caravan & Tourist Park</h1></div>
 <div id="hbs">
 <button id="print" class="hb" hidden aria-label="Print view" title="See the A4 printed map, then print it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg><span class="lbl">Print</span></button>
 <button id="savePdf" class="hb" hidden aria-label="Save PDF" title="Save the map as a PDF, in its digital colours"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span class="lbl">Save PDF</span></button>
@@ -136,7 +152,7 @@ footer{display:flex;justify-content:flex-end;padding:6px max(3vw,16px);font-size
   <div id="sitepop" class="panel" hidden><span id="sitepop-n"></span><button id="sitepop-go" class="primary">Directions</button></div>
   <p id="note">Tap a site for directions from the entrance.</p>
   <div id="routeinfo" class="panel" hidden><span id="routeinfo-t"></span><button id="routeinfo-x" aria-label="Clear the directions">Clear</button></div>
-  <div id="wait">Building the 3D map…</div>
+  <div id="wait" role="status"><div class="trip" aria-hidden="true"><div class="trees"><svg width="480" height="76" viewBox="0 0 480 76"><g id="ldt"><g transform="translate(28 14)"><rect x="-2" y="38" width="4" height="22" fill="#a58a6a"/><ellipse cy="30" rx="17" ry="14" fill="#8dbb74"/><ellipse cx="8" cy="22" rx="10" ry="8" fill="#a3cc8a"/></g><g transform="translate(98 14)"><rect x="-2" y="38" width="4" height="22" fill="#a58a6a"/><ellipse cy="30" rx="13" ry="10" fill="#79ab62"/><ellipse cx="6" cy="22" rx="8" ry="6" fill="#90be79"/></g><g transform="translate(150 14)"><rect x="-2" y="38" width="4" height="22" fill="#a58a6a"/><ellipse cy="30" rx="19" ry="15" fill="#9ac583"/><ellipse cx="10" cy="22" rx="11" ry="10" fill="#aed399"/></g><g transform="translate(212 14)"><rect x="-2" y="38" width="4" height="22" fill="#a58a6a"/><ellipse cy="30" rx="14" ry="11" fill="#82b26b"/><ellipse cx="7" cy="22" rx="8" ry="7" fill="#99c582"/></g></g><use href="#ldt" x="240"/></svg></div><div class="road"><i></i></div><div class="rig"><svg class="top" width="162" height="62" viewBox="0 0 162 62"><path d="M84 47h18" stroke="#5b646b" stroke-width="3"/><path d="M8 8h64c9 0 14 6 14 16v18c0 4-3 7-7 7H7c-4 0-7-3-7-7V18C0 12 3 8 8 8z" fill="#fff" stroke="#b9c3c9" stroke-width="1.5"/><path d="M.8 32h84.4v7H.8z" style="fill:var(--green)"/><rect x="9" y="15" width="21" height="12" rx="3" fill="#a9d6ec"/><rect x="60" y="15" width="17" height="12" rx="3" fill="#a9d6ec"/><rect x="37" y="14" width="16" height="33" rx="3" fill="#f3f6f7" stroke="#b9c3c9" stroke-width="1.5"/><circle cx="49" cy="32" r="1.4" fill="#5b646b"/><rect x="26" y="3" width="20" height="5" rx="2" fill="#cfd6db"/><path d="M100 48V36c0-3 2-5 5-5h3l7-12c1-2 3-3 5-3h13c3 0 5 1 6 3l7 12 9 2c4 1 6 3 6 7v8c0 2-1 3-3 3h-55c-2 0-3-1-3-3z" fill="#f0a63c"/><path d="M113 31l5-9c1-1 2-2 3-2h5v11zM130 20h3c1 0 3 1 3 2l5 9h-11z" fill="#d8eef7"/><circle cx="158" cy="39" r="2" fill="#fff3c4"/></svg><b style="left:36px"></b><b style="left:106px"></b><b style="left:139px"></b></div></div><span>Loading the park map…</span></div>
   <div id="err">The 3D view couldn't start in this browser.</div>
 </div>
 <footer id="foot">3D map by Interactive Park Maps · Mount Barker Caravan & Tourist Park · Updated Dec 2026</footer>
@@ -151,6 +167,7 @@ if (window.__LOGO) { $('logo').src = window.__LOGO; $('logo').alt = (window.__MA
 const standalone = !!window.__MAP;      // a published map carries its own data and A4 PDF
 let V = null, pending = window.__MAP || null;
 addEventListener('message', e => { if (!e.data || e.data.type !== 'ipm3d') return; if (V) V.load(e.data.data); else pending = e.data.data; });
+const hideLoader = () => requestAnimationFrame(() => requestAnimationFrame(() => { const w = document.getElementById('wait'); w.classList.add('gone'); setTimeout(() => { w.style.display = 'none'; }, 480); }));   // fades out once the map has been drawn
 const start = () => { try { if (!window.THREE || !THREE.OrbitControls) throw new Error('three missing'); V = main(); if (pending) V.load(pending); if (!standalone) parent.postMessage({type: 'ipm3d-ready'}, '*'); }
   catch (e) { $('wait').style.display = 'none'; $('err').style.display = 'grid'; console.error(e); } };
 Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1500))]).then(start, start);
@@ -391,12 +408,12 @@ function load(D) {
   DATA = D; graph = null; closeSite(); $('controls').hidden = !!(D.only2d && !window.__START3D); if ($('controls').hidden && mode3) setView(false);   // 2D-only map: no 3D switch or spin
   while (world.children.length) world.remove(world.children[0]);
   siteMeshes = []; GW = D.GW; GD = D.GD; const T = 12, f = Math.max(GW, GD)/282;
-  if (D.title) $('ttl').textContent = D.title; if (D.address) $('addr').textContent = D.address; if (D.footer) $('foot').textContent = D.footer;
+  if (D.title) $('ttl').textContent = D.title; if (D.footer) $('foot').textContent = D.footer;
   north.set(D.north[0]*30, 0, D.north[1]*30);
   // ground: the flat layer of the A4 map (grass, oval, roads, painted lines and names) on a slab of earth
   const cv = document.createElement('canvas'), sc = Math.min(4096/D.pxW, 4096/D.pxH, 2.2); cv.width = Math.round(D.pxW*sc); cv.height = Math.round(D.pxH*sc);
   const tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const img = new Image(); img.onload = () => { cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); tex.needsUpdate = true; $('wait').style.display = 'none'; };
+  const img = new Image(); img.onload = () => { cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); tex.needsUpdate = true; hideLoader(); };
   img.src = D.groundImg || ('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(D.groundSvg));
   // the ground shows the map's own colours (grass, gravel, roads) unlit, as on the 2D map; a see-through sheet just above it catches the 3D shadows
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(GW, GD), new THREE.MeshBasicMaterial({map: tex})); ground.rotation.x = -Math.PI/2; world.add(ground);
