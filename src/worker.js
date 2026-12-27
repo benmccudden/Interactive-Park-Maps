@@ -226,8 +226,8 @@ async function preview(request, env, url) {
     return withHeaders(await env.ASSETS.fetch(new URL("/preview/thank-you", url)));
   const m = path.match(/^\/preview\/([a-z0-9-]+)(\/map\.jpg|\/live|\/unlock)?\/?$/);
   const slug = m && m[1], pv = slug && Object.hasOwn(PREVIEWS, slug) ? PREVIEWS[slug] : null;
-  if (!pv) return pageMsg(404, "Preview not found", `Please check the link, or email <a href="mailto:hello@interactiveparkmaps.com.au">hello@interactiveparkmaps.com.au</a>.`);
-  if (isExpired(pv)) return pageMsg(410, "This preview has expired", `Email <a href="mailto:hello@interactiveparkmaps.com.au">hello@interactiveparkmaps.com.au</a> and I'll send you a fresh link.`);
+  if (!pv) return pageMsg(404, "Preview not found", `Please check the link, or email <a href="mailto:ben@interactiveparkmaps.com.au">ben@interactiveparkmaps.com.au</a>.`);
+  if (isExpired(pv)) return pageMsg(410, "This preview has expired", `Email <a href="mailto:ben@interactiveparkmaps.com.au">ben@interactiveparkmaps.com.au</a> and I'll send you a fresh link.`);
   if (m[2] === "/unlock") return unlock(request, env, slug, pv);
   if (m[2] === "/map.jpg") {
     if (!(await unlocked(request, slug, pv, env))) return pjson({ error: "Enter the access code first" }, 401);

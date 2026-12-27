@@ -118,7 +118,7 @@
             </ul>
           </div>
           <div class="email-alt">
-            Prefer not to use the form? Email your map and details to <a href="mailto:hello@interactiveparkmaps.com.au">hello@interactiveparkmaps.com.au</a> and I’ll take it from there.
+            Prefer not to use the form? Email your map and details to <a href="mailto:ben@interactiveparkmaps.com.au">ben@interactiveparkmaps.com.au</a> and I’ll take it from there.
           </div>
         </aside>
       </div>
@@ -310,7 +310,7 @@ go.addEventListener('click', async function () {
     go.disabled = false; go.textContent = label;
     err.textContent = x.message === 'size'
       ? 'Your files are too large to send together. Try fewer or smaller photos.'
-      : 'Sorry, your order didn’t send. Check your connection and try again, or email us at hello@interactiveparkmaps.com.au.';
+      : 'Sorry, your order didn’t send. Check your connection and try again, or email us at ben@interactiveparkmaps.com.au.';
     return;
   }
   go.textContent = 'Taking you to payment…';
@@ -333,9 +333,9 @@ go.addEventListener('click', async function () {
     if (o && o.orderId === cancelId) {
       say('Your payment wasn’t finished. Your order details and files are saved, so you only need to pay.');
       const again = document.createElement('button'); again.type = 'button'; again.className = 'btn'; again.textContent = 'Try payment again'; again.style.marginTop = '12px';
-      again.addEventListener('click', async function () { again.disabled = true; again.textContent = 'Opening payment…'; try { await pay(o); } catch (_) { again.disabled = false; again.textContent = 'Try payment again'; err.textContent = 'The payment page couldn’t open. Try again in a moment, or email us at hello@interactiveparkmaps.com.au.'; } });
+      again.addEventListener('click', async function () { again.disabled = true; again.textContent = 'Opening payment…'; try { await pay(o); } catch (_) { again.disabled = false; again.textContent = 'Try payment again'; err.textContent = 'The payment page couldn’t open. Try again in a moment, or email us at ben@interactiveparkmaps.com.au.'; } });
       done.append(document.createElement('br'), again);
-    } else say('Your payment wasn’t finished. Fill in the form again when you’re ready, or email us at hello@interactiveparkmaps.com.au.');
+    } else say('Your payment wasn’t finished. Fill in the form again when you’re ready, or email us at ben@interactiveparkmaps.com.au.');
   }
 }
 }

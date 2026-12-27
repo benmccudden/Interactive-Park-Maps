@@ -72,7 +72,7 @@ Fill in `BUSINESS` at the top of Code.gs (ABN; optionally legal name, address, p
 then paste it into Apps Script and redeploy: Deploy > Manage deployments > pencil > Version: New version > Deploy.
 Allow any permissions it asks for.
 
-If the script can't be reached, the page offers a pre-filled email to hello@interactiveparkmaps.com.au instead.
+If the script can't be reached, the page offers a pre-filled email to ben@interactiveparkmaps.com.au instead.
 
 ## What the copy protection does and doesn't do
 

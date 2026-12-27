@@ -21,13 +21,13 @@ PAGES = [  # file, source, path, title, description, menu item shown as current,
     ('order.html', 'order.html', '/order', 'Order a Park Map | Interactive Park Maps',
      'Order a to-scale map of your holiday park: a digital map for your website and a print-ready A4 map, from $199 incl. GST. Pay by card and get your maps within 48 hours.', 'order', ''),
     ('contact.html', 'contact.html', '/contact', 'Contact Us | Interactive Park Maps',
-     'Get in touch with Interactive Park Maps about a to-scale map for your holiday or tourist park. Send a message or email hello@interactiveparkmaps.com.au.', 'contact', ''),
+     'Get in touch with Interactive Park Maps about a to-scale map for your holiday or tourist park. Send a message or email ben@interactiveparkmaps.com.au.', 'contact', ''),
     ('try-map.html', 'try-map.html', '/try-map', 'Try the Map | Interactive Park Maps',
      'Try a sample holiday park map: tap any site for directions from the entrance, switch to 3D, print it or save it as a PDF.', 'try', ''),
 ]
 
 LD = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": BRAND, "url": SITE + "/",
-      "logo": SITE + "/icon-512.png?v=2", "image": SITE + "/og-image.jpg?v=3", "email": "hello@interactiveparkmaps.com.au",
+      "logo": SITE + "/icon-512.png?v=2", "image": SITE + "/og-image.jpg?v=3", "email": "ben@interactiveparkmaps.com.au",
       "description": DESC, "areaServed": {"@type": "Country", "name": "Australia"},
       "offers": [{"@type": "Offer", "name": "Park map", "priceCurrency": "AUD",
                   "priceSpecification": {"@type": "PriceSpecification", "minPrice": 199, "priceCurrency": "AUD", "valueAddedTaxIncluded": True}},
@@ -126,7 +126,7 @@ FOOTER = f'''  <footer class="site-footer">
         <div class="footer-col">
           <h4>Contact</h4>
           <ul>
-            <li><a href="mailto:hello@interactiveparkmaps.com.au">hello@interactiveparkmaps.com.au</a></li>
+            <li><a href="mailto:ben@interactiveparkmaps.com.au">ben@interactiveparkmaps.com.au</a></li>
             <li><a href="/contact">Send a message</a></li>
           </ul>
         </div>
