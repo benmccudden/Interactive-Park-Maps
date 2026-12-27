@@ -1088,7 +1088,7 @@ body.try .map3d { flex: 1; min-height: 0; display: block; width: 100%; border: 0
 .about p { color: var(--ink-muted); max-width: 620px; font-size: 1.06rem; margin-bottom: 0; }
 .about p + p { margin-top: 1em; }
 .about h2 { max-width: 640px; margin-bottom: 0.45em; }
-.about .about-who { display: flex; flex-direction: column; gap: 2px; margin: 4px 0 18px; }
+.about .about-who { display: flex; flex-direction: column; gap: 2px; margin: 20px 0 0; }
 .about .about-who b { color: var(--ink); font-size: 1.1rem; }
 .about .about-who span { color: #2f7539; font-size: 0.9rem; font-weight: 600; }
 .about .about-photo { box-shadow: var(--shadow-lg); }
@@ -1106,8 +1106,9 @@ body.try .map3d { flex: 1; min-height: 0; display: block; width: 100%; border: 0
 .home .add-on { text-align: left; }
 .home .pay { flex-direction: column; justify-content: center; gap: 18px; }
 .home .pay .btn { width: 100%; max-width: 340px; }
-.home .about-inner { display: block; max-width: 720px; }
-.home .about-photo { width: min(100%, 340px); max-width: none; margin: 0 auto 32px; }
+.home .about-inner { display: grid; grid-template-columns: 320px minmax(0, 620px); gap: 64px; justify-content: center; align-items: center; }
+.home .about-photo { width: min(100%, 340px); max-width: none; margin: 0 auto; }
+@media (max-width: 860px) { .home .about-inner { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
 .home .about h2, .home .about p { margin-left: auto; margin-right: auto; }
 .home .about .about-who { align-items: center; }
 @media (max-width: 980px) {
