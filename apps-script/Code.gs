@@ -11,7 +11,7 @@
 
 // ---- SETTINGS ----
 const ORDERS_FOLDER_NAME = 'New Orders';               // Drive folder orders are saved into (created if missing)
-const NOTIFY_EMAIL = Session.getEffectiveUser().getEmail(); // or put your email in quotes, e.g. 'ben@interactiveparkmaps.com.au'
+const NOTIFY_EMAIL = Session.getEffectiveUser().getEmail(); // or put your email in quotes, e.g. 'hello@interactiveparkmaps.com.au'
 
 // ---- YOUR BUSINESS, FOR TAX INVOICES ----
 // A tax invoice must show your ABN. Until ABN is filled in, invoice requests are emailed to you instead of being sent.
@@ -19,7 +19,7 @@ const BUSINESS = {
   name: 'Interactive Park Maps',            // trading name, at the top of the invoice
   legalName: '',                             // optional: the legal name behind the ABN (e.g. your own name if a sole trader)
   abn: '',                                   // e.g. '12 345 678 901'
-  email: 'ben@interactiveparkmaps.com.au',
+  email: 'hello@interactiveparkmaps.com.au',
   phone: '',                                 // optional
   address: '',                               // optional
   bankName: '',                              // optional, for paying by bank transfer: account name
