@@ -179,7 +179,7 @@
             </div>
             <div class="pay">
               <p class="pay-price" aria-live="polite"><span id="price-big">$199</span> <small>AUD incl. GST</small></p>
-              <a class="btn btn-primary btn-pin" href="/order"><svg class="pin" viewBox="0 0 24 28" width="17" height="20" aria-hidden="true"><ellipse class="pin-shade" cx="12" cy="26" rx="5" ry="1.6"/><g class="pin-top"><path d="M12 1.5a8.5 8.5 0 0 0-8.5 8.5c0 6.2 8.5 14.5 8.5 14.5s8.5-8.3 8.5-14.5A8.5 8.5 0 0 0 12 1.5Z" fill="#f47b61"/><circle cx="12" cy="10" r="3.3" fill="#fff"/></g></svg>Order a map</a>
+              <a class="btn btn-primary btn-pin" id="order-link" href="/order"><svg class="pin" viewBox="0 0 24 28" width="17" height="20" aria-hidden="true"><ellipse class="pin-shade" cx="12" cy="26" rx="5" ry="1.6"/><g class="pin-top"><path d="M12 1.5a8.5 8.5 0 0 0-8.5 8.5c0 6.2 8.5 14.5 8.5 14.5s8.5-8.3 8.5-14.5A8.5 8.5 0 0 0 12 1.5Z" fill="#f47b61"/><circle cx="12" cy="10" r="3.3" fill="#fff"/></g></svg>Order a map</a>
             </div>
           </div>
           <ul class="price-facts">
@@ -224,9 +224,11 @@
         $('sites-fill').style.width = 'calc(' + (r.value / (STEPS.length - 1)) + ' * (100% - 26px))';
         if ($('sites-price')) $('sites-price').textContent = money(map + extra);
         if (hid) hid.value = lab;
+        $('order-link').href = '/order?sites=' + encodeURIComponent(v) + (extra ? '&3d=1' : '');   // the order form opens with the same choices
         if ($('price-big')) $('price-big').textContent = money(map + extra);
       };
       r.addEventListener('input', sync); if (d3) d3.addEventListener('change', sync); sync();
+      window.addEventListener('pageshow', sync);   // coming back to this page, the browser may put the slider where it was
     })();
   </script>
   <script>
