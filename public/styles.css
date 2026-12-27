@@ -1115,3 +1115,6 @@ body.try .map3d { flex: 1; min-height: 0; display: block; width: 100%; border: 0
   .home .step { padding-left: 0; }
   .home .step-icon { position: relative; margin: 0 0 14px; }
 }
+/* Order, Contact and Try the map: centred heading and intro, as on the home page. The forms below stay left-aligned */
+.page-hero { text-align: center; }
+.page-hero .lead { margin-left: auto; margin-right: auto; }
