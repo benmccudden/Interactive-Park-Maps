@@ -1088,9 +1088,6 @@ body.try .map3d { flex: 1; min-height: 0; display: block; width: 100%; border: 0
 .about p { color: var(--ink-muted); max-width: 700px; font-size: 1.06rem; margin-bottom: 0; }
 .about p + p { margin-top: 1em; }
 .about h2 { max-width: 640px; margin-bottom: 0.45em; }
-.about .about-who { display: flex; flex-direction: column; gap: 2px; margin: 4px 0 18px; }
-.about .about-who b { color: var(--ink); font-size: 1.1rem; }
-.about .about-who span { color: #2f7539; font-size: 0.9rem; font-weight: 600; }
 .about .about-photo { box-shadow: var(--shadow-lg); }
 /* Home: everything between the header and footer is centred */
 .home { text-align: center; }
@@ -1118,3 +1115,10 @@ body.try .map3d { flex: 1; min-height: 0; display: block; width: 100%; border: 0
 /* Order, Contact and Try the map: centred heading and intro, as on the home page. The forms below stay left-aligned */
 .page-hero { text-align: center; }
 .page-hero .lead { margin-left: auto; margin-right: auto; }
+/* About: name, role, one line that says why, then the story */
+.about .about-text h2 { margin-bottom: 6px; }
+.about .about-role { margin: 0; color: #2f7539; font-size: 1rem; font-weight: 600; }
+.about .about-lead { margin-top: 20px; color: var(--ink); font-size: 1.35rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.015em; }
+.about .about-ask { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.about .about-ask a { font-weight: 600; }
+@media (max-width: 720px) { .about .about-lead { font-size: 1.2rem; } }
