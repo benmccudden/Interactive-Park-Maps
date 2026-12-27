@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=8">
+<link rel="stylesheet" href="/styles.css?v=9">
 </head>
 <body>
   <header class="site-header">
@@ -162,37 +162,33 @@
     <!-- Pricing -->
     <section class="section" id="pricing">
       <div class="container">
-        <div class="section-header">
-          <h2>Pricing, based on the size of your park.</h2>
-          <p>It starts at $199 incl. GST and goes up with the number of sites. Pay by card when you order. If I’ve got something wrong, I’ll correct it for free. Later changes are quoted by email.</p>
-        </div>
-        <div class="price-card">
-          <div class="calc">
-            <h3 class="calc-title">Work out your price</h3>
-            <div class="field price-slide">
-              <span class="field-label" id="calc-l">How many sites does your park have?</span>
-              <span class="field-hint hint-top">Count every site and cabin, then slide to your park’s size.</span>
-              <div class="slide">
-                <div class="size"><output id="sites-out" for="sites-r">Less than 50 sites</output></div>
-                <div class="track"><span class="rail"></span><span class="fill" id="sites-fill"></span>
-                  <input type="range" id="sites-r" min="0" max="7" step="1" value="0" aria-labelledby="calc-l" aria-valuetext="Less than 50 sites"></div>
-                <div class="ticks" aria-hidden="true"><span style="--p:0">&lt;50</span><span style="--p:.2857">100</span><span style="--p:.5714">200</span><span style="--p:.8571">300</span><span style="--p:1">350+</span></div>
-              </div>
+        <div class="price-tool">
+          <h2 id="calc-l">Work out your price</h2>
+          <p class="price-lead">Count every site and cabin, then slide to your park’s size.</p>
+          <div class="price-panel">
+            <div class="pick">
+              <output class="pick-size" id="sites-out" for="sites-r">Less than 50 sites</output>
+              <div class="track"><span class="rail"></span><span class="fill" id="sites-fill"></span>
+                <input type="range" id="sites-r" min="0" max="7" step="1" value="0" aria-labelledby="calc-l" aria-valuetext="Less than 50 sites"></div>
+              <div class="ticks" aria-hidden="true"><span style="--p:0">&lt;50</span><span style="--p:.2857">100</span><span style="--p:.5714">200</span><span style="--p:.8571">300</span><span style="--p:1">350+</span></div>
+              <label class="add-on" for="add-3d">
+                <input type="checkbox" id="add-3d">
+                <span class="add-txt"><strong>Add a 3D map</strong> A spinning version for your website</span>
+                <span class="add-cost">+$100</span>
+              </label>
             </div>
-            <div class="check-field">
-              <input type="checkbox" id="add-3d">
-              <label for="add-3d">Add a 3D map <span>A spinning 3D version for your website. +$100 incl. GST.</span></label>
+            <div class="pay">
+              <p class="pay-price" aria-live="polite"><span id="price-big">$199</span> <small>AUD incl. GST</small></p>
+              <a class="btn btn-primary btn-pin" href="/order"><svg class="pin" viewBox="0 0 24 28" width="17" height="20" aria-hidden="true"><ellipse class="pin-shade" cx="12" cy="26" rx="5" ry="1.6"/><g class="pin-top"><path d="M12 1.5a8.5 8.5 0 0 0-8.5 8.5c0 6.2 8.5 14.5 8.5 14.5s8.5-8.3 8.5-14.5A8.5 8.5 0 0 0 12 1.5Z" fill="#f47b61"/><circle cx="12" cy="10" r="3.3" fill="#fff"/></g></svg>Order a map</a>
             </div>
-            <p class="pricing-note">Count every site and cabin. Not sure where you land? <a href="mailto:hello@interactiveparkmaps.com.au">Email me</a> and I’ll confirm.</p>
           </div>
-          <div class="price-box">
-            <span class="price-from">Your price</span>
-            <p class="price-main"><span class="amt" id="price-big">$199</span> <span>AUD incl. GST</span></p>
-            <p class="price-for" id="price-for" aria-live="polite">Map for less than 50 sites</p>
-            <p>Digital and print maps, delivered in 48 hours.</p>
-            <a class="btn btn-primary btn-pin" href="/order"><svg class="pin" viewBox="0 0 24 28" width="17" height="20" aria-hidden="true"><ellipse class="pin-shade" cx="12" cy="26" rx="5" ry="1.6"/><g class="pin-top"><path d="M12 1.5a8.5 8.5 0 0 0-8.5 8.5c0 6.2 8.5 14.5 8.5 14.5s8.5-8.3 8.5-14.5A8.5 8.5 0 0 0 12 1.5Z" fill="#f47b61"/><circle cx="12" cy="10" r="3.3" fill="#fff"/></g></svg>Order a map</a>
-            <p class="small" style="margin-top: 16px; margin-bottom: 0;">Prefer email? <a href="mailto:hello@interactiveparkmaps.com.au">hello@interactiveparkmaps.com.au</a></p>
-          </div>
+          <ul class="price-facts">
+            <li>Digital and print maps</li>
+            <li>Delivered in 48 hours</li>
+            <li>Pay by card when you order</li>
+            <li>My mistakes fixed for free</li>
+          </ul>
+          <p class="price-help">Not sure of your size, or need changes later? <a href="mailto:hello@interactiveparkmaps.com.au">Email me</a> for a quote.</p>
         </div>
       </div>
     </section>
@@ -228,7 +224,6 @@
         $('sites-fill').style.width = 'calc(' + (r.value / (STEPS.length - 1)) + ' * (100% - 26px))';
         if ($('sites-price')) $('sites-price').textContent = money(map + extra);
         if (hid) hid.value = lab;
-        if ($('price-for')) $('price-for').textContent = 'Map for ' + txt + (extra ? ' + 3D map' : '');
         if ($('price-big')) $('price-big').textContent = money(map + extra);
       };
       r.addEventListener('input', sync); if (d3) d3.addEventListener('change', sync); sync();
