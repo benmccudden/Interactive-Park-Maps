@@ -903,7 +903,6 @@ textarea { resize: vertical; min-height: 120px; }
 .price-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin: 24px 0 0; padding: 0; list-style: none; font-size: 0.92rem; color: var(--ink-muted); }
 .price-facts li { display: flex; align-items: center; gap: 8px; margin: 0; }
 .price-facts li::before { content: ""; flex: none; width: 10px; height: 5px; margin-top: -3px; border: solid #2f7539; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
-@media (min-width: 941px) { .price-facts { flex-wrap: nowrap; white-space: nowrap; margin-left: -60px; margin-right: -60px; } }
 .price-help a { white-space: nowrap; }
 .price-help { margin: 16px 0 0; font-size: 0.92rem; color: var(--ink-muted); }
 @media (max-width: 600px) {
